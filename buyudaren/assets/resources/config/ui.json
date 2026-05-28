@@ -1,0 +1,84 @@
+{
+  "hud": {
+    "coinIcon": "ui/icon/common/icon_coin",
+    "autoIcon": "ui/icon/common/icon_auto_fire",
+    "lockIcon": "ui/icon/common/icon_lock_target",
+    "skillIcon": "ui/icon/common/icon_skill_electric",
+    "cannonUpgradeIcon": "ui/icon/common/icon_cannon_upgrade",
+    "bitmapFont": "ui/font/fnt_score_gold"
+  },
+  "buttons": [
+    {
+      "id": "btn_primary",
+      "normal": "ui/button/btn_primary_normal",
+      "pressed": "ui/button/btn_primary_pressed",
+      "disabled": "ui/button/btn_primary_disabled"
+    },
+    {
+      "id": "btn_secondary",
+      "normal": "ui/button/btn_secondary_normal",
+      "pressed": "ui/button/btn_secondary_pressed",
+      "disabled": "ui/button/btn_secondary_disabled"
+    },
+    {
+      "id": "btn_round_skill",
+      "normal": "ui/button/btn_round_skill_normal",
+      "pressed": "ui/button/btn_round_skill_pressed",
+      "disabled": "ui/button/btn_round_skill_disabled"
+    }
+  ],
+  "panels": {
+    "hudTop": "ui/panel/panel_hud_top",
+    "hudBottom": "ui/panel/panel_hud_bottom",
+    "pause": "ui/panel/panel_pause",
+    "reward": "ui/panel/panel_reward",
+    "shop": "ui/panel/panel_shop"
+  },
+  "lobbyHero": "ui/hero/lobby_hero_reef",
+  "tabIcons": {
+    "map": "ui/icon/gen/tabs/tab_voyage",
+    "growthRoadmap": "ui/icon/gen/tabs/tab_growth",
+    "rewardCenter": "ui/icon/gen/tabs/tab_reward",
+    "fishbook": "ui/icon/gen/tabs/tab_collection",
+    "season": "ui/icon/gen/tabs/tab_social"
+  },
+  "fishIcons": {
+    "clown": "ui/icon/fish/ai/fish_clown_icon",
+    "blue_tang": "ui/icon/fish/ai/fish_blue_tang_icon",
+    "puffer": "ui/icon/fish/ai/fish_puffer_icon",
+    "octopus": "ui/icon/fish/ai/fish_octopus_icon",
+    "crab": "ui/icon/fish/ai/fish_crab_icon",
+    "lionfish": "ui/icon/fish/ai/fish_lionfish_icon",
+    "dragon": "ui/icon/fish/ai/fish_dragon_icon",
+    "golden_shark": "ui/icon/fish/ai/fish_golden_shark_icon",
+    "crimson_tiger_shark": "ui/icon/fish/ai/fish_crimson_tiger_shark_icon",
+    "sapphire_hammerhead": "ui/icon/fish/ai/fish_sapphire_hammerhead_icon",
+    "abyss_ghost_shark": "ui/icon/fish/ai/fish_abyss_ghost_shark_icon",
+    "lanternfish": "ui/icon/fish/ai/fish_lanternfish_icon",
+    "manta_ray": "ui/icon/fish/ai/fish_manta_ray_icon",
+    "angelfish": "ui/icon/fish/ai/fish_angelfish_icon",
+    "seahorse": "ui/icon/fish/ai/fish_seahorse_icon",
+    "moray_eel": "ui/icon/fish/ai/fish_moray_eel_icon",
+    "whale_shark": "ui/icon/fish/ai/fish_whale_shark_icon",
+    "swordfish": "ui/icon/fish/ai/fish_swordfish_icon",
+    "jellyfish": "ui/icon/fish/ai/fish_jellyfish_icon",
+    "jade_carp": "ui/icon/fish/ai/fish_jade_carp_icon",
+    "red_snapper": "ui/icon/fish/ai/fish_red_snapper_icon",
+    "alligator_snapping_turtle_boss": "ui/icon/fish/ai/fish_alligator_snapping_turtle_boss_icon",
+    "neon_tetra": "ui/icon/fish/ai/fish_neon_tetra_icon",
+    "mandarin_fish": "ui/icon/fish/ai/fish_mandarin_fish_icon",
+    "royal_gramma": "ui/icon/fish/ai/fish_royal_gramma_icon",
+    "fire_goby": "ui/icon/fish/ai/fish_fire_goby_icon",
+    "cardinalfish": "ui/icon/fish/ai/fish_cardinalfish_icon",
+    "yellow_damsel": "ui/icon/fish/ai/fish_yellow_damsel_icon",
+    "fairy_wrasse": "ui/icon/fish/ai/fish_fairy_wrasse_icon",
+    "green_chromis": "ui/icon/fish/ai/fish_green_chromis_icon",
+    "copperband_butterfly": "ui/icon/fish/ai/fish_copperband_butterfly_icon",
+    "raccoon_butterfly": "ui/icon/fish/ai/fish_raccoon_butterfly_icon",
+    "zebra_reef_fish": "ui/icon/fish/ai/fish_zebra_reef_fish_icon",
+    "parrotfish": "ui/icon/fish/ai/fish_parrotfish_icon",
+    "coral_tang": "ui/icon/fish/ai/fish_coral_tang_icon",
+    "rainbow_butterflyfish": "ui/icon/fish/ai/fish_rainbow_butterflyfish_icon",
+    "coral_grouper_king": "ui/icon/fish/ai/fish_coral_grouper_king_icon"
+  }
+}

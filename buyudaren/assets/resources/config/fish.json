@@ -1,0 +1,2313 @@
+[
+  {
+    "id": "clown",
+    "name": "珊瑚小丑鱼",
+    "family": "tropical",
+    "tier": 1,
+    "rarity": "common",
+    "sizeBand": "small",
+    "color": "#ff8a2a",
+    "radius": 33,
+    "speed": 44,
+    "hp": 1,
+    "score": 8,
+    "coinReward": 2,
+    "amplitude": 11,
+    "frequency": 0.72,
+    "spawnWeight": 24,
+    "minPhase": 1,
+    "maxPhase": 3,
+    "catchBase": 0.428,
+    "visual": {
+      "size": "small",
+      "icon": "ui/icon/fish/ai/fish_clown_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.0,
+      "swim": {
+        "folder": "sprites/fish/ai/clown/swim",
+        "framePrefix": "fish_clown_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hit": {
+        "folder": "sprites/fish/ai/clown/hit",
+        "framePrefix": "fish_clown_hit_",
+        "frameCount": 3,
+        "fps": 12,
+        "loop": false
+      },
+      "die": {
+        "folder": "sprites/fish/ai/clown/die",
+        "framePrefix": "fish_clown_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_small",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "right"
+    },
+    "archive": {
+      "story": "珊瑚小丑鱼是浅海珊瑚礁的常见目标，在猎场中承担节奏收益定位。",
+      "habitat": "浅海珊瑚礁",
+      "collectorNote": "游速稳定，连续命中能快速积累节奏。",
+      "trait": "小丑鱼依靠橙白高对比条纹快速形成视觉目标，常贴着珊瑚边缘成群穿梭，是新手练习短点射和节奏捕获的基础鱼。"
+    }
+  },
+  {
+    "id": "neon_tetra",
+    "name": "霓虹灯鱼",
+    "family": "tropical",
+    "tier": 1,
+    "rarity": "common",
+    "sizeBand": "small",
+    "color": "#2f7cff",
+    "radius": 27,
+    "speed": 52,
+    "hp": 1,
+    "score": 8,
+    "coinReward": 3,
+    "amplitude": 9,
+    "frequency": 0.62,
+    "spawnWeight": 18,
+    "minPhase": 1,
+    "maxPhase": 3,
+    "catchBase": 0.46,
+    "visual": {
+      "size": "small",
+      "icon": "ui/icon/fish/ai/fish_neon_tetra_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 0.72,
+      "swim": {
+        "folder": "sprites/fish/ai/neon_tetra/swim",
+        "framePrefix": "fish_neon_tetra_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_small",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "right",
+      "die": {
+        "folder": "sprites/fish/ai/neon_tetra/die",
+        "framePrefix": "fish_neon_tetra_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "archive": {
+      "story": "霓虹灯鱼是浅海珊瑚礁的常见目标，在猎场中承担节奏收益定位。",
+      "habitat": "浅海珊瑚礁",
+      "collectorNote": "游速稳定，连续命中能快速积累节奏。",
+      "trait": "霓虹灯鱼体型更小、亮蓝线条明显，横向滑行速度更快，适合训练提前量和扫射中的快速补枪。"
+    }
+  },
+  {
+    "id": "blue_tang",
+    "name": "蓝宝刺尾鱼",
+    "family": "tropical",
+    "tier": 2,
+    "rarity": "common",
+    "sizeBand": "small",
+    "color": "#256dff",
+    "radius": 36,
+    "speed": 48,
+    "hp": 2,
+    "score": 12,
+    "coinReward": 4,
+    "amplitude": 13,
+    "frequency": 0.82,
+    "spawnWeight": 22,
+    "minPhase": 1,
+    "maxPhase": 3,
+    "catchBase": 0.406,
+    "visual": {
+      "size": "small",
+      "icon": "ui/icon/fish/ai/fish_blue_tang_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.0,
+      "swim": {
+        "folder": "sprites/fish/ai/blue_tang/swim",
+        "framePrefix": "fish_blue_tang_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hit": {
+        "folder": "sprites/fish/ai/blue_tang/hit",
+        "framePrefix": "fish_blue_tang_hit_",
+        "frameCount": 3,
+        "fps": 12,
+        "loop": false
+      },
+      "die": {
+        "folder": "sprites/fish/ai/blue_tang/die",
+        "framePrefix": "fish_blue_tang_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_small",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left"
+    },
+    "behaviorTags": [
+      "dash"
+    ],
+    "collectionSetIds": [
+      "reef_beginner"
+    ],
+    "archive": {
+      "story": "蓝宝刺尾鱼是浅海珊瑚礁的常见目标，常见行为：dash，在猎场中承担节奏收益定位。",
+      "habitat": "浅海珊瑚礁",
+      "collectorNote": "游速稳定，连续命中能快速积累节奏。",
+      "trait": "蓝宝刺尾鱼身体更宽、黄尾醒目，偶尔会冲刺变线，命中窗口比小丑鱼更大但节奏更灵活。"
+    }
+  },
+  {
+    "id": "cardinalfish",
+    "name": "斑纹天竺鲷",
+    "family": "tropical",
+    "tier": 2,
+    "rarity": "common",
+    "sizeBand": "small",
+    "color": "#dce8ff",
+    "radius": 33,
+    "speed": 43,
+    "hp": 2,
+    "score": 40,
+    "coinReward": 7,
+    "amplitude": 9,
+    "frequency": 0.62,
+    "spawnWeight": 11,
+    "minPhase": 1,
+    "maxPhase": 3,
+    "catchBase": 0.36,
+    "visual": {
+      "size": "small",
+      "icon": "ui/icon/fish/ai/fish_cardinalfish_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 0.72,
+      "swim": {
+        "folder": "sprites/fish/ai/cardinalfish/swim",
+        "framePrefix": "fish_cardinalfish_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_small",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left",
+      "die": {
+        "folder": "sprites/fish/ai/cardinalfish/die",
+        "framePrefix": "fish_cardinalfish_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "archive": {
+      "story": "斑纹天竺鲷是浅海珊瑚礁的常见目标，在猎场中承担节奏收益定位。",
+      "habitat": "浅海珊瑚礁",
+      "collectorNote": "游速稳定，连续命中能快速积累节奏。",
+      "trait": "斑纹天竺鲷黑白竖纹清晰，体型小但辨识度高，适合在鱼群密集时作为瞄准参照点。"
+    }
+  },
+  {
+    "id": "fire_goby",
+    "name": "火尾虾虎鱼",
+    "family": "tropical",
+    "tier": 2,
+    "rarity": "common",
+    "sizeBand": "small",
+    "color": "#ff6f42",
+    "radius": 30,
+    "speed": 47,
+    "hp": 2,
+    "score": 20,
+    "coinReward": 6,
+    "amplitude": 9,
+    "frequency": 0.62,
+    "spawnWeight": 12,
+    "minPhase": 1,
+    "maxPhase": 3,
+    "catchBase": 0.38,
+    "visual": {
+      "size": "small",
+      "icon": "ui/icon/fish/ai/fish_fire_goby_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 0.72,
+      "swim": {
+        "folder": "sprites/fish/ai/fire_goby/swim",
+        "framePrefix": "fish_fire_goby_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_small",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left",
+      "die": {
+        "folder": "sprites/fish/ai/fire_goby/die",
+        "framePrefix": "fish_fire_goby_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "archive": {
+      "story": "火尾虾虎鱼是浅海珊瑚礁的常见目标，在猎场中承担节奏收益定位。",
+      "habitat": "浅海珊瑚礁",
+      "collectorNote": "游速稳定，连续命中能快速积累节奏。",
+      "trait": "火尾虾虎鱼尾部红色突出，启动较快、身位较窄，适合在它刚进入炮线时提前拦截。"
+    }
+  },
+  {
+    "id": "mandarin_fish",
+    "name": "锦纹青蛙鱼",
+    "family": "tropical",
+    "tier": 2,
+    "rarity": "common",
+    "sizeBand": "small",
+    "color": "#2fd4c6",
+    "radius": 33,
+    "speed": 42,
+    "hp": 2,
+    "score": 14,
+    "coinReward": 5,
+    "amplitude": 9,
+    "frequency": 0.62,
+    "spawnWeight": 14,
+    "minPhase": 1,
+    "maxPhase": 3,
+    "catchBase": 0.41,
+    "visual": {
+      "size": "small",
+      "icon": "ui/icon/fish/ai/fish_mandarin_fish_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 0.72,
+      "swim": {
+        "folder": "sprites/fish/ai/mandarin_fish/swim",
+        "framePrefix": "fish_mandarin_fish_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_small",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left",
+      "die": {
+        "folder": "sprites/fish/ai/mandarin_fish/die",
+        "framePrefix": "fish_mandarin_fish_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "archive": {
+      "story": "锦纹青蛙鱼是浅海珊瑚礁的常见目标，在猎场中承担节奏收益定位。",
+      "habitat": "浅海珊瑚礁",
+      "collectorNote": "游速稳定，连续命中能快速积累节奏。",
+      "trait": "锦纹青蛙鱼花纹复杂、贴近珊瑚游动，容易混入背景色，需要盯住头部亮色而不是追尾巴。"
+    }
+  },
+  {
+    "id": "royal_gramma",
+    "name": "皇家紫鲈",
+    "family": "tropical",
+    "tier": 2,
+    "rarity": "common",
+    "sizeBand": "small",
+    "color": "#a24dff",
+    "radius": 31.5,
+    "speed": 46,
+    "hp": 2,
+    "score": 38,
+    "coinReward": 10,
+    "amplitude": 9,
+    "frequency": 0.62,
+    "spawnWeight": 13,
+    "minPhase": 1,
+    "maxPhase": 3,
+    "catchBase": 0.39,
+    "visual": {
+      "size": "small",
+      "icon": "ui/icon/fish/ai/fish_royal_gramma_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 0.72,
+      "swim": {
+        "folder": "sprites/fish/ai/royal_gramma/swim",
+        "framePrefix": "fish_royal_gramma_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_small",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left",
+      "die": {
+        "folder": "sprites/fish/ai/royal_gramma/die",
+        "framePrefix": "fish_royal_gramma_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "archive": {
+      "story": "皇家紫鲈是浅海珊瑚礁的常见目标，在猎场中承担节奏收益定位。",
+      "habitat": "浅海珊瑚礁",
+      "collectorNote": "游速稳定，连续命中能快速积累节奏。",
+      "trait": "皇家紫鲈紫黄分区强烈，常以稳定中速穿过中线，是低倍率连击链中较好的补收益目标。"
+    }
+  },
+  {
+    "id": "yellow_damsel",
+    "name": "黄尾雀鲷",
+    "family": "tropical",
+    "tier": 2,
+    "rarity": "common",
+    "sizeBand": "small",
+    "color": "#f8d629",
+    "radius": 30,
+    "speed": 49,
+    "hp": 2,
+    "score": 42,
+    "coinReward": 14,
+    "amplitude": 9,
+    "frequency": 0.62,
+    "spawnWeight": 11,
+    "minPhase": 1,
+    "maxPhase": 3,
+    "catchBase": 0.35,
+    "visual": {
+      "size": "small",
+      "icon": "ui/icon/fish/ai/fish_yellow_damsel_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 0.72,
+      "swim": {
+        "folder": "sprites/fish/ai/yellow_damsel/swim",
+        "framePrefix": "fish_yellow_damsel_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_small",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left",
+      "die": {
+        "folder": "sprites/fish/ai/yellow_damsel/die",
+        "framePrefix": "fish_yellow_damsel_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "archive": {
+      "story": "黄尾雀鲷是浅海珊瑚礁的常见目标，在猎场中承担节奏收益定位。",
+      "habitat": "浅海珊瑚礁",
+      "collectorNote": "游速稳定，连续命中能快速积累节奏。",
+      "trait": "黄尾雀鲷亮黄色尾部非常显眼，移动轻快，奖励高于普通小鱼，适合看到就顺手补炮。"
+    }
+  },
+  {
+    "id": "angelfish",
+    "name": "黄金神仙鱼",
+    "family": "tropical",
+    "tier": 3,
+    "rarity": "uncommon",
+    "sizeBand": "small",
+    "color": "#ffd84a",
+    "radius": 39,
+    "speed": 42,
+    "hp": 3,
+    "score": 20,
+    "coinReward": 9,
+    "amplitude": 12,
+    "frequency": 0.68,
+    "spawnWeight": 16,
+    "minPhase": 1,
+    "maxPhase": 2,
+    "catchBase": 0.38,
+    "visual": {
+      "size": "small",
+      "icon": "ui/icon/fish/ai/fish_angelfish_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.0,
+      "swim": {
+        "folder": "sprites/fish/ai/angelfish/swim",
+        "framePrefix": "fish_angelfish_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hit": {
+        "folder": "sprites/fish/ai/angelfish/hit",
+        "framePrefix": "fish_angelfish_hit_",
+        "frameCount": 3,
+        "fps": 12,
+        "loop": false
+      },
+      "die": {
+        "folder": "sprites/fish/ai/angelfish/die",
+        "framePrefix": "fish_angelfish_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_small",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left"
+    },
+    "behaviorTags": [
+      "circle"
+    ],
+    "collectionSetIds": [
+      "reef_beginner"
+    ],
+    "archive": {
+      "story": "黄金神仙鱼是浅海珊瑚礁的进阶目标，常见行为：circle，在猎场中承担节奏收益定位。",
+      "habitat": "浅海珊瑚礁",
+      "collectorNote": "游速稳定，连续命中能快速积累节奏。",
+      "trait": "黄金神仙鱼会以绕圈节奏掠过珊瑚边缘，金色扇形轮廓明显，适合用预判炮线卡住回旋点。"
+    }
+  },
+  {
+    "id": "copperband_butterfly",
+    "name": "铜带蝶鱼",
+    "family": "tropical",
+    "tier": 3,
+    "rarity": "uncommon",
+    "sizeBand": "small",
+    "color": "#ffb22e",
+    "radius": 34.5,
+    "speed": 40,
+    "hp": 3,
+    "score": 50,
+    "coinReward": 21,
+    "amplitude": 8,
+    "frequency": 0.55,
+    "spawnWeight": 8,
+    "minPhase": 1,
+    "maxPhase": 3,
+    "catchBase": 0.31,
+    "visual": {
+      "size": "small",
+      "icon": "ui/icon/fish/ai/fish_copperband_butterfly_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 0.72,
+      "swim": {
+        "folder": "sprites/fish/ai/copperband_butterfly/swim",
+        "framePrefix": "fish_copperband_butterfly_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_small",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left",
+      "die": {
+        "folder": "sprites/fish/ai/copperband_butterfly/die",
+        "framePrefix": "fish_copperband_butterfly_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "archive": {
+      "story": "铜带蝶鱼是浅海珊瑚礁的进阶目标，在猎场中承担节奏收益定位。",
+      "habitat": "浅海珊瑚礁",
+      "collectorNote": "游速稳定，连续命中能快速积累节奏。",
+      "trait": "铜带蝶鱼细长嘴和铜色条纹明显，收益稳定但身位较窄，适合用中线预判而不是追着尾部打。"
+    }
+  },
+  {
+    "id": "fairy_wrasse",
+    "name": "彩虹仙女鱼",
+    "family": "tropical",
+    "tier": 3,
+    "rarity": "uncommon",
+    "sizeBand": "small",
+    "color": "#ff73d8",
+    "radius": 31.5,
+    "speed": 50,
+    "hp": 3,
+    "score": 46,
+    "coinReward": 17,
+    "amplitude": 8,
+    "frequency": 0.55,
+    "spawnWeight": 10,
+    "minPhase": 1,
+    "maxPhase": 3,
+    "catchBase": 0.34,
+    "visual": {
+      "size": "small",
+      "icon": "ui/icon/fish/ai/fish_fairy_wrasse_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 0.72,
+      "swim": {
+        "folder": "sprites/fish/ai/fairy_wrasse/swim",
+        "framePrefix": "fish_fairy_wrasse_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_small",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "right",
+      "die": {
+        "folder": "sprites/fish/ai/fairy_wrasse/die",
+        "framePrefix": "fish_fairy_wrasse_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "archive": {
+      "story": "彩虹仙女鱼是浅海珊瑚礁的进阶目标，在猎场中承担节奏收益定位。",
+      "habitat": "浅海珊瑚礁",
+      "collectorNote": "游速稳定，连续命中能快速积累节奏。",
+      "trait": "彩虹仙女鱼颜色跳跃、路线轻盈，常在浅海鱼群中穿插，是普通鱼向进阶鱼过渡的节奏目标。"
+    }
+  },
+  {
+    "id": "green_chromis",
+    "name": "翠绿光鳃鱼",
+    "family": "tropical",
+    "tier": 3,
+    "rarity": "uncommon",
+    "sizeBand": "small",
+    "color": "#24d38f",
+    "radius": 28.5,
+    "speed": 51,
+    "hp": 3,
+    "score": 48,
+    "coinReward": 19,
+    "amplitude": 8,
+    "frequency": 0.55,
+    "spawnWeight": 9,
+    "minPhase": 1,
+    "maxPhase": 3,
+    "catchBase": 0.33,
+    "visual": {
+      "size": "small",
+      "icon": "ui/icon/fish/ai/fish_green_chromis_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 0.72,
+      "swim": {
+        "folder": "sprites/fish/ai/green_chromis/swim",
+        "framePrefix": "fish_green_chromis_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_small",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left",
+      "die": {
+        "folder": "sprites/fish/ai/green_chromis/die",
+        "framePrefix": "fish_green_chromis_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "archive": {
+      "story": "翠绿光鳃鱼是浅海珊瑚礁的进阶目标，在猎场中承担节奏收益定位。",
+      "habitat": "浅海珊瑚礁",
+      "collectorNote": "游速稳定，连续命中能快速积累节奏。",
+      "trait": "翠绿光鳃鱼颜色接近海草背景，轮廓不如黄尾鱼醒目，考验玩家从背景中分辨目标的能力。"
+    }
+  },
+  {
+    "id": "puffer",
+    "name": "金刺河豚",
+    "family": "puffer",
+    "tier": 3,
+    "rarity": "uncommon",
+    "sizeBand": "small",
+    "color": "#f5cf36",
+    "radius": 39,
+    "speed": 43,
+    "hp": 3,
+    "score": 18,
+    "coinReward": 8,
+    "amplitude": 14,
+    "frequency": 0.85,
+    "spawnWeight": 15,
+    "minPhase": 1,
+    "maxPhase": 1,
+    "catchBase": 0.384,
+    "special": "bomb",
+    "specialRadius": 155,
+    "specialReward": 0,
+    "visual": {
+      "size": "small",
+      "icon": "ui/icon/fish/ai/fish_puffer_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.0,
+      "swim": {
+        "folder": "sprites/fish/ai/puffer/swim",
+        "framePrefix": "fish_puffer_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hit": {
+        "folder": "sprites/fish/ai/puffer/hit",
+        "framePrefix": "fish_puffer_hit_",
+        "frameCount": 3,
+        "fps": 12,
+        "loop": false
+      },
+      "die": {
+        "folder": "sprites/fish/ai/puffer/die",
+        "framePrefix": "fish_puffer_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_small",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left"
+    },
+    "behaviorTags": [
+      "guard"
+    ],
+    "collectionSetIds": [
+      "reef_beginner"
+    ],
+    "archive": {
+      "story": "金刺河豚是礁石潮沟的进阶目标，常见行为：guard，在猎场中承担节奏收益定位。",
+      "habitat": "礁石潮沟",
+      "collectorNote": "游速稳定，连续命中能快速积累节奏。",
+      "trait": "金刺河豚圆身体型抗压感强，带有炸弹反馈，捕获后适合清理周围小鱼群。"
+    }
+  },
+  {
+    "id": "raccoon_butterfly",
+    "name": "浣熊蝶鱼",
+    "family": "tropical",
+    "tier": 3,
+    "rarity": "uncommon",
+    "sizeBand": "small",
+    "color": "#ffd84a",
+    "radius": 34.5,
+    "speed": 39,
+    "hp": 3,
+    "score": 54,
+    "coinReward": 23,
+    "amplitude": 8,
+    "frequency": 0.55,
+    "spawnWeight": 8,
+    "minPhase": 1,
+    "maxPhase": 3,
+    "catchBase": 0.3,
+    "visual": {
+      "size": "small",
+      "icon": "ui/icon/fish/ai/fish_raccoon_butterfly_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 0.72,
+      "swim": {
+        "folder": "sprites/fish/ai/raccoon_butterfly/swim",
+        "framePrefix": "fish_raccoon_butterfly_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_small",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "right",
+      "die": {
+        "folder": "sprites/fish/ai/raccoon_butterfly/die",
+        "framePrefix": "fish_raccoon_butterfly_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "archive": {
+      "story": "浣熊蝶鱼是浅海珊瑚礁的进阶目标，在猎场中承担节奏收益定位。",
+      "habitat": "浅海珊瑚礁",
+      "collectorNote": "游速稳定，连续命中能快速积累节奏。",
+      "trait": "浣熊蝶鱼黑眼带和亮黄身体容易识别，通常成群穿过珊瑚区，是鱼潮里优先锁定的高性价比小型鱼。"
+    }
+  },
+  {
+    "id": "lanternfish",
+    "name": "深海灯笼鱼",
+    "family": "lantern",
+    "tier": 4,
+    "rarity": "uncommon",
+    "sizeBand": "mid",
+    "color": "#2ae8ff",
+    "radius": 45,
+    "speed": 36,
+    "hp": 4,
+    "score": 28,
+    "coinReward": 11,
+    "amplitude": 10,
+    "frequency": 0.56,
+    "spawnWeight": 12,
+    "minPhase": 1,
+    "maxPhase": 2,
+    "catchBase": 0.36,
+    "visual": {
+      "size": "mid",
+      "icon": "ui/icon/fish/ai/fish_lanternfish_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.0,
+      "swim": {
+        "folder": "sprites/fish/ai/lanternfish/swim",
+        "framePrefix": "fish_lanternfish_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hit": {
+        "folder": "sprites/fish/ai/lanternfish/hit",
+        "framePrefix": "fish_lanternfish_hit_",
+        "frameCount": 3,
+        "fps": 12,
+        "loop": false
+      },
+      "die": {
+        "folder": "sprites/fish/ai/lanternfish/die",
+        "framePrefix": "fish_lanternfish_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_mid",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left"
+    },
+    "archive": {
+      "story": "深海灯笼鱼是深海发光层的进阶目标，在猎场中承担节奏收益定位。",
+      "habitat": "深海发光层",
+      "collectorNote": "会穿插鱼群路线，建议用中倍率拦截。",
+      "trait": "深海灯笼鱼用发光头部在暗色水层中保持辨识度，移动不快但容易被深海背景遮住尾部。"
+    }
+  },
+  {
+    "id": "red_snapper",
+    "name": "赤焰鲷鱼",
+    "family": "tropical",
+    "tier": 4,
+    "rarity": "uncommon",
+    "sizeBand": "mid",
+    "color": "#f04448",
+    "radius": 45,
+    "speed": 40,
+    "hp": 4,
+    "score": 26,
+    "coinReward": 13,
+    "amplitude": 11,
+    "frequency": 0.64,
+    "spawnWeight": 14,
+    "minPhase": 1,
+    "maxPhase": 2,
+    "catchBase": 0.36,
+    "visual": {
+      "size": "mid",
+      "icon": "ui/icon/fish/ai/fish_red_snapper_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.0,
+      "swim": {
+        "folder": "sprites/fish/ai/red_snapper/swim",
+        "framePrefix": "fish_red_snapper_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hit": {
+        "folder": "sprites/fish/ai/red_snapper/hit",
+        "framePrefix": "fish_red_snapper_hit_",
+        "frameCount": 3,
+        "fps": 12,
+        "loop": false
+      },
+      "die": {
+        "folder": "sprites/fish/ai/red_snapper/die",
+        "framePrefix": "fish_red_snapper_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_mid",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "right"
+    },
+    "archive": {
+      "story": "赤焰鲷鱼是浅海珊瑚礁的进阶目标，在猎场中承担节奏收益定位。",
+      "habitat": "浅海珊瑚礁",
+      "collectorNote": "会穿插鱼群路线，建议用中倍率拦截。",
+      "trait": "赤焰鲷鱼红色鱼身在浅海里很醒目，中型身位稳定，适合从鱼群侧面切入时连续压制。"
+    }
+  },
+  {
+    "id": "seahorse",
+    "name": "碧蓝海马",
+    "family": "mythic",
+    "tier": 4,
+    "rarity": "rare",
+    "sizeBand": "small",
+    "color": "#35e4f2",
+    "radius": 36,
+    "speed": 30,
+    "hp": 4,
+    "score": 30,
+    "coinReward": 12,
+    "amplitude": 9,
+    "frequency": 0.52,
+    "spawnWeight": 9,
+    "minPhase": 1,
+    "maxPhase": 2,
+    "catchBase": 0.35,
+    "visual": {
+      "size": "small",
+      "icon": "ui/icon/fish/ai/fish_seahorse_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.0,
+      "swim": {
+        "folder": "sprites/fish/ai/seahorse/swim",
+        "framePrefix": "fish_seahorse_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hit": {
+        "folder": "sprites/fish/ai/seahorse/hit",
+        "framePrefix": "fish_seahorse_hit_",
+        "frameCount": 3,
+        "fps": 12,
+        "loop": false
+      },
+      "die": {
+        "folder": "sprites/fish/ai/seahorse/die",
+        "framePrefix": "fish_seahorse_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_small",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "right"
+    },
+    "archive": {
+      "story": "碧蓝海马是传说海域的稀有目标，在猎场中承担节奏收益定位。",
+      "habitat": "传说海域",
+      "collectorNote": "游速稳定，连续命中能快速积累节奏。",
+      "trait": "碧蓝海马垂直轮廓独特，游速较慢但目标面积偏窄，适合耐心跟随主体而不是追透明边缘。"
+    }
+  },
+  {
+    "id": "zebra_reef_fish",
+    "name": "条纹斑马鱼",
+    "family": "tropical",
+    "tier": 4,
+    "rarity": "uncommon",
+    "sizeBand": "mid",
+    "color": "#38d9ff",
+    "radius": 45,
+    "speed": 38,
+    "hp": 4,
+    "score": 34,
+    "coinReward": 24,
+    "amplitude": 10,
+    "frequency": 0.58,
+    "spawnWeight": 10,
+    "minPhase": 1,
+    "maxPhase": 3,
+    "catchBase": 0.355,
+    "visual": {
+      "size": "mid",
+      "icon": "ui/icon/fish/ai/fish_zebra_reef_fish_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 0.95,
+      "swim": {
+        "folder": "sprites/fish/ai/zebra_reef_fish/swim",
+        "framePrefix": "fish_zebra_reef_fish_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_mid",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left",
+      "die": {
+        "folder": "sprites/fish/ai/zebra_reef_fish/die",
+        "framePrefix": "fish_zebra_reef_fish_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "behaviorTags": [
+      "circle"
+    ],
+    "collectionSetIds": [
+      "reef_beginner"
+    ],
+    "archive": {
+      "story": "条纹斑马鱼是珊瑚浅滩的中型目标，蓝白条纹在明亮浅海中非常醒目。",
+      "habitat": "珊瑚浅滩",
+      "collectorNote": "体型比小鱼更厚，适合新手练习锁定中型收益目标。",
+      "trait": "条纹斑马鱼黑白纹理清楚、体型更厚，命中反馈明显，是浅海中型收益目标的入门代表。"
+    }
+  },
+  {
+    "id": "coral_tang",
+    "name": "珊瑚刺尾鱼",
+    "family": "tropical",
+    "tier": 5,
+    "rarity": "uncommon",
+    "sizeBand": "mid",
+    "color": "#6a45ff",
+    "radius": 48,
+    "speed": 39,
+    "hp": 5,
+    "score": 46,
+    "coinReward": 28,
+    "amplitude": 10,
+    "frequency": 0.6,
+    "spawnWeight": 7,
+    "minPhase": 1,
+    "maxPhase": 3,
+    "catchBase": 0.325,
+    "visual": {
+      "size": "mid",
+      "icon": "ui/icon/fish/ai/fish_coral_tang_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 0.98,
+      "swim": {
+        "folder": "sprites/fish/ai/coral_tang/swim",
+        "framePrefix": "fish_coral_tang_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_mid",
+      "deathEffectId": "fx_bubble_pop_mid",
+      "facing": "left",
+      "die": {
+        "folder": "sprites/fish/ai/coral_tang/die",
+        "framePrefix": "fish_coral_tang_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "behaviorTags": [
+      "dash"
+    ],
+    "collectionSetIds": [
+      "reef_beginner"
+    ],
+    "archive": {
+      "story": "珊瑚刺尾鱼拥有高对比蓝紫鱼身和黄尾，在浅海地图里负责制造追击节奏。",
+      "habitat": "珊瑚浅滩",
+      "collectorNote": "速度略快，捕获收益比普通中鱼更高。",
+      "trait": "珊瑚刺尾鱼蓝紫身体和黄尾反差强，转向更灵敏，适合作为练习持续追踪的中等奖励鱼。"
+    }
+  },
+  {
+    "id": "parrotfish",
+    "name": "鹦嘴鱼",
+    "family": "tropical",
+    "tier": 5,
+    "rarity": "uncommon",
+    "sizeBand": "mid",
+    "color": "#28d6c7",
+    "radius": 51,
+    "speed": 35,
+    "hp": 5,
+    "score": 42,
+    "coinReward": 27,
+    "amplitude": 9,
+    "frequency": 0.52,
+    "spawnWeight": 8,
+    "minPhase": 1,
+    "maxPhase": 3,
+    "catchBase": 0.335,
+    "visual": {
+      "size": "mid",
+      "icon": "ui/icon/fish/ai/fish_parrotfish_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.0,
+      "swim": {
+        "folder": "sprites/fish/ai/parrotfish/swim",
+        "framePrefix": "fish_parrotfish_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hitEffectId": "fx_hit_spark_orange",
+      "catchEffectId": "fx_coin_burst_mid",
+      "deathEffectId": "fx_bubble_pop_mid",
+      "facing": "right",
+      "die": {
+        "folder": "sprites/fish/ai/parrotfish/die",
+        "framePrefix": "fish_parrotfish_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "behaviorTags": [
+      "guard"
+    ],
+    "collectionSetIds": [
+      "reef_beginner"
+    ],
+    "archive": {
+      "story": "鹦嘴鱼是珊瑚浅滩的代表性热带鱼，厚实彩色鱼身带来更稳定的中额收益。",
+      "habitat": "珊瑚浅滩",
+      "collectorNote": "游速较慢但体型清楚，适合用升级后的炮台追击。",
+      "trait": "鹦嘴鱼身体厚实、颜色块面大，游速偏慢但血量更耐打，适合用升级炮台持续压制。"
+    }
+  },
+  {
+    "id": "jellyfish",
+    "name": "水晶水母",
+    "family": "deepsea",
+    "tier": 5,
+    "rarity": "rare",
+    "sizeBand": "mid",
+    "color": "#b15dff",
+    "radius": 54,
+    "speed": 28,
+    "hp": 5,
+    "score": 40,
+    "coinReward": 15,
+    "amplitude": 13,
+    "frequency": 0.46,
+    "spawnWeight": 10,
+    "minPhase": 2,
+    "maxPhase": 3,
+    "catchBase": 0.33,
+    "special": "lightning",
+    "specialRadius": 190,
+    "visual": {
+      "size": "mid",
+      "icon": "ui/icon/fish/ai/fish_jellyfish_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.0,
+      "swim": {
+        "folder": "sprites/fish/ai/jellyfish/swim",
+        "framePrefix": "fish_jellyfish_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hit": {
+        "folder": "sprites/fish/ai/jellyfish/hit",
+        "framePrefix": "fish_jellyfish_hit_",
+        "frameCount": 3,
+        "fps": 12,
+        "loop": false
+      },
+      "die": {
+        "folder": "sprites/fish/ai/jellyfish/die",
+        "framePrefix": "fish_jellyfish_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_mid",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "right"
+    },
+    "archive": {
+      "story": "水晶水母是深渊冷流的稀有目标，在猎场中承担节奏收益定位。",
+      "habitat": "深渊冷流",
+      "collectorNote": "会穿插鱼群路线，建议用中倍率拦截。",
+      "trait": "水晶水母半透明伞盖会触发闪电联动，移动慢但奖励窗口特殊，适合等它靠近鱼群时捕获。"
+    }
+  },
+  {
+    "id": "manta_ray",
+    "name": "蓝翼魔鬼鱼",
+    "family": "ray",
+    "tier": 6,
+    "rarity": "rare",
+    "sizeBand": "big",
+    "color": "#39c8ff",
+    "radius": 63,
+    "speed": 32,
+    "hp": 7,
+    "score": 48,
+    "coinReward": 18,
+    "amplitude": 12,
+    "frequency": 0.5,
+    "spawnWeight": 10,
+    "minPhase": 2,
+    "maxPhase": 3,
+    "catchBase": 0.31,
+    "visual": {
+      "size": "big",
+      "icon": "ui/icon/fish/ai/fish_manta_ray_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.0,
+      "swim": {
+        "folder": "sprites/fish/ai/manta_ray/swim",
+        "framePrefix": "fish_manta_ray_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hit": {
+        "folder": "sprites/fish/ai/manta_ray/hit",
+        "framePrefix": "fish_manta_ray_hit_",
+        "frameCount": 3,
+        "fps": 12,
+        "loop": false
+      },
+      "die": {
+        "folder": "sprites/fish/ai/manta_ray/die",
+        "framePrefix": "fish_manta_ray_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_mid",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left"
+    },
+    "behaviorTags": [
+      "circle"
+    ],
+    "collectionSetIds": [
+      "deep_hunter"
+    ],
+    "rareSizeShowcase": true,
+    "archive": {
+      "story": "蓝翼魔鬼鱼是沙地缓坡的稀有目标，常见行为：circle，在猎场中承担节奏收益定位。",
+      "habitat": "沙地缓坡",
+      "collectorNote": "金币收益更高，命中后会有明显压制反馈。",
+      "trait": "蓝翼魔鬼鱼扁平翼展覆盖面大，轨迹平滑且常贴边滑行，需要提前把炮线压到它的前翼方向。"
+    }
+  },
+  {
+    "id": "swordfish",
+    "name": "银刃旗鱼",
+    "family": "deepsea",
+    "tier": 6,
+    "rarity": "rare",
+    "sizeBand": "mid",
+    "color": "#78d8ff",
+    "radius": 51,
+    "speed": 38,
+    "hp": 6,
+    "score": 45,
+    "coinReward": 16,
+    "amplitude": 8,
+    "frequency": 0.5,
+    "spawnWeight": 12,
+    "minPhase": 2,
+    "maxPhase": 3,
+    "catchBase": 0.32,
+    "special": "freeze",
+    "specialRadius": 170,
+    "visual": {
+      "size": "mid",
+      "icon": "ui/icon/fish/ai/fish_swordfish_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.0,
+      "swim": {
+        "folder": "sprites/fish/ai/swordfish/swim",
+        "framePrefix": "fish_swordfish_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_mid",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left",
+      "die": {
+        "folder": "sprites/fish/ai/swordfish/die",
+        "framePrefix": "fish_swordfish_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "behaviorTags": [
+      "dash",
+      "fast_escape"
+    ],
+    "collectionSetIds": [
+      "deep_hunter"
+    ],
+    "rareSizeShowcase": true,
+    "archive": {
+      "story": "银刃旗鱼是深渊冷流的稀有目标，常见行为：dash、fast_escape，在猎场中承担节奏收益定位。",
+      "habitat": "深渊冷流",
+      "collectorNote": "会穿插鱼群路线，建议用中倍率拦截。",
+      "trait": "银刃旗鱼拥有细长尖吻和高速逃逸节奏，适合提前量拦截，捕获后可带来冰冻控场机会。"
+    }
+  },
+  {
+    "id": "moray_eel",
+    "name": "翠影海鳗",
+    "family": "deepsea",
+    "tier": 7,
+    "rarity": "rare",
+    "sizeBand": "big",
+    "color": "#55d24f",
+    "radius": 57,
+    "speed": 36,
+    "hp": 8,
+    "score": 62,
+    "coinReward": 22,
+    "amplitude": 16,
+    "frequency": 0.44,
+    "spawnWeight": 9,
+    "minPhase": 2,
+    "maxPhase": 3,
+    "catchBase": 0.29,
+    "visual": {
+      "size": "big",
+      "icon": "ui/icon/fish/ai/fish_moray_eel_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.0,
+      "swim": {
+        "folder": "sprites/fish/ai/moray_eel/swim",
+        "framePrefix": "fish_moray_eel_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hit": {
+        "folder": "sprites/fish/ai/moray_eel/hit",
+        "framePrefix": "fish_moray_eel_hit_",
+        "frameCount": 3,
+        "fps": 12,
+        "loop": false
+      },
+      "die": {
+        "folder": "sprites/fish/ai/moray_eel/die",
+        "framePrefix": "fish_moray_eel_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_mid",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "right"
+    },
+    "behaviorTags": [
+      "fast_escape"
+    ],
+    "collectionSetIds": [
+      "deep_hunter"
+    ],
+    "archive": {
+      "story": "翠影海鳗是深渊冷流的稀有目标，常见行为：fast_escape，在猎场中承担节奏收益定位。",
+      "habitat": "深渊冷流",
+      "collectorNote": "金币收益更高，命中后会有明显压制反馈。",
+      "trait": "翠影海鳗身形细长、摆动幅度大，容易从网边滑出，需要盯住身体中段持续追击。"
+    }
+  },
+  {
+    "id": "rainbow_butterflyfish",
+    "name": "彩虹蝴蝶鱼",
+    "family": "tropical",
+    "tier": 7,
+    "rarity": "rare",
+    "sizeBand": "mid",
+    "color": "#ffe34f",
+    "radius": 55.5,
+    "speed": 33,
+    "hp": 7,
+    "score": 72,
+    "coinReward": 38,
+    "amplitude": 8,
+    "frequency": 0.48,
+    "spawnWeight": 4,
+    "minPhase": 2,
+    "maxPhase": 3,
+    "catchBase": 0.275,
+    "visual": {
+      "size": "mid",
+      "icon": "ui/icon/fish/ai/fish_rainbow_butterflyfish_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.04,
+      "swim": {
+        "folder": "sprites/fish/ai/rainbow_butterflyfish/swim",
+        "framePrefix": "fish_rainbow_butterflyfish_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hitEffectId": "fx_hit_spark_gold",
+      "catchEffectId": "fx_coin_burst_big",
+      "deathEffectId": "fx_bubble_pop_mid",
+      "facing": "right",
+      "die": {
+        "folder": "sprites/fish/ai/rainbow_butterflyfish/die",
+        "framePrefix": "fish_rainbow_butterflyfish_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "behaviorTags": [
+      "circle"
+    ],
+    "collectionSetIds": [
+      "reef_beginner"
+    ],
+    "archive": {
+      "story": "彩虹蝴蝶鱼是珊瑚浅滩的稀有奖励鱼，鲜艳条纹和发光边缘让玩家一眼能发现。",
+      "habitat": "珊瑚浅滩",
+      "collectorNote": "出现频率较低，建议优先锁定。",
+      "trait": "彩虹蝴蝶鱼条纹鲜艳且出现频率低，是浅海稀有奖励鱼，看到后应优先调整炮口抢捕。"
+    }
+  },
+  {
+    "id": "octopus",
+    "name": "紫晶章鱼",
+    "family": "octopus",
+    "tier": 8,
+    "rarity": "elite",
+    "sizeBand": "big",
+    "color": "#a04dff",
+    "radius": 63,
+    "speed": 32,
+    "hp": 9,
+    "score": 78,
+    "coinReward": 26,
+    "amplitude": 14,
+    "frequency": 0.7,
+    "spawnWeight": 10,
+    "minPhase": 2,
+    "maxPhase": 2,
+    "catchBase": 0.274,
+    "special": "multiplier",
+    "specialMultiplier": 1.6,
+    "specialDuration": 8,
+    "visual": {
+      "size": "big",
+      "icon": "ui/icon/fish/ai/fish_octopus_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.0,
+      "swim": {
+        "folder": "sprites/fish/ai/octopus/swim",
+        "framePrefix": "fish_octopus_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hit": {
+        "folder": "sprites/fish/ai/octopus/hit",
+        "framePrefix": "fish_octopus_hit_",
+        "frameCount": 3,
+        "fps": 12,
+        "loop": false
+      },
+      "die": {
+        "folder": "sprites/fish/ai/octopus/die",
+        "framePrefix": "fish_octopus_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_mid",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "right"
+    },
+    "archive": {
+      "story": "紫晶章鱼是沉船暗礁的精英目标，在猎场中承担节奏收益定位。",
+      "habitat": "沉船暗礁",
+      "collectorNote": "金币收益更高，命中后会有明显压制反馈。",
+      "trait": "紫晶章鱼触腕轮廓不规则，穿插路线更难预测，捕获后的倍率增益适合衔接高价值目标。"
+    }
+  },
+  {
+    "id": "coral_grouper_king",
+    "name": "珊瑚石斑王",
+    "family": "tropical",
+    "tier": 9,
+    "rarity": "elite",
+    "sizeBand": "boss",
+    "color": "#2dc7cf",
+    "radius": 129,
+    "speed": 23,
+    "hp": 18,
+    "score": 220,
+    "coinReward": 100,
+    "amplitude": 5,
+    "frequency": 0.28,
+    "spawnWeight": 1,
+    "minPhase": 2,
+    "maxPhase": 3,
+    "catchBase": 0.18,
+    "visual": {
+      "size": "boss",
+      "icon": "ui/icon/fish/ai/fish_coral_grouper_king_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.42,
+      "swim": {
+        "folder": "sprites/fish/ai/coral_grouper_king/swim",
+        "framePrefix": "fish_coral_grouper_king_swim_",
+        "frameCount": 8,
+        "fps": 5,
+        "loop": true
+      },
+      "hit": {
+        "folder": "sprites/fish/ai/coral_grouper_king/hit",
+        "framePrefix": "fish_coral_grouper_king_hit_",
+        "frameCount": 2,
+        "fps": 10,
+        "loop": false
+      },
+      "die": {
+        "folder": "sprites/fish/ai/coral_grouper_king/catch",
+        "framePrefix": "fish_coral_grouper_king_catch_",
+        "frameCount": 3,
+        "fps": 10,
+        "loop": false
+      },
+      "hitEffectId": "fx_hit_spark_gold",
+      "catchEffectId": "fx_coin_burst_big",
+      "deathEffectId": "fx_bubble_pop_mid",
+      "facing": "left"
+    },
+    "behaviorTags": [
+      "guard"
+    ],
+    "collectionSetIds": [
+      "reef_beginner"
+    ],
+    "archive": {
+      "story": "珊瑚石斑王是珊瑚浅滩的压场 Boss，厚重鱼身和高饱和鳞片让第一张地图拥有明确记忆点。",
+      "habitat": "珊瑚浅滩",
+      "collectorNote": "体型接近高阶 Boss，游动更沉稳、阴影更重，用来强化浅海首个 Boss 的压迫感。",
+      "trait": "珊瑚石斑王体型厚重、移动沉稳，是第一张地图的压场 Boss，需要持续火力和阶段观察，不适合用低倍率随缘扫射。"
+    }
+  },
+  {
+    "id": "crab",
+    "name": "赤甲巨蟹",
+    "family": "crab",
+    "tier": 9,
+    "rarity": "elite",
+    "sizeBand": "big",
+    "color": "#d54032",
+    "radius": 66,
+    "speed": 24,
+    "hp": 10,
+    "score": 96,
+    "coinReward": 30,
+    "amplitude": 8,
+    "frequency": 0.5,
+    "spawnWeight": 8,
+    "minPhase": 2,
+    "maxPhase": 2,
+    "catchBase": 0.252,
+    "special": "shield",
+    "shieldHits": 2,
+    "visual": {
+      "size": "big",
+      "icon": "ui/icon/fish/ai/fish_crab_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.0,
+      "swim": {
+        "folder": "sprites/fish/ai/crab/swim",
+        "framePrefix": "fish_crab_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hit": {
+        "folder": "sprites/fish/ai/crab/hit",
+        "framePrefix": "fish_crab_hit_",
+        "frameCount": 3,
+        "fps": 12,
+        "loop": false
+      },
+      "die": {
+        "folder": "sprites/fish/ai/crab/die",
+        "framePrefix": "fish_crab_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_mid",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "right"
+    },
+    "archive": {
+      "story": "赤甲巨蟹是海底岩洞的精英目标，在猎场中承担节奏收益定位。",
+      "habitat": "海底岩洞",
+      "collectorNote": "金币收益更高，命中后会有明显压制反馈。",
+      "trait": "赤甲巨蟹甲壳厚、横向身位宽，带有护盾承伤感，适合用大网径炮台覆盖它的中心甲壳。"
+    }
+  },
+  {
+    "id": "jade_carp",
+    "name": "翡翠锦鲤",
+    "family": "mythic",
+    "tier": 10,
+    "rarity": "elite",
+    "sizeBand": "huge",
+    "color": "#54e28c",
+    "radius": 78,
+    "speed": 30,
+    "hp": 11,
+    "score": 130,
+    "coinReward": 42,
+    "amplitude": 10,
+    "frequency": 0.45,
+    "spawnWeight": 7,
+    "minPhase": 2,
+    "maxPhase": 3,
+    "catchBase": 0.22,
+    "special": "treasure",
+    "specialReward": 45,
+    "visual": {
+      "size": "huge",
+      "icon": "ui/icon/fish/ai/fish_jade_carp_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.08,
+      "swim": {
+        "folder": "sprites/fish/ai/jade_carp/swim",
+        "framePrefix": "fish_jade_carp_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_big",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left",
+      "die": {
+        "folder": "sprites/fish/ai/jade_carp/die",
+        "framePrefix": "fish_jade_carp_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "archive": {
+      "story": "翡翠锦鲤是传说海域的精英目标，在猎场中承担节奏收益定位。",
+      "habitat": "传说海域",
+      "collectorNote": "高倍率目标，适合鱼潮或狂热期间集中火力。",
+      "trait": "翡翠锦鲤带有宝藏收益，鱼身长且光泽明显，适合在狂热或鱼潮期间集中火力争取额外金币。"
+    }
+  },
+  {
+    "id": "lionfish",
+    "name": "赤翼狮子鱼",
+    "family": "deepsea",
+    "tier": 13,
+    "rarity": "legend",
+    "sizeBand": "huge",
+    "color": "#ff7d43",
+    "radius": 84,
+    "speed": 38,
+    "hp": 15,
+    "score": 220,
+    "coinReward": 68,
+    "amplitude": 12,
+    "frequency": 0.55,
+    "spawnWeight": 7,
+    "minPhase": 3,
+    "maxPhase": 3,
+    "catchBase": 0.164,
+    "visual": {
+      "size": "huge",
+      "icon": "ui/icon/fish/ai/fish_lionfish_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.0,
+      "swim": {
+        "folder": "sprites/fish/ai/lionfish/swim",
+        "framePrefix": "fish_lionfish_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hit": {
+        "folder": "sprites/fish/ai/lionfish/hit",
+        "framePrefix": "fish_lionfish_hit_",
+        "frameCount": 3,
+        "fps": 12,
+        "loop": false
+      },
+      "die": {
+        "folder": "sprites/fish/ai/lionfish/die",
+        "framePrefix": "fish_lionfish_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_big",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "right"
+    },
+    "archive": {
+      "story": "赤翼狮子鱼是深渊冷流的传说目标，在猎场中承担节奏收益定位。",
+      "habitat": "深渊冷流",
+      "collectorNote": "高倍率目标，适合鱼潮或狂热期间集中火力。",
+      "trait": "赤翼狮子鱼鳍刺张开后轮廓很大，但核心命中区在鱼身，适合避开飘散鳍边专打主体。"
+    }
+  },
+  {
+    "id": "whale_shark",
+    "name": "星斑鲸鲨",
+    "family": "shark",
+    "tier": 14,
+    "rarity": "legend",
+    "sizeBand": "boss",
+    "color": "#4ba3ff",
+    "radius": 123,
+    "speed": 26,
+    "hp": 18,
+    "score": 360,
+    "coinReward": 110,
+    "amplitude": 9,
+    "frequency": 0.4,
+    "spawnWeight": 2,
+    "minPhase": 3,
+    "maxPhase": 3,
+    "catchBase": 0.11,
+    "visual": {
+      "size": "boss",
+      "icon": "ui/icon/fish/ai/fish_whale_shark_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.08,
+      "swim": {
+        "folder": "sprites/fish/ai/whale_shark/swim",
+        "framePrefix": "fish_whale_shark_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hit": {
+        "folder": "sprites/fish/ai/whale_shark/hit",
+        "framePrefix": "fish_whale_shark_hit_",
+        "frameCount": 3,
+        "fps": 12,
+        "loop": false
+      },
+      "die": {
+        "folder": "sprites/fish/ai/whale_shark/die",
+        "framePrefix": "fish_whale_shark_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_big",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left"
+    },
+    "behaviorTags": [
+      "guard"
+    ],
+    "collectionSetIds": [
+      "deep_hunter"
+    ],
+    "rareSizeShowcase": true,
+    "archive": {
+      "story": "星斑鲸鲨是外海猎场的传说目标，常见行为：guard，在猎场中承担Boss 压制定位。",
+      "habitat": "外海猎场",
+      "collectorNote": "房间核心挑战目标，需要持续压制并留意逃离预警。",
+      "trait": "星斑鲸鲨体型巨大、斑点清晰，是外海稳定压场 Boss，移动慢但耐久高，需要多人或高倍率持续压制。"
+    }
+  },
+  {
+    "id": "dragon",
+    "name": "黄金龙鱼王",
+    "family": "mythic",
+    "tier": 15,
+    "rarity": "legend",
+    "sizeBand": "boss",
+    "color": "#ffbf2e",
+    "radius": 114,
+    "speed": 28,
+    "hp": 17,
+    "score": 420,
+    "coinReward": 120,
+    "amplitude": 10,
+    "frequency": 0.42,
+    "spawnWeight": 2,
+    "minPhase": 3,
+    "maxPhase": 3,
+    "catchBase": 0.12,
+    "visual": {
+      "size": "boss",
+      "icon": "ui/icon/fish/ai/fish_dragon_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.0,
+      "swim": {
+        "folder": "sprites/fish/ai/dragon/swim",
+        "framePrefix": "fish_dragon_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_big",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left",
+      "die": {
+        "folder": "sprites/fish/ai/dragon/die",
+        "framePrefix": "fish_dragon_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "behaviorTags": [
+      "circle",
+      "summon"
+    ],
+    "collectionSetIds": [
+      "boss_legend"
+    ],
+    "rareSizeShowcase": true,
+    "archive": {
+      "story": "黄金龙鱼王是传说海域的传说目标，常见行为：circle、summon，在猎场中承担Boss 压制定位。",
+      "habitat": "传说海域",
+      "collectorNote": "房间核心挑战目标，需要持续压制并留意逃离预警。",
+      "trait": "黄金龙鱼王会以盘旋和召唤节奏制造战场压力，金色长身醒目但捕获窗口很窄，适合留足火力追击。"
+    }
+  },
+  {
+    "id": "golden_shark",
+    "name": "黄金鲨鱼王",
+    "family": "shark",
+    "tier": 16,
+    "rarity": "legend",
+    "sizeBand": "boss",
+    "color": "#f6c23a",
+    "radius": 126,
+    "speed": 28,
+    "hp": 20,
+    "score": 520,
+    "coinReward": 160,
+    "amplitude": 10,
+    "frequency": 0.45,
+    "spawnWeight": 1,
+    "minPhase": 3,
+    "maxPhase": 3,
+    "catchBase": 0.09,
+    "visual": {
+      "size": "boss",
+      "icon": "ui/icon/fish/ai/fish_golden_shark_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.08,
+      "swim": {
+        "folder": "sprites/fish/ai/golden_shark/swim",
+        "framePrefix": "fish_golden_shark_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "skeleton": {
+        "folder": "sprites/fish/ai/golden_shark/skeleton",
+        "parts": {
+          "body": "body",
+          "tail": "tail"
+        },
+        "tailPivot": {
+          "x": 0.6576,
+          "y": 0.4988
+        },
+        "tailSwingDeg": 5,
+        "finSwingDeg": 2,
+        "bodyBob": 1.5,
+        "bodyRollDeg": 1.2,
+        "swimRate": 2.8
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_big",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left",
+      "die": {
+        "folder": "sprites/fish/ai/golden_shark/die",
+        "framePrefix": "fish_golden_shark_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "behaviorTags": [
+      "dash",
+      "fast_escape"
+    ],
+    "collectionSetIds": [
+      "boss_legend"
+    ],
+    "rareSizeShowcase": true,
+    "archive": {
+      "story": "黄金鲨鱼王是外海猎场的传说目标，常见行为：dash、fast_escape，在猎场中承担Boss 压制定位。",
+      "habitat": "外海猎场",
+      "collectorNote": "房间核心挑战目标，需要持续压制并留意逃离预警。",
+      "trait": "黄金鲨鱼王冲刺欲望强，金色背线容易锁定但速度压迫明显，需要预判它的逃逸路线。"
+    }
+  },
+  {
+    "id": "crimson_tiger_shark",
+    "name": "赤焰虎鲨王",
+    "family": "shark",
+    "tier": 17,
+    "rarity": "legend",
+    "sizeBand": "boss",
+    "color": "#d93445",
+    "radius": 123,
+    "speed": 29,
+    "hp": 22,
+    "score": 560,
+    "coinReward": 175,
+    "amplitude": 11,
+    "frequency": 0.52,
+    "spawnWeight": 1,
+    "minPhase": 3,
+    "maxPhase": 3,
+    "catchBase": 0.085,
+    "visual": {
+      "size": "boss",
+      "icon": "ui/icon/fish/ai/fish_crimson_tiger_shark_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.08,
+      "swim": {
+        "folder": "sprites/fish/ai/crimson_tiger_shark/swim",
+        "framePrefix": "fish_crimson_tiger_shark_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "skeleton": {
+        "folder": "sprites/fish/ai/crimson_tiger_shark/skeleton",
+        "parts": {
+          "body": "body",
+          "tail": "tail"
+        },
+        "tailPivot": {
+          "x": 0.3385,
+          "y": 0.5
+        },
+        "tailSwingDeg": 6,
+        "finSwingDeg": 3,
+        "bodyBob": 2,
+        "bodyRollDeg": 2.0,
+        "swimRate": 3.0
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_big",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "right",
+      "die": {
+        "folder": "sprites/fish/ai/crimson_tiger_shark/die",
+        "framePrefix": "fish_crimson_tiger_shark_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "archive": {
+      "story": "赤焰虎鲨王是外海猎场的传说目标，在猎场中承担Boss 压制定位。",
+      "habitat": "外海猎场",
+      "collectorNote": "房间核心挑战目标，需要持续压制并留意逃离预警。",
+      "trait": "赤焰虎鲨王红色虎纹极具攻击感，移动比普通 Boss 更躁动，适合在转向前压住头部路线。"
+    }
+  },
+  {
+    "id": "sapphire_hammerhead",
+    "name": "蓝宝锤头鲨王",
+    "family": "shark",
+    "tier": 18,
+    "rarity": "legend",
+    "sizeBand": "boss",
+    "color": "#36b4ff",
+    "radius": 126,
+    "speed": 28,
+    "hp": 24,
+    "score": 620,
+    "coinReward": 190,
+    "amplitude": 10,
+    "frequency": 0.48,
+    "spawnWeight": 1,
+    "minPhase": 3,
+    "maxPhase": 3,
+    "catchBase": 0.078,
+    "visual": {
+      "size": "boss",
+      "icon": "ui/icon/fish/ai/fish_sapphire_hammerhead_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.1,
+      "swim": {
+        "folder": "sprites/fish/ai/sapphire_hammerhead/swim",
+        "framePrefix": "fish_sapphire_hammerhead_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "skeleton": {
+        "folder": "sprites/fish/ai/sapphire_hammerhead/skeleton",
+        "parts": {
+          "body": "body",
+          "tail": "tail"
+        },
+        "tailPivot": {
+          "x": 0.6523,
+          "y": 0.5
+        },
+        "tailSwingDeg": 6,
+        "finSwingDeg": 3,
+        "bodyBob": 2,
+        "bodyRollDeg": 1.8,
+        "swimRate": 2.8
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_big",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left",
+      "die": {
+        "folder": "sprites/fish/ai/sapphire_hammerhead/die",
+        "framePrefix": "fish_sapphire_hammerhead_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "archive": {
+      "story": "蓝宝锤头鲨王是外海猎场的传说目标，在猎场中承担Boss 压制定位。",
+      "habitat": "外海猎场",
+      "collectorNote": "房间核心挑战目标，需要持续压制并留意逃离预警。",
+      "trait": "蓝宝锤头鲨王锤头轮廓宽大但真正命中收益集中在身体中线，适合稳住炮口持续跟踪。"
+    }
+  },
+  {
+    "id": "abyss_ghost_shark",
+    "name": "深渊幽灵鲨王",
+    "family": "deepsea",
+    "tier": 19,
+    "rarity": "legend",
+    "sizeBand": "boss",
+    "color": "#9a4dff",
+    "radius": 132,
+    "speed": 27,
+    "hp": 26,
+    "score": 700,
+    "coinReward": 210,
+    "amplitude": 12,
+    "frequency": 0.5,
+    "spawnWeight": 1,
+    "minPhase": 3,
+    "maxPhase": 3,
+    "catchBase": 0.07,
+    "visual": {
+      "size": "boss",
+      "icon": "ui/icon/fish/ai/fish_abyss_ghost_shark_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.12,
+      "swim": {
+        "folder": "sprites/fish/ai/abyss_ghost_shark/swim",
+        "framePrefix": "fish_abyss_ghost_shark_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "skeleton": {
+        "folder": "sprites/fish/ai/abyss_ghost_shark/skeleton",
+        "parts": {
+          "body": "body",
+          "tail": "tail"
+        },
+        "tailPivot": {
+          "x": 0.3438,
+          "y": 0.5
+        },
+        "tailSwingDeg": 7,
+        "finSwingDeg": 3,
+        "bodyBob": 2.2,
+        "bodyRollDeg": 2.2,
+        "swimRate": 3.2
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_big",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "right",
+      "die": {
+        "folder": "sprites/fish/ai/abyss_ghost_shark/die",
+        "framePrefix": "fish_abyss_ghost_shark_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "behaviorTags": [
+      "dash",
+      "guard"
+    ],
+    "collectionSetIds": [
+      "boss_legend"
+    ],
+    "rareSizeShowcase": true,
+    "archive": {
+      "story": "深渊幽灵鲨王是深渊冷流的传说目标，常见行为：dash、guard，在猎场中承担Boss 压制定位。",
+      "habitat": "深渊冷流",
+      "collectorNote": "房间核心挑战目标，需要持续压制并留意逃离预警。",
+      "trait": "深渊幽灵鲨王紫色冷光和幽暗身形容易融入深海背景，兼具冲刺和防守节奏，是后期高压目标。"
+    }
+  },
+  {
+    "id": "golden_great_white",
+    "name": "黄金大白鲨",
+    "family": "shark",
+    "tier": 19,
+    "rarity": "legend",
+    "sizeBand": "boss",
+    "color": "#d4a017",
+    "radius": 189,
+    "speed": 24,
+    "hp": 28,
+    "score": 780,
+    "coinReward": 215,
+    "amplitude": 9,
+    "frequency": 0.43,
+    "spawnWeight": 1,
+    "minPhase": 2,
+    "maxPhase": 3,
+    "catchBase": 0.029,
+    "visual": {
+      "size": "boss",
+      "icon": "ui/icon/fish/ai/fish_golden_great_white_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.22,
+      "swim": {
+        "folder": "sprites/fish/ai/golden_great_white/swim",
+        "framePrefix": "fish_golden_great_white_swim_",
+        "frameCount": 20,
+        "fps": 12,
+        "loop": true
+      },
+      "skeleton": {
+        "folder": "sprites/fish/ai/golden_great_white/skeleton",
+        "parts": {
+          "body": "body",
+          "tail": "tail"
+        },
+        "tailPivot": {
+          "x": 0.3691,
+          "y": 0.5
+        },
+        "tailSwingDeg": 8,
+        "finSwingDeg": 0,
+        "bodyBob": 1.6,
+        "bodyRollDeg": 1.2,
+        "swimRate": 2.7
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_big",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "right",
+      "die": {
+        "folder": "sprites/fish/ai/golden_great_white/die",
+        "framePrefix": "fish_golden_great_white_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "behaviorTags": [
+      "dash",
+      "guard"
+    ],
+    "collectionSetIds": [
+      "boss_legend"
+    ],
+    "rareSizeShowcase": true,
+    "archive": {
+      "story": "黄金大白鲨是深海猎场的传说级 Boss，全身覆盖金属光泽的黄金鳞甲，每次尾摆都带着沉重的压迫感。",
+      "habitat": "深渊极光 / 远古遗迹",
+      "collectorNote": "20 帧流畅游泳动画，尾摆节奏自然有力，适合高倍率炮台持续追击。",
+      "trait": "黄金大白鲨体型巨大、金色鳞甲闪耀，游动沉稳但冲刺凶猛，是后期玩家的核心挑战目标。"
+    }
+  },
+  {
+    "id": "alligator_snapping_turtle_boss",
+    "name": "鳄龟霸主",
+    "family": "turtle",
+    "tier": 19,
+    "rarity": "legend",
+    "sizeBand": "boss",
+    "color": "#6f6553",
+    "radius": 178,
+    "speed": 21,
+    "hp": 30,
+    "score": 810,
+    "coinReward": 238,
+    "amplitude": 7,
+    "frequency": 0.34,
+    "spawnWeight": 1,
+    "minPhase": 2,
+    "maxPhase": 3,
+    "catchBase": 0.031,
+    "visual": {
+      "size": "boss",
+      "icon": "ui/icon/fish/ai/fish_alligator_snapping_turtle_boss_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.26,
+      "swim": {
+        "folder": "sprites/fish/ai/alligator_snapping_turtle_boss/swim",
+        "framePrefix": "fish_alligator_snapping_turtle_boss_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "skeleton": {
+        "folder": "sprites/fish/ai/alligator_snapping_turtle_boss/skeleton",
+        "motionProfile": "armored",
+        "parts": {
+          "body": "body",
+          "head": "head",
+          "tail": "tail"
+        },
+        "headPivot": {
+          "x": 0.2865,
+          "y": 0.588
+        },
+        "tailPivot": {
+          "x": 0.8255,
+          "y": 0.5718
+        },
+        "tailSwingDeg": 5,
+        "finSwingDeg": 0,
+        "bodyBob": 1.1,
+        "bodyRollDeg": 0.9,
+        "swimRate": 2.0
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_big",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "right",
+      "die": {
+        "folder": "sprites/fish/ai/alligator_snapping_turtle_boss/die",
+        "framePrefix": "fish_alligator_snapping_turtle_boss_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "behaviorTags": [
+      "guard",
+      "dash"
+    ],
+    "collectionSetIds": [
+      "boss_legend"
+    ],
+    "rareSizeShowcase": true,
+    "archive": {
+      "story": "鳄龟霸主背负锯刺重甲，在浅海断层边缘缓慢巡游，像一块会移动的古代礁岩。",
+      "habitat": "断层浅湾 / 古礁裂谷",
+      "collectorNote": "适合高倍率持续压制，等头部探出和尾部摆动时抓节奏。",
+      "trait": "它不像鲨鱼那样高速穿刺，而是用厚甲、咬合和短促冲刺制造压迫，是偏重装型的 Boss。"
+    }
+  },
+  {
+    "id": "ancient_great_white",
+    "name": "远古大白鲨",
+    "family": "shark",
+    "tier": 20,
+    "rarity": "legend",
+    "sizeBand": "boss",
+    "color": "#9aa79a",
+    "radius": 135,
+    "speed": 26,
+    "hp": 28,
+    "score": 760,
+    "coinReward": 230,
+    "amplitude": 9,
+    "frequency": 0.42,
+    "spawnWeight": 1,
+    "minPhase": 1,
+    "maxPhase": 3,
+    "catchBase": 0.066,
+    "visual": {
+      "size": "boss",
+      "icon": "ui/icon/fish/ai/fish_ancient_great_white_icon",
+      "shadow": "sprites/common/shadow_fish_mid",
+      "shadowScale": 1.14,
+      "swim": {
+        "folder": "sprites/fish/ai/ancient_great_white/swim",
+        "framePrefix": "fish_ancient_great_white_swim_",
+        "frameCount": 6,
+        "fps": 6,
+        "loop": true
+      },
+      "skeleton": {
+        "folder": "sprites/fish/ai/ancient_great_white/skeleton",
+        "parts": {
+          "body": "body_v2",
+          "tail": "tail_v2"
+        },
+        "tailPivot": {
+          "x": 0.792,
+          "y": 0.4813
+        },
+        "tailSwingDeg": 9,
+        "finSwingDeg": 0,
+        "bodyBob": 1.4,
+        "bodyRollDeg": 1.0,
+        "swimRate": 2.6
+      },
+      "hitEffectId": "fx_hit_spark_blue",
+      "catchEffectId": "fx_coin_burst_big",
+      "deathEffectId": "fx_bubble_pop_small",
+      "facing": "left",
+      "die": {
+        "folder": "sprites/fish/ai/ancient_great_white/die",
+        "framePrefix": "fish_ancient_great_white_die_",
+        "frameCount": 5,
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "behaviorTags": [
+      "dash",
+      "guard"
+    ],
+    "collectionSetIds": [
+      "boss_legend"
+    ],
+    "rareSizeShowcase": true,
+    "archive": {
+      "story": "远古大白鲨是外海猎场的史前传说目标，厚重背鳍和巨型咬合轮廓让 Boss 波次更有压迫感。",
+      "habitat": "远古外海",
+      "collectorNote": "房间核心挑战目标，游动沉重但冲刺压迫明显，适合高倍率炮台持续追击。",
+      "trait": "远古大白鲨体型最大、游动沉重但冲刺压迫强，适合用高等级炮台长期锁定头身连接处。"
+    }
+  }
+]

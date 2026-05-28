@@ -1,0 +1,14 @@
+# Dedicated Python
+G:/it/small_produce/capture_fish/tools/audio_models/.venv/Scripts/python.exe
+
+# Install AudioCraft when ready to download dependencies
+G:/study/ai/software/ComfyUI-WAN2.1/python/python.exe G:/it/small_produce/capture_fish/tools/audio_models/install_musicgen_env.py --with-audiocraft
+
+# Reef arcade BGM draft
+G:/it/small_produce/capture_fish/tools/audio_models/.venv/Scripts/python.exe G:/it/small_produce/capture_fish/tools/audio_models/generate_musicgen.py --model facebook/musicgen-small --duration 20 --hf-endpoint https://hf-mirror.com --prompt "loopable upbeat underwater arcade fishing game music, tropical coral reef, bright synth bells, soft marimba, light electronic drums, bubbly water texture, no vocals, no lyrics" --output G:/it/small_produce/capture_fish/results/audio_candidates/musicgen/reef_arcade_loop.wav
+
+# Boss tension BGM draft
+G:/it/small_produce/capture_fish/tools/audio_models/.venv/Scripts/python.exe G:/it/small_produce/capture_fish/tools/audio_models/generate_musicgen.py --model facebook/musicgen-small --duration 20 --hf-endpoint https://hf-mirror.com --prompt "loopable underwater boss battle tension music, deep sea arcade game, pulsing low synth, taiko-like hits, dark water ambience, heroic brass stabs, no vocals, no lyrics" --output G:/it/small_produce/capture_fish/results/audio_candidates/musicgen/boss_tension_loop.wav
+
+# Fish tide warning music draft
+G:/it/small_produce/capture_fish/tools/audio_models/.venv/Scripts/python.exe G:/it/small_produce/capture_fish/tools/audio_models/generate_musicgen.py --model facebook/musicgen-small --duration 8 --hf-endpoint https://hf-mirror.com --prompt "short loopable fish tide warning cue for underwater arcade fishing game, rising watery synth, urgent bells, fast bubbles, no vocals, no lyrics" --output G:/it/small_produce/capture_fish/results/audio_candidates/musicgen/fish_tide_warning_loop.wav

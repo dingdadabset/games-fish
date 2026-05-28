@@ -1,0 +1,29 @@
+[
+  {
+    "phase": 1,
+    "minScore": 0,
+    "maxScore": 120,
+    "spawnInterval": 0.82,
+    "speedMultiplier": 1,
+    "rareFishWeight": 1,
+    "schoolChance": 0.42
+  },
+  {
+    "phase": 2,
+    "minScore": 121,
+    "maxScore": 320,
+    "spawnInterval": 0.9,
+    "speedMultiplier": 1.08,
+    "rareFishWeight": 1.15,
+    "schoolChance": 0.25
+  },
+  {
+    "phase": 3,
+    "minScore": 321,
+    "maxScore": 999999,
+    "spawnInterval": 0.74,
+    "speedMultiplier": 1.18,
+    "rareFishWeight": 1.35,
+    "schoolChance": 0.33
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "cannonStars": true,
+  "cannonSkins": true,
+  "cannonSkills": true,
+  "fishSetRewards": true,
+  "activityCenter": true,
+  "multiplayerSeason": true,
+  "analyticsDashboard": true,
+  "remoteConfig": true,
+  "cannonArchetypes": true,
+  "showcaseCabinet": true,
+  "achievements": true,
+  "contentPreview": true
+}

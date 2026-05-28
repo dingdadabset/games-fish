@@ -1,0 +1,83 @@
+[
+  {
+    "level": 4,
+    "unlockCoins": 2800,
+    "requireScore": 700,
+    "requireThemeId": "wreck_night",
+    "requireChallengeStars": 0,
+    "requireMaterials": []
+  },
+  {
+    "level": 5,
+    "unlockCoins": 5500,
+    "requireScore": 1200,
+    "requireThemeId": "wreck_night",
+    "requireChallengeStars": 3,
+    "requireMaterials": []
+  },
+  {
+    "level": 6,
+    "unlockCoins": 10000,
+    "requireScore": 1800,
+    "requireThemeId": "deep_shipwreck_01",
+    "requireChallengeStars": 6,
+    "requireMaterials": [
+      {
+        "materialId": "cannon_core",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "level": 7,
+    "unlockCoins": 18000,
+    "requireScore": 2600,
+    "requireThemeId": "deep_shipwreck_01",
+    "requireChallengeStars": 9,
+    "requireMaterials": [
+      {
+        "materialId": "cannon_core",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "level": 8,
+    "unlockCoins": 30000,
+    "requireScore": 3600,
+    "requireThemeId": "deep_shipwreck_02",
+    "requireChallengeStars": 12,
+    "requireMaterials": [
+      {
+        "materialId": "cannon_core",
+        "count": 6
+      }
+    ]
+  },
+  {
+    "level": 9,
+    "unlockCoins": 48000,
+    "requireScore": 5000,
+    "requireThemeId": "deep_shipwreck_03",
+    "requireChallengeStars": 16,
+    "requireMaterials": [
+      {
+        "materialId": "cannon_core",
+        "count": 8
+      }
+    ]
+  },
+  {
+    "level": 10,
+    "unlockCoins": 75000,
+    "requireScore": 6800,
+    "requireThemeId": "deep_shipwreck_03",
+    "requireChallengeStars": 20,
+    "requireMaterials": [
+      {
+        "materialId": "cannon_core",
+        "count": 10
+      }
+    ]
+  }
+]

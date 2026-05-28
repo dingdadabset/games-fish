@@ -1,0 +1,50 @@
+[
+  {
+    "themeId": "reef_day",
+    "weatherEvents": [
+      { "id": "reef_sun_tide", "label": "浅海阳光潮", "chance": 0.35, "durationSeconds": 45, "rareFishWeightBonus": 0.15, "fishTideChanceBonus": 0.08, "hint": "阳光潮提升小鱼群和鱼潮出现节奏。" }
+    ],
+    "zones": [
+      { "id": "reef_bonus_ring", "label": "珊瑚奖励区", "type": "reward", "durationSeconds": 24, "rewardMultiplier": 1.18, "radius": 170, "hint": "奖励区内捕获金币提升。" }
+    ],
+    "tasks": [
+      { "id": "reef_combo", "title": "浅海连捕", "target": 12, "source": "caughtFish", "rewardXp": 80 }
+    ],
+    "masteryRewards": [
+      { "level": 2, "title": "浅海熟手", "coins": 120 },
+      { "level": 4, "title": "珊瑚巡游者", "coins": 260 }
+    ]
+  },
+  {
+    "themeId": "wreck_night",
+    "weatherEvents": [
+      { "id": "wreck_dark_current", "label": "沉船暗流", "chance": 0.32, "durationSeconds": 50, "speedMultiplier": 1.08, "rareFishWeightBonus": 0.22, "hint": "暗流会加快沉船鱼群游动，并提高稀有追击目标出现权重。" }
+    ],
+    "zones": [
+      { "id": "wreck_treasure_zone", "label": "宝藏追踪区", "type": "reward", "durationSeconds": 26, "rewardMultiplier": 1.24, "radius": 150, "hint": "进入沉船宝藏区后，章鱼、剑鱼与宝藏鱼的收益更高。" }
+    ],
+    "tasks": [
+      { "id": "wreck_treasure", "title": "沉船宝藏追踪", "target": 2, "source": "treasureCaught", "rewardXp": 110 }
+    ],
+    "masteryRewards": [
+      { "level": 2, "title": "沉船探宝者", "coins": 150 },
+      { "level": 4, "title": "暗流猎手", "coins": 320 }
+    ]
+  },
+  {
+    "themeId": "deep_shipwreck_01",
+    "weatherEvents": [
+      { "id": "deep_pressure", "label": "深海压强", "chance": 0.3, "durationSeconds": 55, "speedMultiplier": 0.94, "bossRewardBonus": 0.18, "hint": "深海压强降低鱼速，并提高 Boss 收益。" }
+    ],
+    "zones": [
+      { "id": "deep_abyss_focus", "label": "深渊集火区", "type": "danger", "durationSeconds": 28, "bossRewardBonus": 0.22, "radius": 180, "hint": "深渊区域适合集中火力追击 Boss。" }
+    ],
+    "tasks": [
+      { "id": "deep_boss", "title": "深海 Boss 压制", "target": 1, "source": "bossCaught", "rewardXp": 150 }
+    ],
+    "masteryRewards": [
+      { "level": 2, "title": "深海观察员", "coins": 180 },
+      { "level": 4, "title": "深渊征服者", "coins": 380 }
+    ]
+  }
+]

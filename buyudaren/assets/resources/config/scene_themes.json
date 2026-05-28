@@ -1,0 +1,176 @@
+[
+  {
+    "id": "reef_day",
+    "name": "珊瑚浅滩",
+    "tag": "新手浅滩",
+    "recommendedCannonLevel": 1,
+    "specialOutput": "小丑鱼、霓虹灯鱼与浅海群游鱼高频出现，中段由蝶鱼与刺尾鱼抬升收益，石斑王与大白鲨负责压轴",
+    "unlockScore": 0,
+    "exclusiveFishIds": [
+      "clown",
+      "blue_tang",
+      "neon_tetra",
+      "mandarin_fish",
+      "royal_gramma",
+      "fire_goby",
+      "cardinalfish",
+      "yellow_damsel",
+      "fairy_wrasse",
+      "green_chromis",
+      "copperband_butterfly",
+      "raccoon_butterfly",
+      "zebra_reef_fish",
+      "parrotfish",
+      "coral_tang",
+      "rainbow_butterflyfish",
+      "coral_grouper_king",
+      "ancient_great_white",
+      "golden_great_white"
+    ],
+    "designResolution": {
+      "width": 1280,
+      "height": 720
+    },
+    "bgm": "audio/bgm/reef_arcade_loop",
+    "layers": [
+      {
+        "name": "reef_day_base",
+        "sprite": "sprites/scene/reef_day/bg_far",
+        "zIndex": 0,
+        "speed": 0
+      }
+    ],
+    "ambientEffectIds": [
+      "fx_ambient_reef_bubbles"
+    ]
+  },
+  {
+    "id": "wreck_night",
+    "name": "沉船海域",
+    "tag": "宝藏航线",
+    "recommendedCannonLevel": 3,
+    "specialOutput": "灯笼鱼、章鱼、蟹类与海鳗构成沉船主力鱼群，宝藏锦鲤与剑鱼负责高值追击，整体收益节奏偏中期爆发",
+    "unlockScore": 300,
+    "exclusiveFishIds": [
+      "lanternfish",
+      "red_snapper",
+      "jellyfish",
+      "swordfish",
+      "moray_eel",
+      "octopus",
+      "crab",
+      "jade_carp",
+      "manta_ray"
+    ],
+    "designResolution": {
+      "width": 1280,
+      "height": 720
+    },
+    "bgm": "audio/bgm/wreck_treasure_tension_loop",
+    "previewSprite": "sprites/scene/wreck_night/bg_far",
+    "layers": [
+      {
+        "name": "wreck_night_base",
+        "sprite": "sprites/scene/wreck_night/bg_far",
+        "zIndex": 0,
+        "speed": 0
+      }
+    ],
+    "ambientEffectIds": [
+      "fx_ambient_wreck_creak"
+    ]
+  },
+  {
+    "id": "deep_shipwreck_01",
+    "name": "深海沉船一",
+    "tag": "高阶鱼群",
+    "recommendedCannonLevel": 5,
+    "specialOutput": "深海专属鳐鱼、剑鱼和海鳗收益更高",
+    "unlockScore": 900,
+    "exclusiveFishIds": [
+      "manta_ray",
+      "swordfish",
+      "moray_eel",
+      "jade_carp",
+      "lionfish"
+    ],
+    "designResolution": {
+      "width": 1280,
+      "height": 720
+    },
+    "bgm": "audio/bgm/wreck_treasure_tension_loop",
+    "layers": [
+      {
+        "name": "deep_shipwreck_arena_01",
+        "sprite": "sprites/scene/deep_shipwreck_01/bg_far",
+        "zIndex": 0,
+        "speed": 0
+      }
+    ],
+    "ambientEffectIds": [
+      "fx_ambient_wreck_creak"
+    ]
+  },
+  {
+    "id": "deep_shipwreck_02",
+    "name": "深海沉船二",
+    "tag": "深海挑战",
+    "recommendedCannonLevel": 7,
+    "specialOutput": "高阶深海专属鲨类与鱼潮，适合高倍率爆发",
+    "unlockScore": 1800,
+    "exclusiveFishIds": [
+      "whale_shark",
+      "crimson_tiger_shark",
+      "sapphire_hammerhead",
+      "manta_ray",
+      "swordfish"
+    ],
+    "designResolution": {
+      "width": 1280,
+      "height": 720
+    },
+    "bgm": "audio/bgm/abyss_boss_pressure_loop",
+    "layers": [
+      {
+        "name": "deep_shipwreck_arena_02",
+        "sprite": "sprites/scene/deep_shipwreck_02/bg_far",
+        "zIndex": 0,
+        "speed": 0
+      }
+    ],
+    "ambientEffectIds": [
+      "fx_ambient_abyss_drone"
+    ]
+  },
+  {
+    "id": "deep_shipwreck_03",
+    "name": "深海沉船三",
+    "tag": "Boss 深渊",
+    "recommendedCannonLevel": 9,
+    "specialOutput": "深渊专属 Boss 与传奇鱼出现价值最高",
+    "unlockScore": 3200,
+    "exclusiveFishIds": [
+      "dragon",
+      "golden_shark",
+      "abyss_ghost_shark",
+      "whale_shark",
+      "sapphire_hammerhead"
+    ],
+    "designResolution": {
+      "width": 1280,
+      "height": 720
+    },
+    "bgm": "audio/bgm/abyss_boss_pressure_loop",
+    "layers": [
+      {
+        "name": "deep_shipwreck_arena_03",
+        "sprite": "sprites/scene/deep_shipwreck_03/bg_far",
+        "zIndex": 0,
+        "speed": 0
+      }
+    ],
+    "ambientEffectIds": [
+      "fx_ambient_abyss_drone"
+    ]
+  }
+]

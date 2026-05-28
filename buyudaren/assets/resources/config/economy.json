@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "notes": "统一基础经济表：集中鱼倍率、炮弹消耗、金币产出、任务奖励、救济金币、活动奖励和每分钟风险评估，供调参和验收使用。",
+  "cannonRows": [
+    {
+      "level": 1,
+      "fireCost": 1,
+      "cooldown": 0.2,
+      "spendPerMinute": 300
+    },
+    {
+      "level": 2,
+      "fireCost": 2,
+      "cooldown": 0.18,
+      "spendPerMinute": 667
+    },
+    {
+      "level": 3,
+      "fireCost": 3,
+      "cooldown": 0.16,
+      "spendPerMinute": 1125
+    },
+    {
+      "level": 4,
+      "fireCost": 4,
+      "cooldown": 0.145,
+      "spendPerMinute": 1655
+    },
+    {
+      "level": 5,
+      "fireCost": 5,
+      "cooldown": 0.13,
+      "spendPerMinute": 2308
+    },
+    {
+      "level": 6,
+      "fireCost": 6,
+      "cooldown": 0.12,
+      "spendPerMinute": 3000
+    },
+    {
+      "level": 7,
+      "fireCost": 7,
+      "cooldown": 0.11,
+      "spendPerMinute": 3818
+    },
+    {
+      "level": 8,
+      "fireCost": 8,
+      "cooldown": 0.1,
+      "spendPerMinute": 4800
+    },
+    {
+      "level": 9,
+      "fireCost": 9,
+      "cooldown": 0.09,
+      "spendPerMinute": 6000
+    },
+    {
+      "level": 10,
+      "fireCost": 10,
+      "cooldown": 0.08,
+      "spendPerMinute": 7500
+    }
+  ],
+  "fishRows": [
+    {
+      "fishId": "clown",
+      "multiplier": 2,
+      "catchBase": 0.428,
+      "coinReward": 2,
+      "expectedReturn1x": 0.86,
+      "riskBand": "stable"
+    },
+    {
+      "fishId": "blue_tang",
+      "multiplier": 4,
+      "catchBase": 0.406,
+      "coinReward": 4,
+      "expectedReturn1x": 1.62,
+      "riskBand": "stable"
+    },
+    {
+      "fishId": "puffer",
+      "multiplier": 8,
+      "catchBase": 0.384,
+      "coinReward": 8,
+      "expectedReturn1x": 3.07,
+      "riskBand": "stable"
+    },
+    {
+      "fishId": "angelfish",
+      "multiplier": 9,
+      "catchBase": 0.38,
+      "coinReward": 9,
+      "expectedReturn1x": 3.42,
+      "riskBand": "stable"
+    },
+    {
+      "fishId": "manta_ray",
+      "multiplier": 42,
+      "catchBase": 0.19,
+      "coinReward": 42,
+      "expectedReturn1x": 7.98,
+      "riskBand": "swing"
+    },
+    {
+      "fishId": "swordfish",
+      "multiplier": 50,
+      "catchBase": 0.172,
+      "coinReward": 50,
+      "expectedReturn1x": 8.6,
+      "riskBand": "swing"
+    },
+    {
+      "fishId": "moray_eel",
+      "multiplier": 66,
+      "catchBase": 0.151,
+      "coinReward": 66,
+      "expectedReturn1x": 9.97,
+      "riskBand": "swing"
+    },
+    {
+      "fishId": "whale_shark",
+      "multiplier": 100,
+      "catchBase": 0.108,
+      "coinReward": 100,
+      "expectedReturn1x": 10.8,
+      "riskBand": "jackpot"
+    },
+    {
+      "fishId": "dragon",
+      "multiplier": 145,
+      "catchBase": 0.082,
+      "coinReward": 145,
+      "expectedReturn1x": 11.89,
+      "riskBand": "jackpot"
+    },
+    {
+      "fishId": "golden_shark",
+      "multiplier": 168,
+      "catchBase": 0.074,
+      "coinReward": 168,
+      "expectedReturn1x": 12.43,
+      "riskBand": "jackpot"
+    },
+    {
+      "fishId": "abyss_ghost_shark",
+      "multiplier": 210,
+      "catchBase": 0.06,
+      "coinReward": 210,
+      "expectedReturn1x": 12.6,
+      "riskBand": "jackpot"
+    }
+  ],
+  "taskRewards": [
+    {
+      "source": "catch_30",
+      "reward": 80
+    },
+    {
+      "source": "fever_1",
+      "reward": 70
+    },
+    {
+      "source": "treasure_1",
+      "reward": 90
+    },
+    {
+      "source": "high_level_hits_20",
+      "reward": 80
+    },
+    {
+      "source": "tide_1",
+      "reward": 60
+    },
+    {
+      "source": "collect_5",
+      "reward": 160
+    },
+    {
+      "source": "collect_10",
+      "reward": 320
+    },
+    {
+      "source": "collect_20",
+      "reward": 720
+    },
+    {
+      "source": "collect_30",
+      "reward": 1200
+    },
+    {
+      "source": "fish_tide_base",
+      "reward": 45
+    },
+    {
+      "source": "room_task_shared",
+      "reward": 50
+    },
+    {
+      "source": "room_task_catch_count",
+      "reward": 80
+    },
+    {
+      "source": "room_task_shared_boss",
+      "reward": 120
+    },
+    {
+      "source": "room_task_tide_push",
+      "reward": 70
+    },
+    {
+      "source": "room_boss_team",
+      "reward": 120
+    },
+    {
+      "source": "room_boss_mvp",
+      "reward": 180
+    }
+  ],
+  "reliefRewards": [
+    {
+      "source": "session_auto_relief",
+      "reward": 60,
+      "dailyLimit": 0
+    },
+    {
+      "source": "low_coin_rescue",
+      "reward": 90,
+      "dailyLimit": 2
+    }
+  ],
+  "activityRewards": [
+    {
+      "source": "daily_login_gift",
+      "reward": 120,
+      "dailyLimit": 1
+    },
+    {
+      "source": "weekend_tide",
+      "reward": 180,
+      "dailyLimit": 1
+    },
+    {
+      "source": "deep_boss_day",
+      "reward": 260,
+      "dailyLimit": 1
+    },
+    {
+      "source": "limited_collection",
+      "reward": 220,
+      "dailyLimit": 1
+    },
+    {
+      "source": "rookie_growth_chain_step",
+      "reward": 80,
+      "dailyLimit": 3
+    },
+    {
+      "source": "rookie_growth_chain_final_chest",
+      "reward": 260,
+      "dailyLimit": 1
+    }
+  ],
+  "riskProfiles": [
+    {
+      "id": "new_player_1x_3x",
+      "title": "新手 1x-3x 稳定期",
+      "phase": 1,
+      "cannonLevels": [
+        1,
+        2,
+        3
+      ],
+      "averageSpendPerMinute": 420,
+      "averageReturnPerMinute": 455,
+      "bankruptRisk": "low",
+      "highMultiplierVolatility": "low",
+      "tuningNote": "首局保护限制高倍率，救济与任务奖励覆盖 3-5 分钟低倍率消耗。"
+    },
+    {
+      "id": "growth_3x_6x",
+      "title": "成长 3x-6x 波动期",
+      "phase": 2,
+      "cannonLevels": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "averageSpendPerMinute": 1280,
+      "averageReturnPerMinute": 1190,
+      "bankruptRisk": "medium",
+      "highMultiplierVolatility": "medium",
+      "tuningNote": "依赖每日任务、图鉴套装和鱼潮补足长线循环，鼓励换地图追专属鱼。"
+    },
+    {
+      "id": "advanced_7x_10x",
+      "title": "高阶 7x-10x 高风险期",
+      "phase": 3,
+      "cannonLevels": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "averageSpendPerMinute": 3600,
+      "averageReturnPerMinute": 3280,
+      "bankruptRisk": "high",
+      "highMultiplierVolatility": "high",
+      "tuningNote": "大鱼、Boss、狂热和鱼潮形成爆发收益，但连续空炮会快速亏损。"
+    }
+  ]
+}

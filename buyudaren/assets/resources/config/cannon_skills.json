@@ -1,0 +1,35 @@
+[
+  {
+    "id": "wide_net",
+    "name": "广域电网",
+    "description": "短时间提升网半径，适合鱼潮和密集鱼群。",
+    "requiredLevel": 2,
+    "unlockCost": 260,
+    "cooldown": 28,
+    "duration": 6,
+    "effectType": "wide_net",
+    "icon": "ui/icon/skill"
+  },
+  {
+    "id": "rapid_fire",
+    "name": "急速连射",
+    "description": "短时间降低发射间隔，追击 Boss 和稀有鱼更顺手。",
+    "requiredLevel": 4,
+    "unlockCost": 680,
+    "cooldown": 36,
+    "duration": 5,
+    "effectType": "rapid_fire",
+    "icon": "ui/icon/skill"
+  },
+  {
+    "id": "freeze_wave",
+    "name": "冰封鱼群",
+    "description": "释放冰冻波，让屏幕内鱼群短暂减速。",
+    "requiredLevel": 6,
+    "unlockCost": 1280,
+    "cooldown": 44,
+    "duration": 4,
+    "effectType": "freeze_wave",
+    "icon": "ui/icon/skill"
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "reef_timer_60",
+    "title": "浅海 60 秒捕获",
+    "description": "限制 3x 以下炮台，在浅海快速捕获鱼群，训练基础节奏。",
+    "mode": "timed_catch",
+    "active": true,
+    "themeId": "reef_day",
+    "unlockScore": 0,
+    "durationSeconds": 60,
+    "cannonLevelCap": 3,
+    "targetFishIds": ["clown", "blue_tang", "puffer"],
+    "starRules": [
+      { "stars": 1, "metric": "caughtFish", "target": 8 },
+      { "stars": 2, "metric": "caughtFish", "target": 16 },
+      { "stars": 3, "metric": "caughtFish", "target": 26 }
+    ],
+    "rewards": [
+      { "stars": 1, "coins": 90 },
+      { "stars": 2, "coins": 160, "materialId": "cannon_core", "materialCount": 1 },
+      { "stars": 3, "coins": 260, "materialId": "cannon_core", "materialCount": 2, "titleId": "reef_speedster" }
+    ]
+  },
+  {
+    "id": "wreck_boss_hunt",
+    "title": "沉船精准试炼",
+    "description": "限制 6x 以下炮台，在沉船海域优先追击章鱼、剑鱼与宝藏鱼，打出更高精准收益。",
+    "mode": "precision_trial",
+    "active": true,
+    "themeId": "wreck_night",
+    "unlockScore": 600,
+    "durationSeconds": 120,
+    "cannonLevelCap": 6,
+    "targetFishIds": ["octopus", "swordfish", "jade_carp"],
+    "starRules": [
+      { "stars": 1, "metric": "precisionScore", "target": 100 },
+      { "stars": 2, "metric": "precisionScore", "target": 155 },
+      { "stars": 3, "metric": "precisionScore", "target": 210 }
+    ],
+    "rewards": [
+      { "stars": 1, "coins": 140 },
+      { "stars": 2, "coins": 240, "materialId": "cannon_core", "materialCount": 2 },
+      { "stars": 3, "coins": 380, "materialId": "cannon_core", "materialCount": 3, "titleId": "wreck_hunter" }
+    ]
+  },
+  {
+    "id": "no_bankruptcy_streak",
+    "title": "稳健连局试炼",
+    "description": "保持金币不归零，累计无破产连局，训练高倍率风险控制。",
+    "mode": "survival_streak",
+    "active": true,
+    "themeId": "deep_shipwreck_01",
+    "unlockScore": 1200,
+    "durationSeconds": 150,
+    "cannonLevelCap": 8,
+    "starRules": [
+      { "stars": 1, "metric": "noBankruptcyStreak", "target": 1 },
+      { "stars": 2, "metric": "noBankruptcyStreak", "target": 2 },
+      { "stars": 3, "metric": "noBankruptcyStreak", "target": 3 }
+    ],
+    "rewards": [
+      { "stars": 1, "coins": 120 },
+      { "stars": 2, "coins": 220, "materialId": "cannon_core", "materialCount": 2 },
+      { "stars": 3, "coins": 360, "materialId": "cannon_core", "materialCount": 4, "titleId": "steady_captain" }
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "reef_beginner",
+    "title": "珊瑚入门收藏",
+    "description": "收集浅海常见鱼，建立第一套图鉴目标。",
+    "fishIds": ["clown", "blue_tang", "angelfish", "puffer"],
+    "reward": 220
+  },
+  {
+    "id": "deep_hunter",
+    "title": "深海猎手收藏",
+    "description": "捕获大型和高价值深海鱼，解锁进阶奖励。",
+    "fishIds": ["manta_ray", "swordfish", "moray_eel", "whale_shark"],
+    "reward": 620
+  },
+  {
+    "id": "boss_legend",
+    "title": "传说 Boss 收藏",
+    "description": "击败传说级 Boss，证明渔王实力。",
+    "fishIds": ["dragon", "golden_shark", "abyss_ghost_shark"],
+    "reward": 1280
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "fishId": "whale_shark",
+    "phases": [
+      { "id": "entry", "label": "巨影入场", "triggerHits": 0, "durationSeconds": 6, "hint": "Boss 入场，先用低倍率试探节奏。" },
+      { "id": "shield", "label": "厚皮护盾", "triggerHits": 4, "durationSeconds": 10, "shieldBonusHits": 2, "hint": "护盾阶段需要持续命中压制。" },
+      { "id": "weakness", "label": "腹鳍弱点", "triggerHits": 9, "durationSeconds": 8, "captureBonus": 0.16, "materialBonus": 1, "hint": "弱点窗口已出现，集火可提高收益。" },
+      { "id": "rage", "label": "深海狂暴", "triggerHits": 15, "durationSeconds": 12, "speedMultiplier": 1.12, "hint": "Boss 狂暴加速，注意提前量。" }
+    ]
+  },
+  {
+    "fishId": "crimson_tiger_shark",
+    "phases": [
+      { "id": "entry", "label": "血影巡游", "triggerHits": 0, "durationSeconds": 5, "hint": "红纹虎鲨出现，准备集火。" },
+      { "id": "summon", "label": "召唤护卫", "triggerHits": 5, "durationSeconds": 9, "summonFishId": "puffer", "summonCount": 3, "hint": "护卫鱼出现，优先清理周边目标。" },
+      { "id": "weakness", "label": "侧鳍弱点", "triggerHits": 10, "durationSeconds": 8, "captureBonus": 0.18, "materialBonus": 2, "hint": "侧鳍弱点暴露，命中可提高捕获收益。" },
+      { "id": "escape", "label": "逃离预兆", "triggerHits": 18, "durationSeconds": 10, "hint": "Boss 准备逃离，最后冲刺。" }
+    ]
+  },
+  {
+    "fishId": "golden_great_white",
+    "phases": [
+      { "id": "entry", "label": "黄金巨影", "triggerHits": 0, "durationSeconds": 7, "hint": "终极 Boss 黄金大白鲨入场！全力准备。", "speedMultiplier": 0.7 },
+      { "id": "shield", "label": "金甲护体", "triggerHits": 5, "durationSeconds": 12, "shieldBonusHits": 3, "hint": "金色鳞甲极其坚硬，需要持续高倍率压制。" },
+      { "id": "summon", "label": "召唤鱼群", "triggerHits": 10, "durationSeconds": 10, "summonFishId": "coral_tang", "summonCount": 5, "hint": "Boss 召唤护卫鱼群，注意分散火力。" },
+      { "id": "weakness", "label": "腹部弱点", "triggerHits": 16, "durationSeconds": 10, "captureBonus": 0.22, "materialBonus": 3, "hint": "金甲裂开！腹部弱点暴露，集火可大幅提高捕获率。" },
+      { "id": "rage", "label": "黄金狂暴", "triggerHits": 22, "durationSeconds": 15, "speedMultiplier": 1.35, "hint": "Boss 进入狂暴状态，速度大幅提升！" },
+      { "id": "escape", "label": "逃离倒计时", "triggerHits": 28, "durationSeconds": 12, "speedMultiplier": 1.5, "hint": "Boss 即将逃离，最后 12 秒全力输出！" }
+    ]
+  }
+,
+  {
+    "fishId": "alligator_snapping_turtle_boss",
+    "phases": [
+      { "id": "entry", "label": "裂甲潜游", "triggerHits": 0, "durationSeconds": 6, "hint": "鳄龟霸主入场，先稳住火力节奏。", "speedMultiplier": 0.76 },
+      { "id": "shield", "label": "重甲护体", "triggerHits": 5, "durationSeconds": 11, "shieldBonusHits": 3, "hint": "它的背甲很厚，需要持续压制。" },
+      { "id": "summon", "label": "礁缝伏兵", "triggerHits": 10, "durationSeconds": 9, "summonFishId": "puffer", "summonCount": 4, "hint": "鳄龟召来伏兵，注意清掉周边干扰。" },
+      { "id": "weakness", "label": "探首咬击", "triggerHits": 15, "durationSeconds": 9, "captureBonus": 0.2, "materialBonus": 2, "hint": "头颈探出时就是弱点窗口，抓住集火。" },
+      { "id": "rage", "label": "泥沼狂袭", "triggerHits": 21, "durationSeconds": 12, "speedMultiplier": 1.22, "hint": "Boss 进入短促冲刺阶段，注意提前量。" },
+      { "id": "escape", "label": "断层回潜", "triggerHits": 27, "durationSeconds": 10, "speedMultiplier": 1.35, "hint": "鳄龟准备回潜撤离，最后一波全力输出。" }
+    ]
+  }
+]

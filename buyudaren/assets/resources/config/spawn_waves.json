@@ -1,0 +1,304 @@
+[
+  {
+    "phase": 1,
+    "fishIds": [
+      "clown",
+      "blue_tang",
+      "neon_tetra",
+      "mandarin_fish",
+      "yellow_damsel",
+      "green_chromis"
+    ],
+    "schoolMin": 4,
+    "schoolMax": 7,
+    "gap": 0.14
+  },
+  {
+    "phase": 1,
+    "fishIds": [
+      "royal_gramma",
+      "fire_goby",
+      "cardinalfish",
+      "fairy_wrasse",
+      "copperband_butterfly",
+      "raccoon_butterfly"
+    ],
+    "schoolMin": 4,
+    "schoolMax": 6,
+    "gap": 0.16
+  },
+  {
+    "phase": 1,
+    "fishIds": [
+      "clown",
+      "blue_tang",
+      "neon_tetra",
+      "mandarin_fish",
+      "royal_gramma",
+      "fire_goby",
+      "cardinalfish",
+      "yellow_damsel"
+    ],
+    "schoolMin": 4,
+    "schoolMax": 7,
+    "gap": 0.15
+  },
+  {
+    "phase": 1,
+    "fishIds": [
+      "yellow_damsel",
+      "fairy_wrasse",
+      "green_chromis",
+      "copperband_butterfly",
+      "raccoon_butterfly",
+      "zebra_reef_fish"
+    ],
+    "schoolMin": 3,
+    "schoolMax": 6,
+    "gap": 0.18
+  },
+  {
+    "phase": 1,
+    "fishIds": [
+      "ancient_great_white"
+    ],
+    "schoolMin": 1,
+    "schoolMax": 1,
+    "gap": 0.34
+  },
+  {
+    "phase": 1,
+    "fishIds": [
+      "ancient_great_white"
+    ],
+    "schoolMin": 1,
+    "schoolMax": 1,
+    "gap": 0.34
+  },
+  {
+    "phase": 1,
+    "fishIds": [
+      "ancient_great_white"
+    ],
+    "schoolMin": 1,
+    "schoolMax": 1,
+    "gap": 0.34
+  },
+  {
+    "phase": 2,
+    "fishIds": [
+      "ancient_great_white"
+    ],
+    "schoolMin": 1,
+    "schoolMax": 1,
+    "gap": 0.34
+  },
+  {
+    "phase": 2,
+    "fishIds": [
+      "ancient_great_white"
+    ],
+    "schoolMin": 1,
+    "schoolMax": 1,
+    "gap": 0.34
+  },
+  {
+    "phase": 2,
+    "fishIds": [
+      "ancient_great_white"
+    ],
+    "schoolMin": 1,
+    "schoolMax": 1,
+    "gap": 0.34
+  },
+  {
+    "phase": 3,
+    "fishIds": [
+      "ancient_great_white"
+    ],
+    "schoolMin": 1,
+    "schoolMax": 1,
+    "gap": 0.34
+  },
+  {
+    "phase": 3,
+    "fishIds": [
+      "ancient_great_white"
+    ],
+    "schoolMin": 1,
+    "schoolMax": 1,
+    "gap": 0.34
+  },
+  {
+    "phase": 3,
+    "fishIds": [
+      "ancient_great_white"
+    ],
+    "schoolMin": 1,
+    "schoolMax": 1,
+    "gap": 0.34
+  },
+  {
+    "phase": 2,
+    "fishIds": [
+      "alligator_snapping_turtle_boss"
+    ],
+    "schoolMin": 1,
+    "schoolMax": 1,
+    "gap": 0.42
+  },
+  {
+    "phase": 3,
+    "fishIds": [
+      "alligator_snapping_turtle_boss"
+    ],
+    "schoolMin": 1,
+    "schoolMax": 1,
+    "gap": 0.44
+  },
+  {
+    "phase": 2,
+    "fishIds": [
+      "zebra_reef_fish",
+      "parrotfish",
+      "coral_tang",
+      "rainbow_butterflyfish"
+    ],
+    "schoolMin": 2,
+    "schoolMax": 4,
+    "gap": 0.22
+  },
+  {
+    "phase": 2,
+    "fishIds": [
+      "zebra_reef_fish",
+      "parrotfish",
+      "coral_tang",
+      "rainbow_butterflyfish",
+      "coral_grouper_king"
+    ],
+    "schoolMin": 1,
+    "schoolMax": 3,
+    "gap": 0.24
+  },
+  {
+    "phase": 2,
+    "fishIds": [
+      "fairy_wrasse",
+      "green_chromis",
+      "copperband_butterfly",
+      "raccoon_butterfly",
+      "zebra_reef_fish",
+      "parrotfish",
+      "coral_tang"
+    ],
+    "schoolMin": 2,
+    "schoolMax": 4,
+    "gap": 0.24
+  },
+  {
+    "phase": 1,
+    "fishIds": [
+      "neon_tetra",
+      "mandarin_fish",
+      "royal_gramma",
+      "fire_goby",
+      "cardinalfish",
+      "fairy_wrasse",
+      "green_chromis",
+      "copperband_butterfly"
+    ],
+    "schoolMin": 4,
+    "schoolMax": 6,
+    "gap": 0.18
+  },
+  {
+    "phase": 2,
+    "fishIds": [
+      "zebra_reef_fish",
+      "parrotfish",
+      "coral_tang",
+      "rainbow_butterflyfish"
+    ],
+    "schoolMin": 2,
+    "schoolMax": 4,
+    "gap": 0.24
+  },
+  {
+    "phase": 3,
+    "fishIds": [
+      "clown",
+      "blue_tang",
+      "neon_tetra",
+      "mandarin_fish",
+      "royal_gramma",
+      "yellow_damsel",
+      "green_chromis"
+    ],
+    "schoolMin": 2,
+    "schoolMax": 4,
+    "gap": 0.22
+  },
+  {
+    "phase": 3,
+    "fishIds": [
+      "fire_goby",
+      "cardinalfish",
+      "fairy_wrasse",
+      "copperband_butterfly",
+      "raccoon_butterfly",
+      "zebra_reef_fish"
+    ],
+    "schoolMin": 2,
+    "schoolMax": 4,
+    "gap": 0.22
+  },
+  {
+    "phase": 3,
+    "fishIds": [
+      "zebra_reef_fish",
+      "parrotfish",
+      "coral_tang",
+      "rainbow_butterflyfish"
+    ],
+    "schoolMin": 2,
+    "schoolMax": 4,
+    "gap": 0.22
+  },
+  {
+    "phase": 3,
+    "fishIds": [
+      "parrotfish",
+      "coral_tang",
+      "rainbow_butterflyfish",
+      "coral_grouper_king"
+    ],
+    "schoolMin": 1,
+    "schoolMax": 2,
+    "gap": 0.34
+  },
+  {
+    "phase": 3,
+    "fishIds": [
+      "golden_great_white"
+    ],
+    "schoolMin": 1,
+    "schoolMax": 1,
+    "gap": 0.5
+  },
+  {
+    "phase": 3,
+    "fishIds": [
+      "fairy_wrasse",
+      "green_chromis",
+      "copperband_butterfly",
+      "raccoon_butterfly",
+      "zebra_reef_fish",
+      "parrotfish",
+      "coral_tang"
+    ],
+    "schoolMin": 2,
+    "schoolMax": 4,
+    "gap": 0.22
+  }
+]

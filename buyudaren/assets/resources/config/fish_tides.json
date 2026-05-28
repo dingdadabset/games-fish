@@ -1,0 +1,93 @@
+[
+  {
+    "id": "phase1_small_tide",
+    "phase": 1,
+    "label": "小鱼潮来袭！",
+    "chance": 0.09,
+    "cooldown": 28,
+    "maxActiveFish": 18,
+    "countMin": 14,
+    "countMax": 22,
+    "gap": 0.08,
+    "laneCount": 4,
+    "fishIds": [
+      "clown",
+      "blue_tang",
+      "neon_tetra",
+      "mandarin_fish",
+      "royal_gramma",
+      "fire_goby",
+      "cardinalfish",
+      "yellow_damsel",
+      "fairy_wrasse",
+      "green_chromis"
+    ],
+    "sizeBands": [
+      "small"
+    ],
+    "formation": "staggered",
+    "rewardMultiplier": 1.08
+  },
+  {
+    "id": "phase2_school_tide",
+    "phase": 2,
+    "label": "鱼群集结！",
+    "chance": 0.07,
+    "cooldown": 32,
+    "maxActiveFish": 16,
+    "countMin": 12,
+    "countMax": 20,
+    "gap": 0.075,
+    "laneCount": 5,
+    "sizeBands": [
+      "small",
+      "mid"
+    ],
+    "formation": "fan",
+    "rewardMultiplier": 1.14,
+    "fishIds": [
+      "fairy_wrasse",
+      "green_chromis",
+      "copperband_butterfly",
+      "raccoon_butterfly",
+      "zebra_reef_fish",
+      "parrotfish",
+      "coral_tang",
+      "rainbow_butterflyfish"
+    ]
+  },
+  {
+    "id": "phase3_deepsea_tide",
+    "phase": 3,
+    "label": "珊瑚鱼潮！",
+    "chance": 0.08,
+    "cooldown": 38,
+    "maxActiveFish": 18,
+    "countMin": 14,
+    "countMax": 24,
+    "gap": 0.07,
+    "laneCount": 5,
+    "sizeBands": [
+      "small",
+      "mid"
+    ],
+    "formation": "parallel",
+    "rewardMultiplier": 1.2,
+    "fishIds": [
+      "neon_tetra",
+      "mandarin_fish",
+      "royal_gramma",
+      "fire_goby",
+      "cardinalfish",
+      "yellow_damsel",
+      "fairy_wrasse",
+      "green_chromis",
+      "copperband_butterfly",
+      "raccoon_butterfly",
+      "zebra_reef_fish",
+      "parrotfish",
+      "coral_tang",
+      "rainbow_butterflyfish"
+    ]
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "catch_100",
+    "title": "百鱼猎手",
+    "description": "累计捕获 100 条鱼。",
+    "source": "caughtFish",
+    "target": 100,
+    "rewardCoins": 180,
+    "badgeId": "badge_catch_100"
+  },
+  {
+    "id": "boss_3",
+    "title": "巨物压制者",
+    "description": "累计捕获 3 次 Boss。",
+    "source": "bossCaught",
+    "target": 3,
+    "rewardCoins": 260,
+    "badgeId": "badge_boss_3"
+  },
+  {
+    "id": "challenge_star_6",
+    "title": "挑战新星",
+    "description": "挑战关累计获得 6 星。",
+    "source": "challengeStars",
+    "target": 6,
+    "rewardCoins": 320,
+    "badgeId": "badge_challenge_star_6"
+  },
+  {
+    "id": "map_level_5",
+    "title": "海域收藏家",
+    "description": "任意地图熟练度达到 5 级。",
+    "source": "mapMasteryLevel",
+    "target": 5,
+    "rewardCoins": 360,
+    "badgeId": "badge_map_level_5"
+  },
+  {
+    "id": "combo_5",
+    "title": "连锁技巧师",
+    "description": "累计触发 5 次特殊鱼组合。",
+    "source": "specialCombo",
+    "target": 5,
+    "rewardCoins": 300,
+    "badgeId": "badge_combo_5"
+  },
+  {
+    "id": "cannon_level_8",
+    "title": "重炮工程师",
+    "description": "永久炮台升级到 8x。",
+    "source": "cannonLevel",
+    "target": 8,
+    "rewardCoins": 420,
+    "badgeId": "badge_cannon_level_8"
+  },
+  {
+    "id": "collection_20",
+    "title": "图鉴专家",
+    "description": "图鉴累计收集 20 种鱼。",
+    "source": "collectionCount",
+    "target": 20,
+    "rewardCoins": 420,
+    "badgeId": "badge_collection_20"
+  }
+]

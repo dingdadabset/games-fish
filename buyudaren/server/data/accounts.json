@@ -1,0 +1,552 @@
+{
+  "users": {
+    "u1779262882": {
+      "id": "user_7119b80fd45ea8cb",
+      "username": "u1779262882",
+      "password": {
+        "algorithm": "pbkdf2-sha256",
+        "iterations": 210000,
+        "salt": "JXrTiDE5B94VhyAXDKj9zQ==",
+        "hash": "tKb6qDKEocIeyqAgZlA30cgZPfkkKZ/pKpFRHM9f1io="
+      },
+      "save": {
+        "version": 1,
+        "mode": "account",
+        "selectedThemeId": "reef_day",
+        "selectedInitialCannonLevel": 2,
+        "score": 50,
+        "coins": 140,
+        "audio": {
+          "bgmVolume": 0.4,
+          "sfxVolume": 0.8,
+          "muted": false
+        },
+        "updatedAt": 1710000000000
+      },
+      "createdAt": 1779262882285,
+      "lastLoginAt": 1779262882527
+    },
+    "smoke_user_260527": {
+      "id": "user_8d91d3044ae6e267",
+      "username": "smoke_user_260527",
+      "password": {
+        "algorithm": "pbkdf2-sha256",
+        "iterations": 210000,
+        "salt": "OJe8olv18n3/qHFT4GNBsg==",
+        "hash": "vJWmcpn5jczkW6ID2kVwSmeK1ci8KeNOOP7PTDX7K8A="
+      },
+      "save": {
+        "version": 1,
+        "mode": "account",
+        "selectedThemeId": "reef_day",
+        "selectedInitialCannonLevel": 1,
+        "ownedCannonLevel": 3,
+        "score": 0,
+        "coins": 120,
+        "tutorialCompleted": false,
+        "tutorialRewardClaimed": false,
+        "firstBattleCompleted": false,
+        "dailyTasks": {
+          "date": "2026-05-27",
+          "tasks": {
+            "catch_30": {
+              "progress": 0,
+              "claimed": false
+            },
+            "fever_1": {
+              "progress": 0,
+              "claimed": false
+            },
+            "treasure_1": {
+              "progress": 0,
+              "claimed": false
+            },
+            "high_level_hits_20": {
+              "progress": 0,
+              "claimed": false
+            },
+            "tide_1": {
+              "progress": 0,
+              "claimed": false
+            }
+          }
+        },
+        "weeklyTasks": {
+          "date": "2026-W22",
+          "tasks": {
+            "weekly_catch_180": {
+              "progress": 0,
+              "claimed": false
+            },
+            "weekly_rare_12": {
+              "progress": 0,
+              "claimed": false
+            },
+            "weekly_tide_5": {
+              "progress": 0,
+              "claimed": false
+            },
+            "weekly_active_chest": {
+              "progress": 0,
+              "claimed": false
+            }
+          }
+        },
+        "fishCollection": {},
+        "fishCollectionMilestones": {},
+        "cannonStars": {},
+        "ownedCannonSkins": [
+          "reef_guardian"
+        ],
+        "equippedCannonSkinId": "reef_guardian",
+        "unlockedSkills": [],
+        "equippedSkillId": "",
+        "fishSetRewardsClaimed": {},
+        "cannonMaterials": {},
+        "materialDrops": {},
+        "fishDisplayWall": [],
+        "rareSizeRecords": {},
+        "roomPoints": 0,
+        "seasonRewardClaims": {},
+        "avatarId": "rookie_fisher",
+        "titleId": "newcomer",
+        "unlockedTitleIds": [
+          "newcomer"
+        ],
+        "ownedAvatarFrameIds": [
+          "default_frame"
+        ],
+        "equippedAvatarFrameId": "default_frame",
+        "ownedFishCardIds": [],
+        "activityClaims": {},
+        "activityProgress": {},
+        "activityAbVariants": {},
+        "challengeProgress": {},
+        "challengeRewardClaims": {},
+        "precisionStats": {
+          "bestScore": 0,
+          "totalScore": 0
+        },
+        "noBankruptcyStreak": 0,
+        "mapMastery": {},
+        "bossReports": {},
+        "specialComboRecords": {},
+        "seenTips": {},
+        "cannonArchetypes": {
+          "balanced_core": true
+        },
+        "activeCannonArchetypeId": "balanced_core",
+        "loadouts": {
+          "slot_1": {
+            "cannonLevel": 1,
+            "skinId": "reef_guardian",
+            "skillId": "",
+            "archetypeId": "balanced_core"
+          },
+          "slot_2": {
+            "cannonLevel": 3,
+            "skinId": "reef_guardian",
+            "skillId": "",
+            "archetypeId": "balanced_core"
+          }
+        },
+        "activeLoadoutId": "slot_1",
+        "showcaseCabinet": {
+          "featuredFishIds": [],
+          "featuredAchievementIds": []
+        },
+        "achievements": {},
+        "growthPlanState": {
+          "startedAt": 1779894214050,
+          "checkins": {}
+        },
+        "qualityMode": "high",
+        "audio": {
+          "bgmVolume": 0.42,
+          "sfxVolume": 0.86,
+          "muted": false
+        },
+        "updatedAt": 1779894214051
+      },
+      "createdAt": 1779894214019,
+      "lastLoginAt": 1779894227226
+    },
+    "alading": {
+      "id": "user_ebe3197f71f8a88a",
+      "username": "alading",
+      "password": {
+        "algorithm": "pbkdf2-sha256",
+        "iterations": 210000,
+        "salt": "HIs7SA7SUBxCaauRtr1dYg==",
+        "hash": "d5lcZmx+ssjYj07fH4PzqclgDHeL8FNbJ0FiG65fBPA="
+      },
+      "save": {
+        "version": 1,
+        "mode": "account",
+        "selectedThemeId": "reef_day",
+        "selectedInitialCannonLevel": 1,
+        "ownedCannonLevel": 3,
+        "score": 22440,
+        "coins": 11280,
+        "tutorialCompleted": true,
+        "tutorialRewardClaimed": true,
+        "firstBattleCompleted": true,
+        "dailyTasks": {
+          "date": "2026-05-27",
+          "tasks": {
+            "catch_30": {
+              "progress": 23,
+              "claimed": false
+            },
+            "fever_1": {
+              "progress": 1,
+              "claimed": false
+            },
+            "treasure_1": {
+              "progress": 0,
+              "claimed": false
+            },
+            "high_level_hits_20": {
+              "progress": 20,
+              "claimed": false
+            },
+            "tide_1": {
+              "progress": 1,
+              "claimed": false
+            }
+          }
+        },
+        "weeklyTasks": {
+          "date": "2026-W22",
+          "tasks": {
+            "weekly_catch_180": {
+              "progress": 23,
+              "claimed": false
+            },
+            "weekly_rare_12": {
+              "progress": 2,
+              "claimed": false
+            },
+            "weekly_tide_5": {
+              "progress": 1,
+              "claimed": false
+            },
+            "weekly_active_chest": {
+              "progress": 1,
+              "claimed": false
+            }
+          }
+        },
+        "fishCollection": {
+          "yellow_damsel": {
+            "catchCount": 3,
+            "largestSize": 30,
+            "firstCaughtAt": 1779894380750,
+            "firstRewardClaimed": false
+          },
+          "neon_tetra": {
+            "catchCount": 2,
+            "largestSize": 27,
+            "firstCaughtAt": 1779894380883,
+            "firstRewardClaimed": false
+          },
+          "blue_tang": {
+            "catchCount": 3,
+            "largestSize": 36,
+            "firstCaughtAt": 1779894381299,
+            "firstRewardClaimed": false
+          },
+          "clown": {
+            "catchCount": 2,
+            "largestSize": 33,
+            "firstCaughtAt": 1779894382000,
+            "firstRewardClaimed": false
+          },
+          "mandarin_fish": {
+            "catchCount": 1,
+            "largestSize": 33,
+            "firstCaughtAt": 1779894382215,
+            "firstRewardClaimed": false
+          },
+          "ancient_great_white": {
+            "catchCount": 2,
+            "largestSize": 135,
+            "firstCaughtAt": 1779894388652,
+            "firstRewardClaimed": false
+          },
+          "parrotfish": {
+            "catchCount": 2,
+            "largestSize": 51,
+            "firstCaughtAt": 1779894390682,
+            "firstRewardClaimed": false
+          },
+          "fairy_wrasse": {
+            "catchCount": 1,
+            "largestSize": 31.5,
+            "firstCaughtAt": 1779894391131,
+            "firstRewardClaimed": false
+          },
+          "raccoon_butterfly": {
+            "catchCount": 2,
+            "largestSize": 34.5,
+            "firstCaughtAt": 1779894391531,
+            "firstRewardClaimed": false
+          },
+          "zebra_reef_fish": {
+            "catchCount": 1,
+            "largestSize": 45,
+            "firstCaughtAt": 1779894392348,
+            "firstRewardClaimed": false
+          },
+          "green_chromis": {
+            "catchCount": 1,
+            "largestSize": 28.5,
+            "firstCaughtAt": 1779894393098,
+            "firstRewardClaimed": false
+          },
+          "cardinalfish": {
+            "catchCount": 1,
+            "largestSize": 33,
+            "firstCaughtAt": 1779894393433,
+            "firstRewardClaimed": false
+          },
+          "copperband_butterfly": {
+            "catchCount": 1,
+            "largestSize": 34.5,
+            "firstCaughtAt": 1779894394232,
+            "firstRewardClaimed": false
+          },
+          "royal_gramma": {
+            "catchCount": 1,
+            "largestSize": 31.5,
+            "firstCaughtAt": 1779894397703,
+            "firstRewardClaimed": false
+          },
+          "jellyfish": {
+            "catchCount": 7,
+            "largestSize": 54,
+            "firstCaughtAt": 1779894500561,
+            "firstRewardClaimed": false
+          },
+          "swordfish": {
+            "catchCount": 15,
+            "largestSize": 51,
+            "firstCaughtAt": 1779894500562,
+            "firstRewardClaimed": false
+          },
+          "moray_eel": {
+            "catchCount": 12,
+            "largestSize": 57,
+            "firstCaughtAt": 1779894500563,
+            "firstRewardClaimed": false
+          },
+          "manta_ray": {
+            "catchCount": 14,
+            "largestSize": 63,
+            "firstCaughtAt": 1779894500564,
+            "firstRewardClaimed": false
+          },
+          "jade_carp": {
+            "catchCount": 11,
+            "largestSize": 78,
+            "firstCaughtAt": 1779894503646,
+            "firstRewardClaimed": false
+          }
+        },
+        "fishCollectionMilestones": {},
+        "cannonStars": {},
+        "ownedCannonSkins": [
+          "reef_guardian"
+        ],
+        "equippedCannonSkinId": "reef_guardian",
+        "unlockedSkills": [],
+        "equippedSkillId": "",
+        "fishSetRewardsClaimed": {},
+        "cannonMaterials": {
+          "cannon_core": 9
+        },
+        "materialDrops": {
+          "cannon_core": 9
+        },
+        "fishDisplayWall": [],
+        "rareSizeRecords": {
+          "ancient_great_white": {
+            "fishId": "ancient_great_white",
+            "size": 135,
+            "caughtAt": 1779894388652
+          },
+          "swordfish": {
+            "fishId": "swordfish",
+            "size": 51,
+            "caughtAt": 1779894500562
+          },
+          "manta_ray": {
+            "fishId": "manta_ray",
+            "size": 63,
+            "caughtAt": 1779894500564
+          },
+          "jade_carp": {
+            "fishId": "jade_carp",
+            "size": 78,
+            "caughtAt": 1779894503646
+          }
+        },
+        "roomPoints": 0,
+        "seasonRewardClaims": {},
+        "avatarId": "rookie_fisher",
+        "titleId": "newcomer",
+        "unlockedTitleIds": [
+          "newcomer"
+        ],
+        "ownedAvatarFrameIds": [
+          "default_frame"
+        ],
+        "equippedAvatarFrameId": "default_frame",
+        "ownedFishCardIds": [],
+        "activityClaims": {},
+        "activityProgress": {
+          "daily_login_gift": 1,
+          "weekend_tide": 1,
+          "deep_boss_day": 1,
+          "festival_skin_trial": 1,
+          "limited_collection": 6,
+          "rookie_growth_chain:first_battle": 1,
+          "rookie_growth_chain:catch_fish": 20,
+          "rookie_growth_chain:join_tide": 1,
+          "rookie_growth_chain": 3
+        },
+        "activityAbVariants": {
+          "rookie_growth_entry_v1": "result_card"
+        },
+        "challengeProgress": {},
+        "challengeRewardClaims": {},
+        "precisionStats": {
+          "bestScore": 0,
+          "totalScore": 0
+        },
+        "noBankruptcyStreak": 0,
+        "mapMastery": {
+          "reef_day": {
+            "xp": 702,
+            "level": 4,
+            "weatherEvents": {},
+            "zones": {},
+            "tasks": {
+              "reef_combo": 12
+            },
+            "bossDefeats": 2,
+            "maxFishSize": 135,
+            "rewardClaims": {
+              "reef_day:2": true,
+              "reef_day:4": true
+            }
+          }
+        },
+        "bossReports": {
+          "ancient_great_white": {
+            "defeatCount": 2,
+            "fastestSeconds": 14,
+            "highestContribution": 5199,
+            "weakPointHits": 0,
+            "maxSize": 135,
+            "seenPhases": {}
+          },
+          "golden_great_white": {
+            "defeatCount": 0,
+            "fastestSeconds": 0,
+            "highestContribution": 0,
+            "weakPointHits": 0,
+            "maxSize": 0,
+            "seenPhases": {
+              "entry": true
+            }
+          }
+        },
+        "specialComboRecords": {
+          "freeze_lightning_chain": {
+            "triggerCount": 3,
+            "lastTriggeredAt": 1779895913729
+          }
+        },
+        "seenTips": {
+          "combo:freeze_lightning_chain": true
+        },
+        "cannonArchetypes": {
+          "balanced_core": true
+        },
+        "activeCannonArchetypeId": "balanced_core",
+        "loadouts": {
+          "slot_1": {
+            "cannonLevel": 1,
+            "skinId": "reef_guardian",
+            "skillId": "",
+            "archetypeId": "balanced_core"
+          },
+          "slot_2": {
+            "cannonLevel": 3,
+            "skinId": "reef_guardian",
+            "skillId": "",
+            "archetypeId": "balanced_core"
+          }
+        },
+        "activeLoadoutId": "slot_1",
+        "showcaseCabinet": {
+          "featuredFishIds": [],
+          "featuredAchievementIds": []
+        },
+        "achievements": {
+          "catch_100": {
+            "progress": 23,
+            "claimed": false
+          },
+          "boss_3": {
+            "progress": 2,
+            "claimed": false
+          },
+          "map_level_5": {
+            "progress": 4,
+            "claimed": false
+          },
+          "cannon_level_8": {
+            "progress": 3,
+            "claimed": false
+          },
+          "collection_20": {
+            "progress": 14,
+            "claimed": false
+          }
+        },
+        "growthPlanState": {
+          "startedAt": 1779894330106,
+          "checkins": {}
+        },
+        "qualityMode": "high",
+        "audio": {
+          "bgmVolume": 0.68,
+          "sfxVolume": 0.86,
+          "muted": false
+        },
+        "updatedAt": 1779896571723
+      },
+      "createdAt": 1779894370635,
+      "lastLoginAt": 1779894370635
+    }
+  },
+  "sessions": {
+    "3c3759db94d541274ea4a521c8312cc623f988723f71bc9124aa37a17c474e19": {
+      "usernameKey": "smoke_user_260527",
+      "createdAt": 1779894214019,
+      "expiresAt": 1780499014019
+    },
+    "2bde9fa20aaa458673fcb87e7c122c1fc5fb94605a706d2faa4b024d93607c91": {
+      "usernameKey": "smoke_user_260527",
+      "createdAt": 1779894227226,
+      "expiresAt": 1780499027226
+    },
+    "862b489caba0f7b7ceb971dd79f10896bde5969e21e522eb4d480150998dd905": {
+      "usernameKey": "alading",
+      "createdAt": 1779894370635,
+      "expiresAt": 1780499170635
+    }
+  }
+}

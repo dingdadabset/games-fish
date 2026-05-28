@@ -1,0 +1,136 @@
+[
+  {
+    "level": 1,
+    "maxStars": 3,
+    "costs": [
+      90,
+      160,
+      260
+    ],
+    "damageBonusPerStar": 0.12,
+    "captureBonusPerStar": 0,
+    "netRadiusBonusPerStar": 2
+  },
+  {
+    "level": 2,
+    "maxStars": 3,
+    "costs": [
+      140,
+      240,
+      380
+    ],
+    "damageBonusPerStar": 0.13,
+    "captureBonusPerStar": 0,
+    "netRadiusBonusPerStar": 3
+  },
+  {
+    "level": 3,
+    "maxStars": 4,
+    "costs": [
+      220,
+      360,
+      560,
+      820
+    ],
+    "damageBonusPerStar": 0.14,
+    "captureBonusPerStar": 0,
+    "netRadiusBonusPerStar": 3
+  },
+  {
+    "level": 4,
+    "maxStars": 4,
+    "costs": [
+      320,
+      520,
+      780,
+      1120
+    ],
+    "damageBonusPerStar": 0.15,
+    "captureBonusPerStar": 0,
+    "netRadiusBonusPerStar": 4
+  },
+  {
+    "level": 5,
+    "maxStars": 5,
+    "costs": [
+      460,
+      720,
+      1080,
+      1500,
+      2100
+    ],
+    "damageBonusPerStar": 0.16,
+    "captureBonusPerStar": 0,
+    "netRadiusBonusPerStar": 4
+  },
+  {
+    "level": 6,
+    "maxStars": 5,
+    "costs": [
+      620,
+      960,
+      1420,
+      1980,
+      2700
+    ],
+    "damageBonusPerStar": 0.17,
+    "captureBonusPerStar": 0,
+    "netRadiusBonusPerStar": 5
+  },
+  {
+    "level": 7,
+    "maxStars": 5,
+    "costs": [
+      820,
+      1260,
+      1840,
+      2520,
+      3400
+    ],
+    "damageBonusPerStar": 0.18,
+    "captureBonusPerStar": 0,
+    "netRadiusBonusPerStar": 5
+  },
+  {
+    "level": 8,
+    "maxStars": 5,
+    "costs": [
+      1060,
+      1620,
+      2360,
+      3180,
+      4200
+    ],
+    "damageBonusPerStar": 0.19,
+    "captureBonusPerStar": 0,
+    "netRadiusBonusPerStar": 6
+  },
+  {
+    "level": 9,
+    "maxStars": 5,
+    "costs": [
+      1340,
+      2040,
+      2960,
+      3940,
+      5100
+    ],
+    "damageBonusPerStar": 0.2,
+    "captureBonusPerStar": 0,
+    "netRadiusBonusPerStar": 6
+  },
+  {
+    "level": 10,
+    "maxStars": 5,
+    "costs": [
+      1660,
+      2520,
+      3640,
+      4800,
+      6200
+    ],
+    "damageBonusPerStar": 0.21,
+    "captureBonusPerStar": 0,
+    "netRadiusBonusPerStar": 7
+  }
+]

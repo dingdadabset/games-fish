@@ -1,0 +1,212 @@
+[
+  {
+    "level": 1,
+    "fireCost": 1,
+    "bulletSpeed": 760,
+    "cooldown": 0.2,
+    "bulletRadius": 9,
+    "damage": 1,
+    "netRadius": 46,
+    "captureBonus": 0.01,
+    "visual": {
+      "baseSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_01_aqua_starter",
+      "barrelSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_01_aqua_starter",
+      "bulletSprite": "sprites/bullet/bullet_normal_01",
+      "netSprite": "sprites/net/net_small_01",
+      "muzzleEffectId": "fx_muzzle_basic",
+      "bulletTrailEffectId": "fx_bullet_trail_blue",
+      "upgradeIcon": "sprites/cannon/ai/ocean_energy_10levels/turret_01_aqua_starter",
+      "fireSfx": "audio/sfx/fire_small",
+      "fullSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_01_aqua_starter"
+    }
+  },
+  {
+    "level": 2,
+    "fireCost": 2,
+    "bulletSpeed": 810,
+    "cooldown": 0.18,
+    "bulletRadius": 11,
+    "damage": 2,
+    "netRadius": 54,
+    "captureBonus": 0.025,
+    "visual": {
+      "baseSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_02_blue_steel",
+      "barrelSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_02_blue_steel",
+      "bulletSprite": "sprites/bullet/bullet_normal_02",
+      "netSprite": "sprites/net/net_small_02",
+      "muzzleEffectId": "fx_muzzle_basic",
+      "bulletTrailEffectId": "fx_bullet_trail_blue",
+      "upgradeIcon": "sprites/cannon/ai/ocean_energy_10levels/turret_02_blue_steel",
+      "fireSfx": "audio/sfx/fire_small",
+      "fullSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_02_blue_steel"
+    }
+  },
+  {
+    "level": 3,
+    "fireCost": 3,
+    "bulletSpeed": 850,
+    "cooldown": 0.16,
+    "bulletRadius": 12,
+    "damage": 3,
+    "netRadius": 62,
+    "captureBonus": 0.04,
+    "visual": {
+      "baseSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_03_twin_rail",
+      "barrelSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_03_twin_rail",
+      "bulletSprite": "sprites/bullet/bullet_power_01",
+      "netSprite": "sprites/net/net_mid_01",
+      "muzzleEffectId": "fx_muzzle_gold",
+      "bulletTrailEffectId": "fx_bullet_trail_gold",
+      "upgradeIcon": "sprites/cannon/ai/ocean_energy_10levels/turret_03_twin_rail",
+      "fireSfx": "audio/sfx/fire_mid",
+      "fullSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_03_twin_rail"
+    }
+  },
+  {
+    "level": 4,
+    "fireCost": 4,
+    "bulletSpeed": 900,
+    "cooldown": 0.145,
+    "bulletRadius": 14,
+    "damage": 4,
+    "netRadius": 72,
+    "captureBonus": 0.06,
+    "visual": {
+      "baseSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_04_golden_shell",
+      "barrelSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_04_golden_shell",
+      "bulletSprite": "sprites/bullet/bullet_power_02",
+      "netSprite": "sprites/net/net_mid_02",
+      "muzzleEffectId": "fx_muzzle_gold",
+      "bulletTrailEffectId": "fx_bullet_trail_gold",
+      "upgradeIcon": "sprites/cannon/ai/ocean_energy_10levels/turret_04_golden_shell",
+      "fireSfx": "audio/sfx/fire_mid",
+      "fullSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_04_golden_shell"
+    }
+  },
+  {
+    "level": 5,
+    "fireCost": 5,
+    "bulletSpeed": 960,
+    "cooldown": 0.13,
+    "bulletRadius": 16,
+    "damage": 5,
+    "netRadius": 86,
+    "captureBonus": 0.08,
+    "visual": {
+      "baseSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_05_crystal_core",
+      "barrelSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_05_crystal_core",
+      "bulletSprite": "sprites/bullet/bullet_power_03",
+      "netSprite": "sprites/net/net_big_01",
+      "muzzleEffectId": "fx_muzzle_plasma",
+      "bulletTrailEffectId": "fx_bullet_trail_plasma",
+      "upgradeIcon": "sprites/cannon/ai/ocean_energy_10levels/turret_05_crystal_core",
+      "fireSfx": "audio/sfx/fire_big",
+      "fullSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_05_crystal_core"
+    }
+  },
+  {
+    "level": 6,
+    "fireCost": 6,
+    "bulletSpeed": 1010,
+    "cooldown": 0.12,
+    "bulletRadius": 18,
+    "damage": 6,
+    "netRadius": 98,
+    "captureBonus": 0.1,
+    "visual": {
+      "fullSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_06_abyss_plasma",
+      "baseSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_06_abyss_plasma",
+      "barrelSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_06_abyss_plasma",
+      "bulletSprite": "sprites/bullet/bullet_power_03",
+      "netSprite": "sprites/net/net_big_01",
+      "muzzleEffectId": "fx_muzzle_plasma",
+      "bulletTrailEffectId": "fx_bullet_trail_plasma",
+      "upgradeIcon": "sprites/cannon/ai/ocean_energy_10levels/turret_06_abyss_plasma",
+      "fireSfx": "audio/sfx/fire_big"
+    }
+  },
+  {
+    "level": 7,
+    "fireCost": 7,
+    "bulletSpeed": 1060,
+    "cooldown": 0.11,
+    "bulletRadius": 20,
+    "damage": 7,
+    "netRadius": 112,
+    "captureBonus": 0.12,
+    "visual": {
+      "fullSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_07_trident_core",
+      "baseSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_07_trident_core",
+      "barrelSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_07_trident_core",
+      "bulletSprite": "sprites/bullet/bullet_power_03",
+      "netSprite": "sprites/net/net_big_01",
+      "muzzleEffectId": "fx_muzzle_plasma",
+      "bulletTrailEffectId": "fx_bullet_trail_plasma",
+      "upgradeIcon": "sprites/cannon/ai/ocean_energy_10levels/turret_07_trident_core",
+      "fireSfx": "audio/sfx/fire_big"
+    }
+  },
+  {
+    "level": 8,
+    "fireCost": 8,
+    "bulletSpeed": 1110,
+    "cooldown": 0.1,
+    "bulletRadius": 22,
+    "damage": 8,
+    "netRadius": 128,
+    "captureBonus": 0.145,
+    "visual": {
+      "fullSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_08_epic_heavy_core",
+      "baseSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_08_epic_heavy_core",
+      "barrelSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_08_epic_heavy_core",
+      "bulletSprite": "sprites/bullet/bullet_power_03",
+      "netSprite": "sprites/net/net_big_01",
+      "muzzleEffectId": "fx_muzzle_plasma",
+      "bulletTrailEffectId": "fx_bullet_trail_plasma",
+      "upgradeIcon": "sprites/cannon/ai/ocean_energy_10levels/turret_08_epic_heavy_core",
+      "fireSfx": "audio/sfx/fire_big"
+    }
+  },
+  {
+    "level": 9,
+    "fireCost": 9,
+    "bulletSpeed": 1160,
+    "cooldown": 0.09,
+    "bulletRadius": 24,
+    "damage": 9,
+    "netRadius": 146,
+    "captureBonus": 0.17,
+    "visual": {
+      "fullSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_09_dragon_scale",
+      "baseSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_09_dragon_scale",
+      "barrelSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_09_dragon_scale",
+      "bulletSprite": "sprites/bullet/bullet_power_03",
+      "netSprite": "sprites/net/net_big_01",
+      "muzzleEffectId": "fx_muzzle_plasma",
+      "bulletTrailEffectId": "fx_bullet_trail_plasma",
+      "upgradeIcon": "sprites/cannon/ai/ocean_energy_10levels/turret_09_dragon_scale",
+      "fireSfx": "audio/sfx/fire_big"
+    }
+  },
+  {
+    "level": 10,
+    "fireCost": 10,
+    "bulletSpeed": 1220,
+    "cooldown": 0.08,
+    "bulletRadius": 26,
+    "damage": 10,
+    "netRadius": 166,
+    "captureBonus": 0.2,
+    "visual": {
+      "fullSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_10_ocean_god_core",
+      "baseSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_10_ocean_god_core",
+      "barrelSprite": "sprites/cannon/ai/ocean_energy_10levels/turret_10_ocean_god_core",
+      "bulletSprite": "sprites/bullet/bullet_power_03",
+      "netSprite": "sprites/net/net_big_01",
+      "muzzleEffectId": "fx_muzzle_plasma",
+      "bulletTrailEffectId": "fx_bullet_trail_plasma",
+      "upgradeIcon": "sprites/cannon/ai/ocean_energy_10levels/turret_10_ocean_god_core",
+      "fireSfx": "audio/sfx/fire_big"
+    }
+  }
+]

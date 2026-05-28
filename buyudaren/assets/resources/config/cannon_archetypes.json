@@ -1,0 +1,65 @@
+[
+  {
+    "id": "balanced_core",
+    "name": "均衡核心",
+    "description": "适合日常捕鱼，弹速、网径和捕获节奏保持稳定。",
+    "requiredLevel": 1,
+    "unlockCost": 0,
+    "damageMultiplier": 1,
+    "cooldownMultiplier": 1,
+    "netRadiusMultiplier": 1,
+    "captureBonus": 0,
+    "recommendedThemeIds": [
+      "reef_day"
+    ],
+    "trialChallengeId": "reef_timer_60"
+  },
+  {
+    "id": "wide_net_guardian",
+    "name": "广域守卫",
+    "description": "牺牲少量开火节奏换取更大网径，适合鱼潮和小鱼群。",
+    "requiredLevel": 3,
+    "unlockCost": 260,
+    "damageMultiplier": 0.96,
+    "cooldownMultiplier": 1.08,
+    "netRadiusMultiplier": 1.18,
+    "captureBonus": 0,
+    "recommendedThemeIds": [
+      "reef_day",
+      "wreck_night"
+    ],
+    "trialChallengeId": "reef_timer_60"
+  },
+  {
+    "id": "boss_piercer",
+    "name": "Boss 破甲",
+    "description": "提高单发压制和弱点收益，适合 Boss 追猎。",
+    "requiredLevel": 5,
+    "unlockCost": 620,
+    "damageMultiplier": 1.14,
+    "cooldownMultiplier": 1.04,
+    "netRadiusMultiplier": 0.94,
+    "captureBonus": 0,
+    "recommendedThemeIds": [
+      "wreck_night",
+      "deep_shipwreck_01"
+    ],
+    "trialChallengeId": "wreck_boss_hunt"
+  },
+  {
+    "id": "rapid_tide",
+    "name": "潮汐速射",
+    "description": "提升开火频率，适合挑战关和连击节奏。",
+    "requiredLevel": 7,
+    "unlockCost": 980,
+    "damageMultiplier": 0.92,
+    "cooldownMultiplier": 0.82,
+    "netRadiusMultiplier": 0.96,
+    "captureBonus": 0,
+    "recommendedThemeIds": [
+      "reef_day",
+      "deep_shipwreck_01"
+    ],
+    "trialChallengeId": "no_bankruptcy_streak"
+  }
+]

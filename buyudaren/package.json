@@ -1,0 +1,23 @@
+{
+  "name": "buyudaren",
+  "creator": {
+    "version": "3.8.8"
+  },
+  "uuid": "4b082764-3deb-40bb-bb0a-4e52cc91ab94",
+  "scripts": {
+    "check": "tsc -p tsconfig.json --noEmit --pretty false && node --check server/src/Room.js && node --check server/src/server.js && node --check server/src/AnalyticsRoutes.js && node --check server/src/FeedbackRoutes.js && node --check server/src/SaveSchema.js && node --check scripts/preview-cdp.js && node --check scripts/client-smoke.js && node --check scripts/preview-acceptance.js && node --check scripts/balance-sim.js && node --check scripts/long-run-check.js && node --check scripts/release-check.js && node scripts/core-check.js && node scripts/client-smoke.js",
+    "smoke": "node scripts/client-smoke.js",
+    "smoke:logic": "node scripts/client-smoke.js",
+    "preview:smoke": "node scripts/client-smoke.js --real-client --url=http://localhost:7456/",
+    "preview:acceptance": "node scripts/preview-acceptance.js --real-client --url=http://localhost:7456/",
+    "balance": "node scripts/balance-sim.js",
+    "long-run": "node scripts/long-run-check.js",
+    "long-run:logic": "node scripts/long-run-check.js",
+    "preview:long-run": "node scripts/long-run-check.js --real-client --url=http://localhost:7456/ --duration=30m",
+    "release:check": "node scripts/release-check.js",
+    "release:check:preview": "node scripts/release-check.js --preview --url=http://localhost:7456/"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

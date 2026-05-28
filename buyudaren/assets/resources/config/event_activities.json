@@ -1,0 +1,133 @@
+[
+  {
+    "id": "daily_login_gift",
+    "title": "每日登录礼",
+    "tag": "登录活动",
+    "description": "每日进入游戏即可完成，给新手补充启动金币。",
+    "reward": 120,
+    "active": true,
+    "unlockScore": 0,
+    "bonusType": "weekend_tide",
+    "templateType": "login",
+    "startAt": "2026-01-01T00:00:00+08:00",
+    "endAt": "2026-12-31T23:59:59+08:00",
+    "progressSource": "login",
+    "target": 1,
+    "settlementMessage": "登录奖励已准备好，可在活动页领取。"
+  },
+  {
+    "id": "weekend_tide",
+    "title": "周末鱼潮",
+    "tag": "鱼潮加成",
+    "description": "单局触发鱼潮即可推进进度，活动期间鱼潮玩法收益展示更明显。",
+    "reward": 180,
+    "active": true,
+    "unlockScore": 0,
+    "bonusType": "weekend_tide",
+    "templateType": "map_boost",
+    "startAt": "2026-01-01T00:00:00+08:00",
+    "endAt": "2026-12-31T23:59:59+08:00",
+    "progressSource": "fish_tide",
+    "target": 1,
+    "boosts": {
+      "fishTideChanceBonus": 0.08,
+      "coinMultiplier": 1.05,
+      "taskRewardMultiplier": 1.08
+    },
+    "settlementMessage": "鱼潮活动进度已更新，记得领取限时奖励。"
+  },
+  {
+    "id": "deep_boss_day",
+    "title": "深海 Boss 日",
+    "tag": "Boss 挑战",
+    "description": "捕获 Boss 推进挑战进度，鼓励高倍率协作和压制。",
+    "reward": 260,
+    "active": true,
+    "unlockScore": 900,
+    "bonusType": "boss_day",
+    "templateType": "limited_boss",
+    "startAt": "2026-01-01T00:00:00+08:00",
+    "endAt": "2026-12-31T23:59:59+08:00",
+    "progressSource": "boss_caught",
+    "target": 1,
+    "boosts": {
+      "bossRewardBonus": 0.12
+    },
+    "exclusiveReward": {
+      "titleId": "boss_breaker"
+    },
+    "settlementMessage": "Boss 日挑战有新进度。"
+  },
+  {
+    "id": "festival_skin_trial",
+    "title": "节日炮台试用",
+    "tag": "限时皮肤",
+    "description": "完成 2 局战斗即可领取成长金币，后续可接入节日主题奖励。",
+    "reward": 160,
+    "active": true,
+    "unlockScore": 300,
+    "bonusType": "festival_skin",
+    "templateType": "cumulative",
+    "startAt": "2026-01-01T00:00:00+08:00",
+    "endAt": "2026-12-31T23:59:59+08:00",
+    "progressSource": "battle_count",
+    "target": 2,
+    "exclusiveReward": {
+      "cannonSkinId": "golden_tide"
+    },
+    "settlementMessage": "节日炮台活动累计局数已更新。"
+  },
+  {
+    "id": "limited_collection",
+    "title": "限时图鉴收集",
+    "tag": "收集活动",
+    "description": "累计解锁鱼类图鉴推进活动，适合复用到节日主题。",
+    "reward": 220,
+    "active": true,
+    "unlockScore": 0,
+    "bonusType": "limited_collection",
+    "templateType": "limited_collection",
+    "startAt": "2026-01-01T00:00:00+08:00",
+    "endAt": "2026-12-31T23:59:59+08:00",
+    "progressSource": "collection_count",
+    "target": 6,
+    "exclusiveReward": {
+      "fishCardId": "reef_collector_card",
+      "avatarFrameId": "reef_collector_frame"
+    },
+    "settlementMessage": "限时图鉴收集进度已同步。"
+  },
+  {
+    "id": "rookie_growth_chain",
+    "title": "新手成长 3 日目标",
+    "tag": "成长活动",
+    "description": "按顺序完成首战、鱼潮和 Boss 目标，领取最终成长宝箱。",
+    "reward": 180,
+    "active": true,
+    "unlockScore": 0,
+    "bonusType": "festival_skin",
+    "templateType": "task_chain",
+    "startAt": "2026-01-01T00:00:00+08:00",
+    "endAt": "2026-12-31T23:59:59+08:00",
+    "progressSource": "battle_count",
+    "target": 3,
+    "chainSteps": [
+      { "id": "first_battle", "title": "完成战斗", "progressSource": "battle_count", "target": 1 },
+      { "id": "catch_fish", "title": "累计捕获", "progressSource": "caught_fish", "target": 20 },
+      { "id": "join_tide", "title": "参与鱼潮", "progressSource": "fish_tide", "target": 1 }
+    ],
+    "finalChestReward": 260,
+    "exclusiveReward": {
+      "avatarFrameId": "rookie_growth_frame",
+      "titleId": "growth_captain"
+    },
+    "abTest": {
+      "experimentId": "rookie_growth_entry_v1",
+      "variants": ["map_banner", "result_card"]
+    },
+    "boosts": {
+      "taskRewardMultiplier": 1.1
+    },
+    "settlementMessage": "新手成长链进度已更新。"
+  }
+]

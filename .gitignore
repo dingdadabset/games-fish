@@ -1,0 +1,35 @@
+# Local Claude and workspace metadata
+.claude/
+.agents/
+.kiro/
+.tmp/
+
+# Generated outputs and local model payloads
+models/
+results/
+
+# Dependencies and virtual environments
+**/node_modules/
+**/.venv/
+
+# Cocos generated caches
+**/library/
+**/temp/
+**/.chrome-cdp-profile/
+**/.chrome-cdp-accountgate-profile/
+**/.chrome-cdp-verify-profile/
+**/chrome-profile-preview/
+**/chrome-profile-preview-log/
+**/chrome-profile-preview-swift/
+
+# Python / JS cache
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# Embedded repo metadata
+tools/HiDream-O1-Image/.git/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

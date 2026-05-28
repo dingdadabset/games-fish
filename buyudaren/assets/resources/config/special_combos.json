@@ -1,0 +1,29 @@
+[
+  {
+    "id": "freeze_lightning_chain",
+    "title": "冰电连锁",
+    "firstSpecial": "freeze",
+    "secondSpecial": "lightning",
+    "windowSeconds": 10,
+    "rewardBonus": 80,
+    "hint": "冰冻后捕获闪电鱼会扩大连锁收益。"
+  },
+  {
+    "id": "multiplier_treasure_burst",
+    "title": "倍率宝藏",
+    "firstSpecial": "multiplier",
+    "secondSpecial": "treasure",
+    "windowSeconds": 12,
+    "rewardBonus": 120,
+    "hint": "倍率期间捕获宝藏鱼会获得额外金币。"
+  },
+  {
+    "id": "shield_bomb_break",
+    "title": "破盾爆裂",
+    "firstSpecial": "shield",
+    "secondSpecial": "bomb",
+    "windowSeconds": 12,
+    "rewardBonus": 90,
+    "hint": "破盾后接炸弹鱼可制造额外爆发。"
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "reef_guardian",
+    "name": "珊瑚守卫",
+    "description": "适合新手期的亮色炮台皮肤，提升金币展示收益。",
+    "requiredLevel": 1,
+    "unlockCost": 180,
+    "visual": {
+      "upgradeIcon": "ui/icon/cannon/premium/level_1/cannon"
+    },
+    "coinRewardBonus": 0.03
+  },
+  {
+    "id": "golden_tide",
+    "name": "黄金鱼潮",
+    "description": "中倍率炮台皮肤，强化开火表现和鱼潮收益预期。",
+    "requiredLevel": 3,
+    "unlockCost": 520,
+    "visual": {
+      "upgradeIcon": "ui/icon/cannon/premium/level_3/cannon"
+    },
+    "coinRewardBonus": 0.05
+  },
+  {
+    "id": "abyss_dragon",
+    "name": "深渊龙息",
+    "description": "高倍率科技炮台皮肤，命中高价值鱼时更有压迫感。",
+    "requiredLevel": 6,
+    "unlockCost": 1280,
+    "visual": {
+      "upgradeIcon": "sprites/cannon/ai/tech_styles/level_6/cannon"
+    },
+    "coinRewardBonus": 0.08
+  }
+]
