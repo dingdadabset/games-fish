@@ -5,21 +5,15 @@ import {
   Color,
   Component,
   EditBox,
-  EventKeyboard,
   Label,
-  EventMouse,
-  EventTouch,
   Graphics,
   HorizontalTextAlignment,
-  Input,
   VerticalTextAlignment,
-  KeyCode,
   Node,
   Sprite,
   SpriteFrame,
   UITransform,
   Vec3,
-  input,
   profiler,
   view,
 } from 'cc';
@@ -47,13 +41,16 @@ import { WebSocketClient } from '../net/WebSocketClient';
 import { InputManager } from './InputManager';
 import { TutorialManager } from './TutorialManager';
 import { BossManager } from './BossManager';
-import { DailyTaskManager } from './DailyTaskManager';
+import { DailyTaskManager, DAILY_TASK_DEFINITIONS, WEEKLY_TASK_DEFINITIONS, FISH_COLLECTION_MILESTONES } from './DailyTaskManager';
+import { EventBus } from '../core/EventBus';
+import { GameEvents } from '../core/GameEvents';
+import { I18nManager } from '../i18n/I18nManager';
+import { zh } from '../i18n/zh';
 
 const { ccclass } = _decorator;
 
 type GameMode = 'single' | 'multi';
 type SaveMode = 'guest' | 'account';
-type TutorialStep = 'idle' | 'aim' | 'fire' | 'level' | 'catch' | 'complete';
 type MenuModule = 'map' | 'challenge' | 'mapCollection' | 'fishbook' | 'leaderboard' | 'shop' | 'loadout' | 'showcase' | 'growthRoadmap' | 'rewardCenter' | 'contentPreview' | 'settings' | 'tasks' | 'events' | 'season' | 'ops' | 'economy';
 type SavePatch = Partial<Omit<GuestSaveData, 'version' | 'mode' | 'audio'>> & {
   audio?: Partial<GuestAudioSaveData>;
@@ -67,20 +64,6 @@ type SessionStats = Omit<ResultPanelStats, 'durationSeconds'> & {
 type CannonUnlockEvaluation = CannonUnlockInfoView & {
   config: CannonUnlockConfig;
   issues: string[];
-};
-
-type DailyTaskDefinition = {
-  id: string;
-  title: string;
-  target: number;
-  reward: number;
-};
-
-type FishCollectionMilestoneDefinition = {
-  id: string;
-  title: string;
-  target: number;
-  reward: number;
 };
 
 type RewardCoinParticle = {
@@ -113,28 +96,6 @@ type HitImpactParticle = {
   color: Color;
   layer: NonNullable<EffectConfig['layer']>;
 };
-
-const DAILY_TASK_DEFINITIONS: DailyTaskDefinition[] = [
-  { id: 'catch_30', title: '捕获 30 条鱼', target: 30, reward: 80 },
-  { id: 'fever_1', title: '触发 1 次狂热', target: 1, reward: 70 },
-  { id: 'treasure_1', title: '捕获 1 条宝藏鱼', target: 1, reward: 90 },
-  { id: 'high_level_hits_20', title: '3x 以上命中 20 次', target: 20, reward: 80 },
-  { id: 'tide_1', title: '参与 1 次鱼潮', target: 1, reward: 60 },
-];
-
-const WEEKLY_TASK_DEFINITIONS: DailyTaskDefinition[] = [
-  { id: 'weekly_catch_180', title: '本周捕获 180 条鱼', target: 180, reward: 420 },
-  { id: 'weekly_rare_12', title: '本周捕获 12 条稀有鱼', target: 12, reward: 360 },
-  { id: 'weekly_tide_5', title: '本周参与 5 次鱼潮', target: 5, reward: 320 },
-  { id: 'weekly_active_chest', title: '周活跃宝箱', target: 3, reward: 520 },
-];
-
-const FISH_COLLECTION_MILESTONES: FishCollectionMilestoneDefinition[] = [
-  { id: 'collect_5', title: '收集 5 种鱼', target: 5, reward: 160 },
-  { id: 'collect_10', title: '收集 10 种鱼', target: 10, reward: 320 },
-  { id: 'collect_20', title: '收集 20 种鱼', target: 20, reward: 720 },
-  { id: 'collect_30', title: '收集 30 种鱼', target: 30, reward: 1200 },
-];
 
 const SEASON_REWARD_DEFINITIONS = [
   { id: 'season_bronze', title: '青铜协作奖', requiredPoints: 120, reward: 160, titleId: 'bronze_crew' },
@@ -212,7 +173,6 @@ export class GameController extends Component {
   private skillCooldown = 0;
   private skillActiveTime = 0;
   private skillEffectType = '';
-  private holdingFire = false;
   private initialized = false;
   private backgroundFeverState: boolean | null = null;
   private selectedThemeId = 'reef_day';
@@ -224,9 +184,6 @@ export class GameController extends Component {
   private sessionStartedAt = 0;
   private sessionStats: SessionStats = this.createEmptySessionStats();
   private firstBattleGoalSessionActive = false;
-  private tutorialStep: TutorialStep = 'idle';
-  private tutorialStepTime = 0;
-  private tutorialAimMoved = false;
   private inputManager: InputManager | null = null;
   private tutorialManager: TutorialManager | null = null;
   private bossManager: BossManager | null = null;
@@ -254,12 +211,6 @@ export class GameController extends Component {
   private feverRewardTracking = false;
   private feverStartEarned = 0;
   private feverStartCaught = 0;
-  private readonly bossEscapeAt = new Map<FishController, number>();
-  private readonly bossCountdownHintAt = new Map<FishController, number>();
-  private readonly bossHitCountByFish = new Map<FishController, number>();
-  private readonly bossPhaseByFish = new Map<FishController, string>();
-  private readonly bossWeakPointUntil = new Map<FishController, number>();
-  private readonly bossWeakPointHitsByFish = new Map<FishController, number>();
   private readonly frozenFishUntil = new Map<FishController, number>();
   private readonly shieldHitsRemaining = new Map<FishController, number>();
   private recentSpecialCapture: { special: SpecialFishType; at: number } | null = null;
@@ -289,6 +240,8 @@ export class GameController extends Component {
       this.updateCanvasMetrics();
       this.ensureCanvasRoot();
       await ConfigService.loadAll();
+      I18nManager.init('zh');
+      I18nManager.registerLocale('zh', zh);
       AudioManager.init(this.node);
       this.resetGuestSave();
       this.configureGameMode();
@@ -323,11 +276,11 @@ export class GameController extends Component {
       getHeight: () => this.height,
     });
     this.inputManager.setCallbacks({
-      onFire: () => this.tryFire(),
+      onFire: () => { this.playSceneBgm(); this.tryFire(); },
       onLevelChange: (delta) => this.setLevel(this.currentLevel + delta),
       onLevelDirect: (level) => this.setLevel(level),
       onResetGame: () => { this.resetGame(true); this.saveCurrentEconomy(); },
-      onAimMoved: () => this.onTutorialAimMoved(),
+      onAimMoved: () => { this.aimPoint = this.inputManager!.aimPoint; this.onTutorialAimMoved(); },
     });
 
     this.tutorialManager = new TutorialManager({
@@ -348,30 +301,16 @@ export class GameController extends Component {
     });
 
     this.dailyTaskManager = new DailyTaskManager();
+
+    this.inputManager.enable();
   }
 
   onEnable(): void {
-    input.on(Input.EventType.MOUSE_MOVE, this.onMouseMove, this);
-    input.on(Input.EventType.MOUSE_DOWN, this.onMouseDown, this);
-    input.on(Input.EventType.MOUSE_UP, this.onMouseUp, this);
-    input.on(Input.EventType.MOUSE_WHEEL, this.onMouseWheel, this);
-    input.on(Input.EventType.TOUCH_START, this.onTouchStart, this);
-    input.on(Input.EventType.TOUCH_MOVE, this.onTouchMove, this);
-    input.on(Input.EventType.TOUCH_END, this.onTouchEnd, this);
-    input.on(Input.EventType.TOUCH_CANCEL, this.onTouchEnd, this);
-    input.on(Input.EventType.KEY_DOWN, this.onKeyDown, this);
+    this.inputManager?.enable();
   }
 
   onDisable(): void {
-    input.off(Input.EventType.MOUSE_MOVE, this.onMouseMove, this);
-    input.off(Input.EventType.MOUSE_DOWN, this.onMouseDown, this);
-    input.off(Input.EventType.MOUSE_UP, this.onMouseUp, this);
-    input.off(Input.EventType.MOUSE_WHEEL, this.onMouseWheel, this);
-    input.off(Input.EventType.TOUCH_START, this.onTouchStart, this);
-    input.off(Input.EventType.TOUCH_MOVE, this.onTouchMove, this);
-    input.off(Input.EventType.TOUCH_END, this.onTouchEnd, this);
-    input.off(Input.EventType.TOUCH_CANCEL, this.onTouchEnd, this);
-    input.off(Input.EventType.KEY_DOWN, this.onKeyDown, this);
+    this.inputManager?.disable();
     this.network?.close();
     this.network = null;
     void this.flushAccountSave();
@@ -403,7 +342,7 @@ export class GameController extends Component {
       this.sendAim(dt);
     }
 
-    if (this.holdingFire) {
+    if (this.inputManager?.holdingFire) {
       this.tryFire();
     }
 
@@ -438,7 +377,7 @@ export class GameController extends Component {
       this.spawnFish(config, spawn.startX, spawn.startY, spawn.endX, spawn.endY, spawn.facing, spawn.delay, spawn.tideId);
     }
 
-    this.updateTutorial(dt);
+    this.tutorialManager!.update(dt);
     this.updateBullets(dt);
     this.updateFish(dt, difficulty);
     this.updateNets(dt);
@@ -524,6 +463,7 @@ export class GameController extends Component {
 
   private updateOrientationOverlay(): void {
     const blocked = this.isPortraitBlocked();
+    this.inputManager?.setPortraitBlocked(blocked);
     if (!blocked) {
       if (this.orientationOverlay?.isValid) {
         this.orientationOverlay.active = false;
@@ -1273,27 +1213,11 @@ export class GameController extends Component {
   }
 
   private getDailyTaskViews(): DailyTaskView[] {
-    const save = this.getCurrentSave();
-    return this.getTaskViews(DAILY_TASK_DEFINITIONS, save.dailyTasks.tasks);
+    return this.dailyTaskManager!.getDailyTaskViews(this.getCurrentSave());
   }
 
   private getWeeklyTaskViews(): DailyTaskView[] {
-    const save = this.getCurrentSave();
-    return this.getTaskViews(WEEKLY_TASK_DEFINITIONS, save.weeklyTasks.tasks);
-  }
-
-  private getTaskViews(definitions: DailyTaskDefinition[], tasks: DailyTaskSaveData['tasks']): DailyTaskView[] {
-    return definitions.map((definition) => {
-      const task = tasks[definition.id] ?? { progress: 0, claimed: false };
-      return {
-        id: definition.id,
-        title: definition.title,
-        progress: Math.min(definition.target, task.progress),
-        target: definition.target,
-        reward: definition.reward,
-        claimed: task.claimed,
-      };
-    });
+    return this.dailyTaskManager!.getWeeklyTaskViews(this.getCurrentSave());
   }
 
   private getFishCollectionView(): FishCollectionView {
@@ -1311,14 +1235,8 @@ export class GameController extends Component {
 
   private getFishCollectionMilestoneViews(): FishCollectionMilestoneView[] {
     const save = this.getCurrentSave();
-    const caughtKinds = Object.values(save.fishCollection).filter((entry) => entry.catchCount > 0).length;
-    return FISH_COLLECTION_MILESTONES.map((definition) => ({
-      id: definition.id,
-      title: definition.title,
-      progress: Math.min(definition.target, caughtKinds),
-      target: definition.target,
-      reward: definition.reward,
-      claimed: save.fishCollectionMilestones[definition.id] === true,
+    return this.dailyTaskManager!.getMilestoneViews(save, save.fishCollection).map(m => ({
+      id: m.id, title: m.title, progress: m.progress, target: m.target, reward: m.reward, claimed: m.claimed
     }));
   }
 
@@ -1542,7 +1460,7 @@ export class GameController extends Component {
         nextTasks.tasks[definition.id] = { ...current, progress };
         changed = true;
         if (progress >= definition.target) {
-          messages.push(`${definition.title} 可领取`);
+          messages.push(I18nManager.t('task.claimReady', { title: I18nManager.t(definition.title) }));
         }
       }
     }
@@ -1633,36 +1551,27 @@ export class GameController extends Component {
 
   private claimDailyTask(taskId: string): void {
     const save = this.getCurrentSave();
-    const definition = DAILY_TASK_DEFINITIONS.find((item) => item.id === taskId);
-    const current = save.dailyTasks.tasks[taskId];
-    if (!definition || !current || current.claimed || current.progress < definition.target) {
-      return;
-    }
+    const result = this.dailyTaskManager!.claimDailyTask(taskId, save, this.getActiveActivityBoostValue('taskRewardMultiplier'));
+    if (!result.success) return;
     const nextTasks = this.cloneDailyTasks(save.dailyTasks);
-    nextTasks.tasks[taskId] = { ...current, claimed: true };
-    const reward = Math.max(1, Math.round(definition.reward * this.getActiveActivityBoostValue('taskRewardMultiplier')));
-    this.scoreSystem.setEconomy(this.scoreSystem.score, this.scoreSystem.coins + reward);
+    nextTasks.tasks[taskId] = { ...save.dailyTasks.tasks[taskId], claimed: true };
+    this.scoreSystem.setEconomy(this.scoreSystem.score, this.scoreSystem.coins + result.reward);
     this.patchCurrentSave({ coins: this.scoreSystem.coins, score: this.scoreSystem.score, dailyTasks: nextTasks });
-    AnalyticsService.track('daily_task_claimed', { taskId, reward, baseReward: definition.reward });
+    AnalyticsService.track('daily_task_claimed', { taskId, reward: result.reward });
     this.showMainMenu('tasks');
   }
 
   private claimWeeklyTask(taskId: string): string {
     const save = this.getCurrentSave();
-    const definition = WEEKLY_TASK_DEFINITIONS.find((item) => item.id === taskId);
-    const current = save.weeklyTasks.tasks[taskId];
-    if (!definition || !current || current.claimed || current.progress < definition.target) {
-      return '周目标尚未完成。';
-    }
+    const result = this.dailyTaskManager!.claimWeeklyTask(taskId, save, this.getActiveActivityBoostValue('taskRewardMultiplier'));
+    if (result.reward === 0) return result.message;
     const nextTasks = this.cloneDailyTasks(save.weeklyTasks);
-    nextTasks.tasks[taskId] = { ...current, claimed: true };
-    const materialReward = taskId === 'weekly_active_chest' ? 6 : 2;
-    const reward = Math.max(1, Math.round(definition.reward * this.getActiveActivityBoostValue('taskRewardMultiplier')));
-    const cannonMaterials = { ...save.cannonMaterials, cannon_core: (save.cannonMaterials.cannon_core ?? 0) + materialReward };
-    this.scoreSystem.setEconomy(this.scoreSystem.score, this.scoreSystem.coins + reward);
+    nextTasks.tasks[taskId] = { ...save.weeklyTasks.tasks[taskId], claimed: true };
+    const cannonMaterials = { ...save.cannonMaterials, cannon_core: (save.cannonMaterials.cannon_core ?? 0) + result.materialReward };
+    this.scoreSystem.setEconomy(this.scoreSystem.score, this.scoreSystem.coins + result.reward);
     this.patchCurrentSave({ coins: this.scoreSystem.coins, score: this.scoreSystem.score, weeklyTasks: nextTasks, cannonMaterials });
-    AnalyticsService.track('weekly_task_claimed', { taskId, reward, baseReward: definition.reward, materialReward });
-    return `${definition.title} 奖励 +${reward} 金币，炮台核心 +${materialReward}。`;
+    AnalyticsService.track('weekly_task_claimed', { taskId, reward: result.reward, materialReward: result.materialReward });
+    return result.message;
   }
 
   private claimSeasonReward(rewardId: string): string {
@@ -2554,6 +2463,7 @@ export class GameController extends Component {
     this.playSceneBgm(theme.id);
     this.resetGame(false);
     this.initialized = true;
+    this.inputManager!.setInitialized(true);
     this.updateHud();
     if (this.gameMode === 'multi') {
       void this.connectMultiplayer();
@@ -2653,6 +2563,7 @@ export class GameController extends Component {
     shade.rect(-this.width / 2, -this.height / 2, this.width, this.height);
     shade.fill();
     this.fishArchiveOverlay = overlay;
+    this.inputManager?.setBlockingOverlay(true);
 
     const panelWidth = Math.min(1080, this.width - 96);
     const panelHeight = Math.min(604, this.height - 72);
@@ -2723,6 +2634,7 @@ export class GameController extends Component {
       this.fishArchiveOverlay.destroy();
     }
     this.fishArchiveOverlay = null;
+    this.inputManager?.setBlockingOverlay(this.isBlockingOverlayOpen());
   }
 
   private isBlockingOverlayOpen(): boolean {
@@ -2763,6 +2675,7 @@ export class GameController extends Component {
     shade.rect(-this.width / 2, -this.height / 2, this.width, this.height);
     shade.fill();
     this.feedbackOverlay = overlay;
+    this.inputManager?.setBlockingOverlay(true);
 
     const panelWidth = Math.min(820, this.width - 120);
     const panelHeight = Math.min(520, this.height - 96);
@@ -2866,6 +2779,7 @@ export class GameController extends Component {
     this.feedbackInput = null;
     this.feedbackStatusLabel = null;
     this.feedbackSubmitting = false;
+    this.inputManager?.setBlockingOverlay(this.isBlockingOverlayOpen());
   }
 
   private setFeedbackStatus(text: string, color: Color): void {
@@ -3189,7 +3103,7 @@ export class GameController extends Component {
     this.multiplayerPlayers.clear();
     this.roomRareSizeLeaderboard = [];
     this.localPlayerId = '';
-    this.holdingFire = false;
+    if (this.inputManager) { this.inputManager.holdingFire = false; }
     this.resetFishTideBgm(true);
     this.resetBossBgm(true);
     [...this.bullets].forEach((item) => this.recycleBullet(item));
@@ -3201,12 +3115,7 @@ export class GameController extends Component {
     this.catchPressure.clear();
     this.fishTideIdByFish.clear();
     this.pressureFeedbackAt.clear();
-    this.bossEscapeAt.clear();
-    this.bossCountdownHintAt.clear();
-    this.bossHitCountByFish.clear();
-    this.bossPhaseByFish.clear();
-    this.bossWeakPointUntil.clear();
-    this.bossWeakPointHitsByFish.clear();
+    this.bossManager!.clear();
     this.frozenFishUntil.clear();
     this.shieldHitsRemaining.clear();
     this.recentSpecialCapture = null;
@@ -4470,28 +4379,22 @@ export class GameController extends Component {
     if (fish.config.sizeBand !== 'boss') {
       return;
     }
-    const hits = (this.bossHitCountByFish.get(fish) ?? 0) + 1;
-    this.bossHitCountByFish.set(fish, hits);
-    const phase = ConfigService.getBossPhaseConfig(fish.config.id)?.phases
-      .filter((item) => hits >= item.triggerHits)
-      .sort((left, right) => right.triggerHits - left.triggerHits)[0] ?? null;
-    this.enterBossPhase(fish, phase);
-    if (this.bossWeakPointUntil.get(fish) && Date.now() <= (this.bossWeakPointUntil.get(fish) ?? 0)) {
-      this.bossWeakPointHitsByFish.set(fish, (this.bossWeakPointHitsByFish.get(fish) ?? 0) + 1);
-      if (cannonConfig.level >= 3) {
-        this.showFloatingText('弱点命中', new Color(255, 232, 128, 255), new Vec3(fish.node.position.x, fish.node.position.y + 70, 0));
+    const bossId = fish.node.uuid;
+    const result = this.bossManager!.registerHit(
+      { configId: fish.config.id, sizeBand: fish.config.sizeBand, name: fish.config.name, id: bossId }
+    );
+    if (result.phaseChanged && result.newPhaseId) {
+      const phase = ConfigService.getBossPhaseConfig(fish.config.id)?.phases.find((p) => p.id === result.newPhaseId) ?? null;
+      if (phase) {
+        this.handleBossPhaseEntry(fish, phase);
       }
+    }
+    if (result.weakPointOpen && cannonConfig.level >= 3) {
+      this.showFloatingText('弱点命中', new Color(255, 232, 128, 255), new Vec3(fish.node.position.x, fish.node.position.y + 70, 0));
     }
   }
 
-  private enterBossPhase(fish: FishController, phase: BossPhaseStepConfig | null): void {
-    if (!phase || this.bossPhaseByFish.get(fish) === phase.id) {
-      return;
-    }
-    this.bossPhaseByFish.set(fish, phase.id);
-    if (phase.captureBonus || phase.materialBonus) {
-      this.bossWeakPointUntil.set(fish, Date.now() + phase.durationSeconds * 1000);
-    }
+  private handleBossPhaseEntry(fish: FishController, phase: BossPhaseStepConfig): void {
     if (phase.shieldBonusHits) {
       this.shieldHitsRemaining.set(fish, (this.shieldHitsRemaining.get(fish) ?? 0) + phase.shieldBonusHits);
     }
@@ -4542,7 +4445,7 @@ export class GameController extends Component {
   }
 
   private getActiveBossPhase(fish: FishController): BossPhaseStepConfig | null {
-    const phaseId = this.bossPhaseByFish.get(fish);
+    const phaseId = this.bossManager!.getActivePhaseId(fish.node.uuid);
     if (!phaseId) {
       return null;
     }
@@ -4553,25 +4456,19 @@ export class GameController extends Component {
     if (fish.config.sizeBand !== 'boss') {
       return false;
     }
-    if ((this.bossWeakPointUntil.get(fish) ?? 0) > 0 && now > (this.bossWeakPointUntil.get(fish) ?? 0)) {
-      this.bossWeakPointUntil.delete(fish);
-    }
-    const escapeAt = this.bossEscapeAt.get(fish);
-    if (!escapeAt) {
-      return false;
-    }
-    const remainingSeconds = Math.ceil((escapeAt - now) / 1000);
-    if (remainingSeconds <= 0) {
+    const bossId = fish.node.uuid;
+    const result = this.bossManager!.updateEscape(
+      { configId: fish.config.id, sizeBand: fish.config.sizeBand, name: fish.config.name, id: bossId },
+      now
+    );
+    if (result.escaped) {
       this.hud.setHint(`${fish.config.name} 已逃离深海。`);
       this.showFloatingText('Boss 逃离', new Color(160, 210, 255, 255), fish.node.position.clone());
       this.recycleFish(fish);
       return true;
     }
-    const lastHint = this.bossCountdownHintAt.get(fish) ?? 0;
-    const interval = remainingSeconds <= 5 ? 1000 : 8000;
-    if (now - lastHint >= interval) {
-      this.bossCountdownHintAt.set(fish, now);
-      this.hud.setHint(`${fish.config.name} 逃离倒计时 ${remainingSeconds}s，集中火力破防！`);
+    if (result.showCountdown) {
+      this.hud.setHint(result.showCountdown);
     }
     return false;
   }
@@ -4734,6 +4631,7 @@ export class GameController extends Component {
 
   private startFeverEvent(): void {
     AnalyticsService.track('fever_triggered', { score: this.scoreSystem.score, coins: this.scoreSystem.coins });
+    EventBus.instance<GameEvents>().emit('fever:start');
     this.feverRewardTracking = true;
     this.feverStartEarned = this.sessionStats.earnedCoins;
     this.feverStartCaught = this.sessionStats.caughtFish;
@@ -4741,6 +4639,7 @@ export class GameController extends Component {
   }
 
   private finishFeverEvent(): void {
+    EventBus.instance<GameEvents>().emit('fever:end');
     if (!this.feverRewardTracking) {
       this.hud.setHint('狂热结束，继续命中重新蓄能。');
       return;
@@ -4756,6 +4655,7 @@ export class GameController extends Component {
   private onFishTideWarning(label: string): void {
     this.fishTideVisualActive = true;
     this.drawBackground();
+    EventBus.instance<GameEvents>().emit('tide:warning', label);
     this.hud.setHint(`${label} 2 秒后涌入，准备切高倍率。`);
     AudioManager.playSfx('audio/sfx/fish_tide_warning', 0.86, 'important', 1.2);
     this.showCenterNotice('fish_tide_warning', '鱼潮预警 · 2秒', new Color(255, 226, 118, 255), new Vec3(0, 198, 0));
@@ -4774,6 +4674,7 @@ export class GameController extends Component {
     this.sessionStats.fishTideCount += 1;
     const rewardMultiplier = ConfigService.getFishTides(ConfigService.getDifficulty(this.scoreSystem.score).phase).find((tide) => tide.id === tideId)?.rewardMultiplier ?? 1;
     AnalyticsService.track('fish_tide_started', { tideId, label, count, themeId: this.currentThemeId, rewardMultiplier });
+    EventBus.instance<GameEvents>().emit('tide:started', tideId, label, count);
     this.activeFishTideLabel = label;
     this.fishTideStartEarned = this.sessionStats.earnedCoins;
     this.fishTideStartCaught = this.sessionStats.caughtFish;
@@ -4952,81 +4853,23 @@ export class GameController extends Component {
   }
 
   private startTutorialIfNeeded(): void {
-    if (this.gameMode !== 'single' || this.getCurrentSave().tutorialCompleted) {
-      this.tutorialStep = 'idle';
-      return;
-    }
-    this.tutorialStep = 'aim';
-    this.tutorialStepTime = 0;
-    this.tutorialAimMoved = false;
-    this.hud.setHint('新手引导 1/4：拖动或移动鼠标瞄准小鱼。');
-  }
-
-  private updateTutorial(dt: number): void {
-    if (this.tutorialStep === 'idle' || this.tutorialStep === 'complete') {
-      return;
-    }
-    this.tutorialStepTime += dt;
-    if (this.tutorialStep === 'aim' && (this.tutorialAimMoved || this.tutorialStepTime >= 8)) {
-      this.advanceTutorial('fire');
-      return;
-    }
-    if (this.tutorialStep === 'level' && this.tutorialStepTime >= 10) {
-      this.advanceTutorial('catch');
-    }
-  }
-
-  private advanceTutorial(step: TutorialStep): void {
-    this.tutorialStep = step;
-    this.tutorialStepTime = 0;
-    if (step === 'fire') {
-      this.hud.setHint('新手引导 2/4：按住发射，金币会按炮台消耗扣除。');
-    } else if (step === 'level') {
-      this.hud.setHint('新手引导 3/4：点击箭头或滚轮切换到 2x 炮台。');
-    } else if (step === 'catch') {
-      this.hud.setHint('新手引导 4/4：继续命中鱼，捕获后获得金币并蓄能狂热。');
-    }
+    this.tutorialManager!.start(this.gameMode, this.getCurrentSave().tutorialCompleted);
   }
 
   private onTutorialAimMoved(): void {
-    if (this.tutorialStep !== 'aim') {
-      return;
-    }
-    this.tutorialAimMoved = true;
+    this.tutorialManager!.onAimMoved();
   }
 
   private onTutorialFire(): void {
-    if (this.tutorialStep === 'fire') {
-      this.advanceTutorial('level');
-    }
+    this.tutorialManager!.onFire();
   }
 
   private onTutorialLevelChanged(level: number): void {
-    if (this.tutorialStep === 'level' && level >= 2) {
-      this.advanceTutorial('catch');
-    }
+    this.tutorialManager!.onLevelChanged(level);
   }
 
   private onTutorialCapture(): void {
-    if (this.tutorialStep !== 'catch') {
-      return;
-    }
-    this.tutorialStep = 'complete';
-    const save = this.getCurrentSave();
-    if (!save.tutorialRewardClaimed) {
-      this.scoreSystem.setEconomy(this.scoreSystem.score, this.scoreSystem.coins + 80);
-      this.showFloatingText('新手奖励 +80', new Color(255, 232, 128, 255), new Vec3(0, 112, 0));
-    }
-    this.patchCurrentSave({
-      score: this.scoreSystem.score,
-      coins: this.scoreSystem.coins,
-      tutorialCompleted: true,
-      tutorialRewardClaimed: true,
-      firstBattleCompleted: true,
-    });
-    AnalyticsService.track('tutorial_completed', { reward: save.tutorialRewardClaimed ? 0 : 80 });
-    this.hud.setHint('新手引导完成，奖励已发放，开始自由捕鱼吧！');
-    this.updateHud();
+    this.tutorialManager!.onCapture();
   }
 
   private resolveNetCatch(
@@ -5567,10 +5410,9 @@ export class GameController extends Component {
     this.pressureFeedbackAt.delete(fish);
     this.rhythmStageByFish.delete(fish);
     if (config.sizeBand === 'boss') {
-      this.bossEscapeAt.set(fish, Date.now() + 45000 + delay * 1000);
-      this.bossCountdownHintAt.set(fish, 0);
-      this.bossHitCountByFish.set(fish, 0);
-      this.bossWeakPointHitsByFish.set(fish, 0);
+      const bossId = fish.node.uuid;
+      this.bossManager!.initBoss({ configId: config.id, sizeBand: config.sizeBand, name: config.name, id: bossId }, 45 + delay);
+      EventBus.instance<GameEvents>().emit('boss:spawned', config.id, config.name);
       this.startBossBgm();
       AudioManager.playSfx('audio/sfx/boss_entry_stinger', 0.95, 'critical');
       this.hud.setHint(`${config.name} 登场！45 秒内集中火力捕获大奖。`);
@@ -5583,7 +5425,10 @@ export class GameController extends Component {
         effectId: 'fx_hit_spark_gold',
         effectLayer: 'boss_hit',
       });
-      this.enterBossPhase(fish, ConfigService.getBossPhaseConfig(config.id)?.phases.find((phase) => phase.triggerHits === 0) ?? null);
+      const initialPhase = ConfigService.getBossPhaseConfig(config.id)?.phases.find((phase) => phase.triggerHits === 0) ?? null;
+      if (initialPhase) {
+        this.handleBossPhaseEntry(fish, initialPhase);
+      }
       this.shakeScreen(8, 0.28);
     } else if (config.rarity === 'elite' || config.rarity === 'legend' || config.special) {
       AudioManager.playSfx('audio/sfx/rare_fish_appear', 0.62, 'important', 3.5);
@@ -5700,12 +5545,7 @@ export class GameController extends Component {
     this.fishTideIdByFish.delete(controller);
     this.pressureFeedbackAt.delete(controller);
     this.rhythmStageByFish.delete(controller);
-    this.bossEscapeAt.delete(controller);
-    this.bossCountdownHintAt.delete(controller);
-    this.bossHitCountByFish.delete(controller);
-    this.bossPhaseByFish.delete(controller);
-    this.bossWeakPointUntil.delete(controller);
-    this.bossWeakPointHitsByFish.delete(controller);
+    this.bossManager!.removeBoss(controller.node.uuid);
     this.frozenFishUntil.delete(controller);
     this.shieldHitsRemaining.delete(controller);
     controller.onRecycle();
@@ -5874,7 +5714,7 @@ export class GameController extends Component {
     const selectedCannon = ConfigService.getCannonLevels().find((level) => level.level === this.selectedInitialCannonLevel) ?? ConfigService.getCannonLevels()[0];
     this.currentLevel = this.clampCannonLevel(selectedCannon?.level ?? 1);
     this.fireCooldown = 0;
-    this.holdingFire = false;
+    if (this.inputManager) { this.inputManager.holdingFire = false; }
     this.reliefClaimedThisSession = false;
     this.activeMapWeather = null;
     this.activeMapWeatherTime = 0;
@@ -5888,99 +5728,6 @@ export class GameController extends Component {
     this.hud.setRoomStatus(this.gameMode === 'multi' ? `联网模式 · 房间 ${this.roomId}` : '单机模式');
     this.hud.setPlayers('');
     this.drawBackground();
-  }
-
-  private onMouseMove(event: EventMouse): void {
-    if (this.isPortraitBlocked() || this.isBlockingOverlayOpen()) {
-      return;
-    }
-    this.aimPoint = this.toLocal(event.getUILocationX(), event.getUILocationY());
-    this.onTutorialAimMoved();
-  }
-
-  private onMouseDown(event: EventMouse): void {
-    if (!this.initialized || this.isPortraitBlocked() || this.isBlockingOverlayOpen() || event.getButton() !== EventMouse.BUTTON_LEFT) {
-      return;
-    }
-    const localPoint = this.toLocal(event.getUILocationX(), event.getUILocationY());
-    if (this.isHudControlPoint(localPoint)) {
-      return;
-    }
-    this.aimPoint = localPoint;
-    this.onTutorialAimMoved();
-    this.playSceneBgm();
-    this.holdingFire = true;
-    this.tryFire();
-  }
-
-  private onMouseUp(event: EventMouse): void {
-    if (event.getButton() === EventMouse.BUTTON_LEFT) {
-      this.holdingFire = false;
-    }
-  }
-
-  private onMouseWheel(event: EventMouse): void {
-    if (!this.initialized || this.isPortraitBlocked() || this.isBlockingOverlayOpen()) {
-      return;
-    }
-    this.setLevel(this.currentLevel + (event.getScrollY() > 0 ? 1 : -1));
-  }
-
-  private onTouchStart(event: EventTouch): void {
-    if (!this.initialized || this.isPortraitBlocked() || this.isBlockingOverlayOpen()) {
-      return;
-    }
-    const location = event.getUILocation();
-    const localPoint = this.toLocal(location.x, location.y);
-    if (this.isHudControlPoint(localPoint)) {
-      return;
-    }
-    this.aimPoint = localPoint;
-    this.onTutorialAimMoved();
-    this.playSceneBgm();
-    this.holdingFire = true;
-    this.tryFire();
-  }
-
-  private onTouchMove(event: EventTouch): void {
-    if (this.isPortraitBlocked() || this.isBlockingOverlayOpen()) {
-      return;
-    }
-    const location = event.getUILocation();
-    this.aimPoint = this.toLocal(location.x, location.y);
-    this.onTutorialAimMoved();
-  }
-
-  private onTouchEnd(): void {
-    this.holdingFire = false;
-  }
-
-  private onKeyDown(event: EventKeyboard): void {
-    if (!this.initialized || this.isPortraitBlocked() || this.isBlockingOverlayOpen()) {
-      return;
-    }
-    if (event.keyCode === KeyCode.KEY_R) {
-      this.resetGame(true);
-      this.saveCurrentEconomy();
-      return;
-    }
-
-    const levelByKey: Record<number, number> = {
-      [KeyCode.DIGIT_1]: 1,
-      [KeyCode.DIGIT_2]: 2,
-      [KeyCode.DIGIT_3]: 3,
-      [KeyCode.DIGIT_4]: 4,
-      [KeyCode.DIGIT_5]: 5,
-      [KeyCode.DIGIT_6]: 6,
-      [KeyCode.DIGIT_7]: 7,
-      [KeyCode.DIGIT_8]: 8,
-      [KeyCode.DIGIT_9]: 9,
-      [KeyCode.DIGIT_0]: 10,
-    };
-
-    if (levelByKey[event.keyCode]) {
-      this.setLevel(levelByKey[event.keyCode]);
-    }
   }
 
   private setLevel(nextLevel: number): void {
@@ -6001,7 +5748,7 @@ export class GameController extends Component {
       AudioManager.playSfx(this.currentLevel > previousLevel ? 'audio/sfx/multiplier_up' : 'audio/sfx/multiplier_down', 0.72, 'normal', 0.12);
       this.cannon.pulse();
       this.onTutorialLevelChanged(this.currentLevel);
-      if (this.tutorialStep !== 'catch') {
+      if (!(this.tutorialManager?.isActive() && this.tutorialManager.getStep() === 'catch')) {
         this.hud.setHint(`已切换到 ${this.currentLevel}x 炮台：扣费 ${this.scoreSystem.getFireCost(config)}。`);
       }
       if (this.gameMode === 'multi') {
@@ -6009,21 +5756,6 @@ export class GameController extends Component {
       }
     }
     this.updateHud();
-  }
-
-  private isHudControlPoint(point: Vec3): boolean {
-    const bottomSafe = -this.height / 2 + 132;
-    const topSafe = this.height / 2 - 174;
-    const rightSafe = this.width / 2 - 188;
-    const multiplierControls = point.y < bottomSafe && Math.abs(point.x) < 390;
-    const skillButton = point.y < bottomSafe && point.x > 330;
-    const topRightButtons = point.x > rightSafe && point.y > topSafe - 92;
-    const missionPanel = Math.abs(point.x) < 400 && point.y > this.height / 2 - 170 && point.y < this.height / 2 - 90;
-    return multiplierControls || skillButton || topRightButtons || missionPanel;
-  }
-
-  private toLocal(x: number, y: number): Vec3 {
-    return new Vec3(x - this.width / 2, y - this.height / 2, 0);
   }
 
   private createBulletNode(): Node {

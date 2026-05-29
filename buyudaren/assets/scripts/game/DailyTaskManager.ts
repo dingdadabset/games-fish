@@ -1,3 +1,5 @@
+import { I18nManager } from '../i18n/I18nManager';
+
 export interface DailyTaskView {
   id: string;
   title: string;
@@ -41,26 +43,26 @@ type TaskDefinition = {
   reward: number;
 };
 
-const DAILY_TASK_DEFINITIONS: TaskDefinition[] = [
-  { id: 'catch_30', title: '捕获 30 条鱼', target: 30, reward: 80 },
-  { id: 'fever_1', title: '触发 1 次狂热', target: 1, reward: 70 },
-  { id: 'treasure_1', title: '捕获 1 条宝藏鱼', target: 1, reward: 90 },
-  { id: 'high_level_hits_20', title: '3x 以上命中 20 次', target: 20, reward: 80 },
-  { id: 'tide_1', title: '参与 1 次鱼潮', target: 1, reward: 60 },
+export const DAILY_TASK_DEFINITIONS: TaskDefinition[] = [
+  { id: 'catch_30', title: 'task.catch30', target: 30, reward: 80 },
+  { id: 'fever_1', title: 'task.fever1', target: 1, reward: 70 },
+  { id: 'treasure_1', title: 'task.treasure1', target: 1, reward: 90 },
+  { id: 'high_level_hits_20', title: 'task.highLevel20', target: 20, reward: 80 },
+  { id: 'tide_1', title: 'task.tide1', target: 1, reward: 60 },
 ];
 
-const WEEKLY_TASK_DEFINITIONS: TaskDefinition[] = [
-  { id: 'weekly_catch_180', title: '本周捕获 180 条鱼', target: 180, reward: 420 },
-  { id: 'weekly_rare_12', title: '本周捕获 12 条稀有鱼', target: 12, reward: 360 },
-  { id: 'weekly_tide_5', title: '本周参与 5 次鱼潮', target: 5, reward: 320 },
-  { id: 'weekly_active_chest', title: '周活跃宝箱', target: 3, reward: 520 },
+export const WEEKLY_TASK_DEFINITIONS: TaskDefinition[] = [
+  { id: 'weekly_catch_180', title: 'task.weeklyCatch180', target: 180, reward: 420 },
+  { id: 'weekly_rare_12', title: 'task.weeklyRare12', target: 12, reward: 360 },
+  { id: 'weekly_tide_5', title: 'task.weeklyTide5', target: 5, reward: 320 },
+  { id: 'weekly_active_chest', title: 'task.weeklyActiveChest', target: 3, reward: 520 },
 ];
 
-const FISH_COLLECTION_MILESTONES: TaskDefinition[] = [
-  { id: 'collect_5', title: '收集 5 种鱼', target: 5, reward: 160 },
-  { id: 'collect_10', title: '收集 10 种鱼', target: 10, reward: 320 },
-  { id: 'collect_20', title: '收集 20 种鱼', target: 20, reward: 720 },
-  { id: 'collect_30', title: '收集 30 种鱼', target: 30, reward: 1200 },
+export const FISH_COLLECTION_MILESTONES: TaskDefinition[] = [
+  { id: 'collect_5', title: 'collection.milestone5', target: 5, reward: 160 },
+  { id: 'collect_10', title: 'collection.milestone10', target: 10, reward: 320 },
+  { id: 'collect_20', title: 'collection.milestone20', target: 20, reward: 720 },
+  { id: 'collect_30', title: 'collection.milestone30', target: 30, reward: 1200 },
 ];
 
 export class DailyTaskManager {
@@ -115,7 +117,7 @@ export class DailyTaskManager {
         weeklyTasks[definition.id] = { ...current, progress };
         weeklyChanged = true;
         if (progress >= definition.target) {
-          messages.push(`${definition.title} 可领取`);
+          messages.push(I18nManager.t('task.claimReady', { title: I18nManager.t(definition.title) }));
         }
       }
     }
@@ -137,18 +139,18 @@ export class DailyTaskManager {
     const definition = WEEKLY_TASK_DEFINITIONS.find((item) => item.id === taskId);
     const current = save.weeklyTasks?.tasks?.[taskId];
     if (!definition || !current || current.claimed || current.progress < definition.target) {
-      return { message: '周目标尚未完成。', reward: 0, materialReward: 0 };
+      return { message: I18nManager.t('task.weeklyIncomplete'), reward: 0, materialReward: 0 };
     }
     const materialReward = taskId === 'weekly_active_chest' ? 6 : 2;
     const reward = Math.max(1, Math.round(definition.reward * activityBoostMultiplier));
-    return { message: `${definition.title} 奖励 +${reward} 金币，炮台核心 +${materialReward}。`, reward, materialReward };
+    return { message: I18nManager.t('task.weeklyClaimReward', { title: I18nManager.t(definition.title), reward: String(reward), material: String(materialReward) }), reward, materialReward };
   }
 
   getMilestoneViews(save: any, fishCollection: Record<string, { catchCount: number }>): MilestoneView[] {
     const caughtKinds = Object.values(fishCollection).filter((entry) => entry.catchCount > 0).length;
     return FISH_COLLECTION_MILESTONES.map((definition) => ({
       id: definition.id,
-      title: definition.title,
+      title: I18nManager.t(definition.title),
       progress: Math.min(definition.target, caughtKinds),
       target: definition.target,
       reward: definition.reward,
@@ -170,7 +172,7 @@ export class DailyTaskManager {
       const task = tasks[definition.id] ?? { progress: 0, claimed: false };
       return {
         id: definition.id,
-        title: definition.title,
+        title: I18nManager.t(definition.title),
         progress: Math.min(definition.target, task.progress),
         target: definition.target,
         reward: definition.reward,
