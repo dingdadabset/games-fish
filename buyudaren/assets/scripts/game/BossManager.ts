@@ -1,8 +1,10 @@
+import { I18nManager } from '../i18n/I18nManager';
+
 export interface BossFishRef {
   configId: string;
   sizeBand: string;
   name: string;
-  id: number;
+  id: string;
 }
 
 export interface BossPhaseConfig {
@@ -42,7 +44,7 @@ export interface BossState {
 }
 
 export class BossManager {
-  private readonly bosses = new Map<number, BossState>();
+  private readonly bosses = new Map<string, BossState>();
   private callbacks: BossManagerCallbacks;
 
   constructor(callbacks: BossManagerCallbacks) {
@@ -107,12 +109,12 @@ export class BossManager {
     const interval = remainingSeconds <= 5 ? 1000 : 8000;
     if (now - state.lastCountdownHintAt >= interval) {
       state.lastCountdownHintAt = now;
-      return { escaped: false, showCountdown: `${fishRef.name} 逃离倒计时 ${remainingSeconds}s，集中火力破防！` };
+      return { escaped: false, showCountdown: I18nManager.t('boss.countdown', { name: fishRef.name, seconds: String(remainingSeconds) }) };
     }
     return { escaped: false };
   }
 
-  isWeakPointOpen(fishId: number, now: number): boolean {
+  isWeakPointOpen(fishId: string, now: number): boolean {
     const state = this.bosses.get(fishId);
     if (!state) {
       return false;
@@ -120,12 +122,12 @@ export class BossManager {
     return state.weakPointUntil > 0 && now <= state.weakPointUntil;
   }
 
-  getActivePhaseId(fishId: number): string | null {
+  getActivePhaseId(fishId: string): string | null {
     const state = this.bosses.get(fishId);
     return state?.currentPhaseId ?? null;
   }
 
-  removeBoss(fishId: number): void {
+  removeBoss(fishId: string): void {
     this.bosses.delete(fishId);
   }
 

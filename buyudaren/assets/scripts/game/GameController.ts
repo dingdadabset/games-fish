@@ -42,6 +42,10 @@ import { InputManager } from './InputManager';
 import { TutorialManager } from './TutorialManager';
 import { BossManager } from './BossManager';
 import { DailyTaskManager, DAILY_TASK_DEFINITIONS, WEEKLY_TASK_DEFINITIONS, FISH_COLLECTION_MILESTONES } from './DailyTaskManager';
+import { EventBus } from '../core/EventBus';
+import { GameEvents } from '../core/GameEvents';
+import { I18nManager } from '../i18n/I18nManager';
+import { zh } from '../i18n/zh';
 
 const { ccclass } = _decorator;
 
@@ -207,12 +211,6 @@ export class GameController extends Component {
   private feverRewardTracking = false;
   private feverStartEarned = 0;
   private feverStartCaught = 0;
-  private readonly bossEscapeAt = new Map<FishController, number>();
-  private readonly bossCountdownHintAt = new Map<FishController, number>();
-  private readonly bossHitCountByFish = new Map<FishController, number>();
-  private readonly bossPhaseByFish = new Map<FishController, string>();
-  private readonly bossWeakPointUntil = new Map<FishController, number>();
-  private readonly bossWeakPointHitsByFish = new Map<FishController, number>();
   private readonly frozenFishUntil = new Map<FishController, number>();
   private readonly shieldHitsRemaining = new Map<FishController, number>();
   private recentSpecialCapture: { special: SpecialFishType; at: number } | null = null;
@@ -242,6 +240,8 @@ export class GameController extends Component {
       this.updateCanvasMetrics();
       this.ensureCanvasRoot();
       await ConfigService.loadAll();
+      I18nManager.init('zh');
+      I18nManager.registerLocale('zh', zh);
       AudioManager.init(this.node);
       this.resetGuestSave();
       this.configureGameMode();
@@ -3114,12 +3114,7 @@ export class GameController extends Component {
     this.catchPressure.clear();
     this.fishTideIdByFish.clear();
     this.pressureFeedbackAt.clear();
-    this.bossEscapeAt.clear();
-    this.bossCountdownHintAt.clear();
-    this.bossHitCountByFish.clear();
-    this.bossPhaseByFish.clear();
-    this.bossWeakPointUntil.clear();
-    this.bossWeakPointHitsByFish.clear();
+    this.bossManager!.clear();
     this.frozenFishUntil.clear();
     this.shieldHitsRemaining.clear();
     this.recentSpecialCapture = null;
@@ -4383,28 +4378,22 @@ export class GameController extends Component {
     if (fish.config.sizeBand !== 'boss') {
       return;
     }
-    const hits = (this.bossHitCountByFish.get(fish) ?? 0) + 1;
-    this.bossHitCountByFish.set(fish, hits);
-    const phase = ConfigService.getBossPhaseConfig(fish.config.id)?.phases
-      .filter((item) => hits >= item.triggerHits)
-      .sort((left, right) => right.triggerHits - left.triggerHits)[0] ?? null;
-    this.enterBossPhase(fish, phase);
-    if (this.bossWeakPointUntil.get(fish) && Date.now() <= (this.bossWeakPointUntil.get(fish) ?? 0)) {
-      this.bossWeakPointHitsByFish.set(fish, (this.bossWeakPointHitsByFish.get(fish) ?? 0) + 1);
-      if (cannonConfig.level >= 3) {
-        this.showFloatingText('弱点命中', new Color(255, 232, 128, 255), new Vec3(fish.node.position.x, fish.node.position.y + 70, 0));
+    const bossId = fish.node.uuid;
+    const result = this.bossManager!.registerHit(
+      { configId: fish.config.id, sizeBand: fish.config.sizeBand, name: fish.config.name, id: bossId }
+    );
+    if (result.phaseChanged && result.newPhaseId) {
+      const phase = ConfigService.getBossPhaseConfig(fish.config.id)?.phases.find((p) => p.id === result.newPhaseId) ?? null;
+      if (phase) {
+        this.handleBossPhaseEntry(fish, phase);
       }
+    }
+    if (result.weakPointOpen && cannonConfig.level >= 3) {
+      this.showFloatingText('弱点命中', new Color(255, 232, 128, 255), new Vec3(fish.node.position.x, fish.node.position.y + 70, 0));
     }
   }
 
-  private enterBossPhase(fish: FishController, phase: BossPhaseStepConfig | null): void {
-    if (!phase || this.bossPhaseByFish.get(fish) === phase.id) {
-      return;
-    }
-    this.bossPhaseByFish.set(fish, phase.id);
-    if (phase.captureBonus || phase.materialBonus) {
-      this.bossWeakPointUntil.set(fish, Date.now() + phase.durationSeconds * 1000);
-    }
+  private handleBossPhaseEntry(fish: FishController, phase: BossPhaseStepConfig): void {
     if (phase.shieldBonusHits) {
       this.shieldHitsRemaining.set(fish, (this.shieldHitsRemaining.get(fish) ?? 0) + phase.shieldBonusHits);
     }
@@ -4455,7 +4444,7 @@ export class GameController extends Component {
   }
 
   private getActiveBossPhase(fish: FishController): BossPhaseStepConfig | null {
-    const phaseId = this.bossPhaseByFish.get(fish);
+    const phaseId = this.bossManager!.getActivePhaseId(fish.node.uuid);
     if (!phaseId) {
       return null;
     }
@@ -4466,25 +4455,19 @@ export class GameController extends Component {
     if (fish.config.sizeBand !== 'boss') {
       return false;
     }
-    if ((this.bossWeakPointUntil.get(fish) ?? 0) > 0 && now > (this.bossWeakPointUntil.get(fish) ?? 0)) {
-      this.bossWeakPointUntil.delete(fish);
-    }
-    const escapeAt = this.bossEscapeAt.get(fish);
-    if (!escapeAt) {
-      return false;
-    }
-    const remainingSeconds = Math.ceil((escapeAt - now) / 1000);
-    if (remainingSeconds <= 0) {
+    const bossId = fish.node.uuid;
+    const result = this.bossManager!.updateEscape(
+      { configId: fish.config.id, sizeBand: fish.config.sizeBand, name: fish.config.name, id: bossId },
+      now
+    );
+    if (result.escaped) {
       this.hud.setHint(`${fish.config.name} 已逃离深海。`);
       this.showFloatingText('Boss 逃离', new Color(160, 210, 255, 255), fish.node.position.clone());
       this.recycleFish(fish);
       return true;
     }
-    const lastHint = this.bossCountdownHintAt.get(fish) ?? 0;
-    const interval = remainingSeconds <= 5 ? 1000 : 8000;
-    if (now - lastHint >= interval) {
-      this.bossCountdownHintAt.set(fish, now);
-      this.hud.setHint(`${fish.config.name} 逃离倒计时 ${remainingSeconds}s，集中火力破防！`);
+    if (result.showCountdown) {
+      this.hud.setHint(result.showCountdown);
     }
     return false;
   }
@@ -4647,6 +4630,7 @@ export class GameController extends Component {
 
   private startFeverEvent(): void {
     AnalyticsService.track('fever_triggered', { score: this.scoreSystem.score, coins: this.scoreSystem.coins });
+    EventBus.instance<GameEvents>().emit('fever:start');
     this.feverRewardTracking = true;
     this.feverStartEarned = this.sessionStats.earnedCoins;
     this.feverStartCaught = this.sessionStats.caughtFish;
@@ -4654,6 +4638,7 @@ export class GameController extends Component {
   }
 
   private finishFeverEvent(): void {
+    EventBus.instance<GameEvents>().emit('fever:end');
     if (!this.feverRewardTracking) {
       this.hud.setHint('狂热结束，继续命中重新蓄能。');
       return;
@@ -4669,6 +4654,7 @@ export class GameController extends Component {
   private onFishTideWarning(label: string): void {
     this.fishTideVisualActive = true;
     this.drawBackground();
+    EventBus.instance<GameEvents>().emit('tide:warning', label);
     this.hud.setHint(`${label} 2 秒后涌入，准备切高倍率。`);
     AudioManager.playSfx('audio/sfx/fish_tide_warning', 0.86, 'important', 1.2);
     this.showCenterNotice('fish_tide_warning', '鱼潮预警 · 2秒', new Color(255, 226, 118, 255), new Vec3(0, 198, 0));
@@ -4687,6 +4673,7 @@ export class GameController extends Component {
     this.sessionStats.fishTideCount += 1;
     const rewardMultiplier = ConfigService.getFishTides(ConfigService.getDifficulty(this.scoreSystem.score).phase).find((tide) => tide.id === tideId)?.rewardMultiplier ?? 1;
     AnalyticsService.track('fish_tide_started', { tideId, label, count, themeId: this.currentThemeId, rewardMultiplier });
+    EventBus.instance<GameEvents>().emit('tide:started', tideId, label, count);
     this.activeFishTideLabel = label;
     this.fishTideStartEarned = this.sessionStats.earnedCoins;
     this.fishTideStartCaught = this.sessionStats.caughtFish;
@@ -5422,10 +5409,9 @@ export class GameController extends Component {
     this.pressureFeedbackAt.delete(fish);
     this.rhythmStageByFish.delete(fish);
     if (config.sizeBand === 'boss') {
-      this.bossEscapeAt.set(fish, Date.now() + 45000 + delay * 1000);
-      this.bossCountdownHintAt.set(fish, 0);
-      this.bossHitCountByFish.set(fish, 0);
-      this.bossWeakPointHitsByFish.set(fish, 0);
+      const bossId = fish.node.uuid;
+      this.bossManager!.initBoss({ configId: config.id, sizeBand: config.sizeBand, name: config.name, id: bossId }, 45 + delay);
+      EventBus.instance<GameEvents>().emit('boss:spawned', config.id, config.name);
       this.startBossBgm();
       AudioManager.playSfx('audio/sfx/boss_entry_stinger', 0.95, 'critical');
       this.hud.setHint(`${config.name} 登场！45 秒内集中火力捕获大奖。`);
@@ -5438,7 +5424,10 @@ export class GameController extends Component {
         effectId: 'fx_hit_spark_gold',
         effectLayer: 'boss_hit',
       });
-      this.enterBossPhase(fish, ConfigService.getBossPhaseConfig(config.id)?.phases.find((phase) => phase.triggerHits === 0) ?? null);
+      const initialPhase = ConfigService.getBossPhaseConfig(config.id)?.phases.find((phase) => phase.triggerHits === 0) ?? null;
+      if (initialPhase) {
+        this.handleBossPhaseEntry(fish, initialPhase);
+      }
       this.shakeScreen(8, 0.28);
     } else if (config.rarity === 'elite' || config.rarity === 'legend' || config.special) {
       AudioManager.playSfx('audio/sfx/rare_fish_appear', 0.62, 'important', 3.5);
@@ -5555,12 +5544,7 @@ export class GameController extends Component {
     this.fishTideIdByFish.delete(controller);
     this.pressureFeedbackAt.delete(controller);
     this.rhythmStageByFish.delete(controller);
-    this.bossEscapeAt.delete(controller);
-    this.bossCountdownHintAt.delete(controller);
-    this.bossHitCountByFish.delete(controller);
-    this.bossPhaseByFish.delete(controller);
-    this.bossWeakPointUntil.delete(controller);
-    this.bossWeakPointHitsByFish.delete(controller);
+    this.bossManager!.removeBoss(controller.node.uuid);
     this.frozenFishUntil.delete(controller);
     this.shieldHitsRemaining.delete(controller);
     controller.onRecycle();

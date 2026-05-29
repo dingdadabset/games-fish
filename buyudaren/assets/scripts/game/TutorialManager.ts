@@ -1,3 +1,5 @@
+import { I18nManager } from '../i18n/I18nManager';
+
 export type TutorialStep = 'idle' | 'aim' | 'fire' | 'level' | 'catch' | 'complete';
 
 export interface TutorialManagerCallbacks {
@@ -26,7 +28,7 @@ export class TutorialManager {
     this.step = 'aim';
     this.stepTime = 0;
     this.aimMoved = false;
-    this.callbacks.setHint('新手引导 1/4：拖动或移动鼠标瞄准小鱼。');
+    this.callbacks.setHint(I18nManager.t('tutorial.step1'));
   }
 
   update(dt: number): void {
@@ -68,14 +70,14 @@ export class TutorialManager {
     }
     this.step = 'complete';
     this.callbacks.addReward(80);
-    this.callbacks.showFloatingText('新手奖励 +80');
+    this.callbacks.showFloatingText(I18nManager.t('tutorial.reward', { coins: '80' }));
     this.callbacks.patchSave({
       tutorialCompleted: true,
       tutorialRewardClaimed: true,
       firstBattleCompleted: true,
     });
     this.callbacks.trackAnalytics('tutorial_completed', { reward: 80 });
-    this.callbacks.setHint('新手引导完成，奖励已发放，开始自由捕鱼吧！');
+    this.callbacks.setHint(I18nManager.t('tutorial.complete'));
   }
 
   isActive(): boolean {
@@ -94,11 +96,11 @@ export class TutorialManager {
     this.step = nextStep;
     this.stepTime = 0;
     if (nextStep === 'fire') {
-      this.callbacks.setHint('新手引导 2/4：按住发射，金币会按炮台消耗扣除。');
+      this.callbacks.setHint(I18nManager.t('tutorial.step2'));
     } else if (nextStep === 'level') {
-      this.callbacks.setHint('新手引导 3/4：点击箭头或滚轮切换到 2x 炮台。');
+      this.callbacks.setHint(I18nManager.t('tutorial.step3'));
     } else if (nextStep === 'catch') {
-      this.callbacks.setHint('新手引导 4/4：继续命中鱼，捕获后获得金币并蓄能狂热。');
+      this.callbacks.setHint(I18nManager.t('tutorial.step4'));
     }
   }
 }
