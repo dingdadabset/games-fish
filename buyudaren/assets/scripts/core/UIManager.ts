@@ -36,6 +36,9 @@ export class UIManager {
   /** Registry mapping panel names to their factory functions */
   private static registry: Map<string, () => Node> = new Map();
 
+  /** Registry mapping panel names to their lifecycle hooks */
+  private static lifecycles: Map<string, PanelLifecycle> = new Map();
+
   /** Active panel stack (bottom to top) */
   private static stack: PanelEntry[] = [];
 
@@ -53,9 +56,15 @@ export class UIManager {
    * The factory is called each time the panel is pushed onto the stack.
    * @param name - Unique panel identifier
    * @param factory - A function that creates and returns the panel Node
+   * @param lifecycle - Optional lifecycle hooks for this panel type
    */
-  static registerPanel(name: string, factory: () => Node): void {
+  static registerPanel(name: string, factory: () => Node, lifecycle?: PanelLifecycle): void {
     this.registry.set(name, factory);
+    if (lifecycle) {
+      this.lifecycles.set(name, lifecycle);
+    } else {
+      this.lifecycles.delete(name);
+    }
   }
 
   /**
@@ -84,7 +93,7 @@ export class UIManager {
       node.setParent(this.container);
     }
 
-    const lifecycle = (node as any)._panelLifecycle as PanelLifecycle | undefined;
+    const lifecycle = this.lifecycles.get(name);
     const entry: PanelEntry = { name, node, lifecycle };
     this.stack.push(entry);
 

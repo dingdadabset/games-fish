@@ -60,6 +60,7 @@ export class ResourceManager {
           resolve(null);
           return;
         }
+        asset.addRef();
         this.cache.set(path, { asset, refCount: 1 });
         resolve(asset);
       });
