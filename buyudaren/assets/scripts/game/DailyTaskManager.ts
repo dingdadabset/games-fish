@@ -117,7 +117,7 @@ export class DailyTaskManager {
         weeklyTasks[definition.id] = { ...current, progress };
         weeklyChanged = true;
         if (progress >= definition.target) {
-          messages.push(`${I18nManager.t(definition.title)} 可领取`);
+          messages.push(I18nManager.t('task.claimReady', { title: I18nManager.t(definition.title) }));
         }
       }
     }
@@ -143,7 +143,7 @@ export class DailyTaskManager {
     }
     const materialReward = taskId === 'weekly_active_chest' ? 6 : 2;
     const reward = Math.max(1, Math.round(definition.reward * activityBoostMultiplier));
-    return { message: `${I18nManager.t(definition.title)} 奖励 +${reward} 金币，炮台核心 +${materialReward}。`, reward, materialReward };
+    return { message: I18nManager.t('task.weeklyClaimReward', { title: I18nManager.t(definition.title), reward: String(reward), material: String(materialReward) }), reward, materialReward };
   }
 
   getMilestoneViews(save: any, fishCollection: Record<string, { catchCount: number }>): MilestoneView[] {

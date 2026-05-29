@@ -257,7 +257,6 @@ export class GameController extends Component {
       this.applyCurrentEconomy();
       this.showMainMenu();
       this.initManagers();
-      this.inputManager!.enable();
       this.registerSmokeBridge();
       this.updateOrientationOverlay();
       this.scheduleOnce(() => this.syncProfilerVisibility(), 0);
@@ -1459,7 +1458,7 @@ export class GameController extends Component {
         nextTasks.tasks[definition.id] = { ...current, progress };
         changed = true;
         if (progress >= definition.target) {
-          messages.push(`${definition.title} 可领取`);
+          messages.push(I18nManager.t('task.claimReady', { title: I18nManager.t(definition.title) }));
         }
       }
     }

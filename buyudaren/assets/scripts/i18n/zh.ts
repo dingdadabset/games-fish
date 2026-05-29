@@ -51,6 +51,8 @@ export const zh: Record<string, string> = {
     'task.weeklyTide5': '本周参与 5 次鱼潮',
     'task.weeklyActiveChest': '周活跃宝箱',
     'task.weeklyIncomplete': '周目标尚未完成。',
+    'task.weeklyClaimReward': '{title} 奖励 +{reward} 金币，炮台核心 +{material}。',
+    'task.claimReady': '{title} 可领取',
 
     // Collection milestones
     'collection.milestone5': '收集 5 种鱼',
