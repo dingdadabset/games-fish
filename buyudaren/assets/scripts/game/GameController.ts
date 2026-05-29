@@ -5,21 +5,15 @@ import {
   Color,
   Component,
   EditBox,
-  EventKeyboard,
   Label,
-  EventMouse,
-  EventTouch,
   Graphics,
   HorizontalTextAlignment,
-  Input,
   VerticalTextAlignment,
-  KeyCode,
   Node,
   Sprite,
   SpriteFrame,
   UITransform,
   Vec3,
-  input,
   profiler,
   view,
 } from 'cc';
@@ -212,7 +206,6 @@ export class GameController extends Component {
   private skillCooldown = 0;
   private skillActiveTime = 0;
   private skillEffectType = '';
-  private holdingFire = false;
   private initialized = false;
   private backgroundFeverState: boolean | null = null;
   private selectedThemeId = 'reef_day';
@@ -304,6 +297,7 @@ export class GameController extends Component {
       this.applyCurrentEconomy();
       this.showMainMenu();
       this.initManagers();
+      this.inputManager!.enable();
       this.registerSmokeBridge();
       this.updateOrientationOverlay();
       this.scheduleOnce(() => this.syncProfilerVisibility(), 0);
@@ -323,11 +317,11 @@ export class GameController extends Component {
       getHeight: () => this.height,
     });
     this.inputManager.setCallbacks({
-      onFire: () => this.tryFire(),
+      onFire: () => { this.playSceneBgm(); this.tryFire(); },
       onLevelChange: (delta) => this.setLevel(this.currentLevel + delta),
       onLevelDirect: (level) => this.setLevel(level),
       onResetGame: () => { this.resetGame(true); this.saveCurrentEconomy(); },
-      onAimMoved: () => this.onTutorialAimMoved(),
+      onAimMoved: () => { this.aimPoint = this.inputManager!.aimPoint; this.onTutorialAimMoved(); },
     });
 
     this.tutorialManager = new TutorialManager({
@@ -351,27 +345,11 @@ export class GameController extends Component {
   }
 
   onEnable(): void {
-    input.on(Input.EventType.MOUSE_MOVE, this.onMouseMove, this);
-    input.on(Input.EventType.MOUSE_DOWN, this.onMouseDown, this);
-    input.on(Input.EventType.MOUSE_UP, this.onMouseUp, this);
-    input.on(Input.EventType.MOUSE_WHEEL, this.onMouseWheel, this);
-    input.on(Input.EventType.TOUCH_START, this.onTouchStart, this);
-    input.on(Input.EventType.TOUCH_MOVE, this.onTouchMove, this);
-    input.on(Input.EventType.TOUCH_END, this.onTouchEnd, this);
-    input.on(Input.EventType.TOUCH_CANCEL, this.onTouchEnd, this);
-    input.on(Input.EventType.KEY_DOWN, this.onKeyDown, this);
+    this.inputManager?.enable();
   }
 
   onDisable(): void {
-    input.off(Input.EventType.MOUSE_MOVE, this.onMouseMove, this);
-    input.off(Input.EventType.MOUSE_DOWN, this.onMouseDown, this);
-    input.off(Input.EventType.MOUSE_UP, this.onMouseUp, this);
-    input.off(Input.EventType.MOUSE_WHEEL, this.onMouseWheel, this);
-    input.off(Input.EventType.TOUCH_START, this.onTouchStart, this);
-    input.off(Input.EventType.TOUCH_MOVE, this.onTouchMove, this);
-    input.off(Input.EventType.TOUCH_END, this.onTouchEnd, this);
-    input.off(Input.EventType.TOUCH_CANCEL, this.onTouchEnd, this);
-    input.off(Input.EventType.KEY_DOWN, this.onKeyDown, this);
+    this.inputManager?.disable();
     this.network?.close();
     this.network = null;
     void this.flushAccountSave();
@@ -403,7 +381,7 @@ export class GameController extends Component {
       this.sendAim(dt);
     }
 
-    if (this.holdingFire) {
+    if (this.inputManager?.holdingFire) {
       this.tryFire();
     }
 
@@ -524,6 +502,7 @@ export class GameController extends Component {
 
   private updateOrientationOverlay(): void {
     const blocked = this.isPortraitBlocked();
+    this.inputManager?.setPortraitBlocked(blocked);
     if (!blocked) {
       if (this.orientationOverlay?.isValid) {
         this.orientationOverlay.active = false;
@@ -2554,6 +2533,7 @@ export class GameController extends Component {
     this.playSceneBgm(theme.id);
     this.resetGame(false);
     this.initialized = true;
+    this.inputManager!.setInitialized(true);
     this.updateHud();
     if (this.gameMode === 'multi') {
       void this.connectMultiplayer();
@@ -2653,6 +2633,7 @@ export class GameController extends Component {
     shade.rect(-this.width / 2, -this.height / 2, this.width, this.height);
     shade.fill();
     this.fishArchiveOverlay = overlay;
+    this.inputManager?.setBlockingOverlay(true);
 
     const panelWidth = Math.min(1080, this.width - 96);
     const panelHeight = Math.min(604, this.height - 72);
@@ -2723,6 +2704,7 @@ export class GameController extends Component {
       this.fishArchiveOverlay.destroy();
     }
     this.fishArchiveOverlay = null;
+    this.inputManager?.setBlockingOverlay(this.isBlockingOverlayOpen());
   }
 
   private isBlockingOverlayOpen(): boolean {
@@ -2763,6 +2745,7 @@ export class GameController extends Component {
     shade.rect(-this.width / 2, -this.height / 2, this.width, this.height);
     shade.fill();
     this.feedbackOverlay = overlay;
+    this.inputManager?.setBlockingOverlay(true);
 
     const panelWidth = Math.min(820, this.width - 120);
     const panelHeight = Math.min(520, this.height - 96);
@@ -2866,6 +2849,7 @@ export class GameController extends Component {
     this.feedbackInput = null;
     this.feedbackStatusLabel = null;
     this.feedbackSubmitting = false;
+    this.inputManager?.setBlockingOverlay(this.isBlockingOverlayOpen());
   }
 
   private setFeedbackStatus(text: string, color: Color): void {
@@ -3189,7 +3173,7 @@ export class GameController extends Component {
     this.multiplayerPlayers.clear();
     this.roomRareSizeLeaderboard = [];
     this.localPlayerId = '';
-    this.holdingFire = false;
+    if (this.inputManager) { this.inputManager.holdingFire = false; }
     this.resetFishTideBgm(true);
     this.resetBossBgm(true);
     [...this.bullets].forEach((item) => this.recycleBullet(item));
@@ -5874,7 +5858,7 @@ export class GameController extends Component {
     const selectedCannon = ConfigService.getCannonLevels().find((level) => level.level === this.selectedInitialCannonLevel) ?? ConfigService.getCannonLevels()[0];
     this.currentLevel = this.clampCannonLevel(selectedCannon?.level ?? 1);
     this.fireCooldown = 0;
-    this.holdingFire = false;
+    if (this.inputManager) { this.inputManager.holdingFire = false; }
     this.reliefClaimedThisSession = false;
     this.activeMapWeather = null;
     this.activeMapWeatherTime = 0;
@@ -5888,99 +5872,6 @@ export class GameController extends Component {
     this.hud.setRoomStatus(this.gameMode === 'multi' ? `联网模式 · 房间 ${this.roomId}` : '单机模式');
     this.hud.setPlayers('');
     this.drawBackground();
-  }
-
-  private onMouseMove(event: EventMouse): void {
-    if (this.isPortraitBlocked() || this.isBlockingOverlayOpen()) {
-      return;
-    }
-    this.aimPoint = this.toLocal(event.getUILocationX(), event.getUILocationY());
-    this.onTutorialAimMoved();
-  }
-
-  private onMouseDown(event: EventMouse): void {
-    if (!this.initialized || this.isPortraitBlocked() || this.isBlockingOverlayOpen() || event.getButton() !== EventMouse.BUTTON_LEFT) {
-      return;
-    }
-    const localPoint = this.toLocal(event.getUILocationX(), event.getUILocationY());
-    if (this.isHudControlPoint(localPoint)) {
-      return;
-    }
-    this.aimPoint = localPoint;
-    this.onTutorialAimMoved();
-    this.playSceneBgm();
-    this.holdingFire = true;
-    this.tryFire();
-  }
-
-  private onMouseUp(event: EventMouse): void {
-    if (event.getButton() === EventMouse.BUTTON_LEFT) {
-      this.holdingFire = false;
-    }
-  }
-
-  private onMouseWheel(event: EventMouse): void {
-    if (!this.initialized || this.isPortraitBlocked() || this.isBlockingOverlayOpen()) {
-      return;
-    }
-    this.setLevel(this.currentLevel + (event.getScrollY() > 0 ? 1 : -1));
-  }
-
-  private onTouchStart(event: EventTouch): void {
-    if (!this.initialized || this.isPortraitBlocked() || this.isBlockingOverlayOpen()) {
-      return;
-    }
-    const location = event.getUILocation();
-    const localPoint = this.toLocal(location.x, location.y);
-    if (this.isHudControlPoint(localPoint)) {
-      return;
-    }
-    this.aimPoint = localPoint;
-    this.onTutorialAimMoved();
-    this.playSceneBgm();
-    this.holdingFire = true;
-    this.tryFire();
-  }
-
-  private onTouchMove(event: EventTouch): void {
-    if (this.isPortraitBlocked() || this.isBlockingOverlayOpen()) {
-      return;
-    }
-    const location = event.getUILocation();
-    this.aimPoint = this.toLocal(location.x, location.y);
-    this.onTutorialAimMoved();
-  }
-
-  private onTouchEnd(): void {
-    this.holdingFire = false;
-  }
-
-  private onKeyDown(event: EventKeyboard): void {
-    if (!this.initialized || this.isPortraitBlocked() || this.isBlockingOverlayOpen()) {
-      return;
-    }
-    if (event.keyCode === KeyCode.KEY_R) {
-      this.resetGame(true);
-      this.saveCurrentEconomy();
-      return;
-    }
-
-    const levelByKey: Record<number, number> = {
-      [KeyCode.DIGIT_1]: 1,
-      [KeyCode.DIGIT_2]: 2,
-      [KeyCode.DIGIT_3]: 3,
-      [KeyCode.DIGIT_4]: 4,
-      [KeyCode.DIGIT_5]: 5,
-      [KeyCode.DIGIT_6]: 6,
-      [KeyCode.DIGIT_7]: 7,
-      [KeyCode.DIGIT_8]: 8,
-      [KeyCode.DIGIT_9]: 9,
-      [KeyCode.DIGIT_0]: 10,
-    };
-
-    if (levelByKey[event.keyCode]) {
-      this.setLevel(levelByKey[event.keyCode]);
-    }
   }
 
   private setLevel(nextLevel: number): void {
@@ -6009,21 +5900,6 @@ export class GameController extends Component {
       }
     }
     this.updateHud();
-  }
-
-  private isHudControlPoint(point: Vec3): boolean {
-    const bottomSafe = -this.height / 2 + 132;
-    const topSafe = this.height / 2 - 174;
-    const rightSafe = this.width / 2 - 188;
-    const multiplierControls = point.y < bottomSafe && Math.abs(point.x) < 390;
-    const skillButton = point.y < bottomSafe && point.x > 330;
-    const topRightButtons = point.x > rightSafe && point.y > topSafe - 92;
-    const missionPanel = Math.abs(point.x) < 400 && point.y > this.height / 2 - 170 && point.y < this.height / 2 - 90;
-    return multiplierControls || skillButton || topRightButtons || missionPanel;
-  }
-
-  private toLocal(x: number, y: number): Vec3 {
-    return new Vec3(x - this.width / 2, y - this.height / 2, 0);
   }
 
   private createBulletNode(): Node {
