@@ -301,6 +301,8 @@ export class GameController extends Component {
     });
 
     this.dailyTaskManager = new DailyTaskManager();
+
+    this.inputManager.enable();
   }
 
   onEnable(): void {
