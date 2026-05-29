@@ -44,6 +44,8 @@ import { ActivityView, CannonUnlockInfoView, CannonUnlockRequirementView, Challe
 import { ResultPanelController, type ResultPanelMultiplayerAward, type ResultPanelStats } from '../ui/ResultPanelController';
 import type { PublicPlayerState, RoomGoalState, RoomRareSizeLeaderboardEntry, RoomSettlementState, RoomTaskState } from '../net/Protocol';
 import { WebSocketClient } from '../net/WebSocketClient';
+import { InputManager } from './InputManager';
+import { TutorialManager } from './TutorialManager';
 
 const { ccclass } = _decorator;
 
@@ -223,6 +225,8 @@ export class GameController extends Component {
   private tutorialStep: TutorialStep = 'idle';
   private tutorialStepTime = 0;
   private tutorialAimMoved = false;
+  private inputManager: InputManager | null = null;
+  private tutorialManager: TutorialManager | null = null;
   private reliefClaimedThisSession = false;
   private fishTideBgmTime = 0;
   private fishTideBgmActive = false;
@@ -295,6 +299,7 @@ export class GameController extends Component {
       this.resolveInitialCannonSelection();
       this.applyCurrentEconomy();
       this.showMainMenu();
+      this.initManagers();
       this.registerSmokeBridge();
       this.updateOrientationOverlay();
       this.scheduleOnce(() => this.syncProfilerVisibility(), 0);
@@ -304,6 +309,30 @@ export class GameController extends Component {
       AnalyticsService.logException(error, { area: 'game_start' });
       this.showStartupError(error);
     }
+  }
+
+  private initManagers(): void {
+    this.inputManager = new InputManager({
+      width: this.width,
+      height: this.height,
+      getWidth: () => this.width,
+      getHeight: () => this.height,
+    });
+    this.inputManager.setCallbacks({
+      onFire: () => this.tryFire(),
+      onLevelChange: (delta) => this.setLevel(this.currentLevel + delta),
+      onLevelDirect: (level) => this.setLevel(level),
+      onResetGame: () => { this.resetGame(true); this.saveCurrentEconomy(); },
+      onAimMoved: () => this.onTutorialAimMoved(),
+    });
+
+    this.tutorialManager = new TutorialManager({
+      setHint: (msg) => this.hud?.setHint(msg),
+      addReward: (coins) => this.scoreSystem?.setEconomy(this.scoreSystem.score, this.scoreSystem.coins + coins),
+      patchSave: (patch) => this.patchCurrentSave(patch as any),
+      trackAnalytics: (event, data) => AnalyticsService.track(event, data),
+      showFloatingText: (text) => this.showFloatingText(text, new Color(255, 232, 128, 255), new Vec3(0, 112, 0)),
+    });
   }
 
   onEnable(): void {
