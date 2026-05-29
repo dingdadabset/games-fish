@@ -41,7 +41,7 @@ type TaskDefinition = {
   reward: number;
 };
 
-const DAILY_TASK_DEFINITIONS: TaskDefinition[] = [
+export const DAILY_TASK_DEFINITIONS: TaskDefinition[] = [
   { id: 'catch_30', title: '捕获 30 条鱼', target: 30, reward: 80 },
   { id: 'fever_1', title: '触发 1 次狂热', target: 1, reward: 70 },
   { id: 'treasure_1', title: '捕获 1 条宝藏鱼', target: 1, reward: 90 },
@@ -49,14 +49,14 @@ const DAILY_TASK_DEFINITIONS: TaskDefinition[] = [
   { id: 'tide_1', title: '参与 1 次鱼潮', target: 1, reward: 60 },
 ];
 
-const WEEKLY_TASK_DEFINITIONS: TaskDefinition[] = [
+export const WEEKLY_TASK_DEFINITIONS: TaskDefinition[] = [
   { id: 'weekly_catch_180', title: '本周捕获 180 条鱼', target: 180, reward: 420 },
   { id: 'weekly_rare_12', title: '本周捕获 12 条稀有鱼', target: 12, reward: 360 },
   { id: 'weekly_tide_5', title: '本周参与 5 次鱼潮', target: 5, reward: 320 },
   { id: 'weekly_active_chest', title: '周活跃宝箱', target: 3, reward: 520 },
 ];
 
-const FISH_COLLECTION_MILESTONES: TaskDefinition[] = [
+export const FISH_COLLECTION_MILESTONES: TaskDefinition[] = [
   { id: 'collect_5', title: '收集 5 种鱼', target: 5, reward: 160 },
   { id: 'collect_10', title: '收集 10 种鱼', target: 10, reward: 320 },
   { id: 'collect_20', title: '收集 20 种鱼', target: 20, reward: 720 },

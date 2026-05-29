@@ -41,13 +41,12 @@ import { WebSocketClient } from '../net/WebSocketClient';
 import { InputManager } from './InputManager';
 import { TutorialManager } from './TutorialManager';
 import { BossManager } from './BossManager';
-import { DailyTaskManager } from './DailyTaskManager';
+import { DailyTaskManager, DAILY_TASK_DEFINITIONS, WEEKLY_TASK_DEFINITIONS, FISH_COLLECTION_MILESTONES } from './DailyTaskManager';
 
 const { ccclass } = _decorator;
 
 type GameMode = 'single' | 'multi';
 type SaveMode = 'guest' | 'account';
-type TutorialStep = 'idle' | 'aim' | 'fire' | 'level' | 'catch' | 'complete';
 type MenuModule = 'map' | 'challenge' | 'mapCollection' | 'fishbook' | 'leaderboard' | 'shop' | 'loadout' | 'showcase' | 'growthRoadmap' | 'rewardCenter' | 'contentPreview' | 'settings' | 'tasks' | 'events' | 'season' | 'ops' | 'economy';
 type SavePatch = Partial<Omit<GuestSaveData, 'version' | 'mode' | 'audio'>> & {
   audio?: Partial<GuestAudioSaveData>;
@@ -61,20 +60,6 @@ type SessionStats = Omit<ResultPanelStats, 'durationSeconds'> & {
 type CannonUnlockEvaluation = CannonUnlockInfoView & {
   config: CannonUnlockConfig;
   issues: string[];
-};
-
-type DailyTaskDefinition = {
-  id: string;
-  title: string;
-  target: number;
-  reward: number;
-};
-
-type FishCollectionMilestoneDefinition = {
-  id: string;
-  title: string;
-  target: number;
-  reward: number;
 };
 
 type RewardCoinParticle = {
@@ -107,28 +92,6 @@ type HitImpactParticle = {
   color: Color;
   layer: NonNullable<EffectConfig['layer']>;
 };
-
-const DAILY_TASK_DEFINITIONS: DailyTaskDefinition[] = [
-  { id: 'catch_30', title: '捕获 30 条鱼', target: 30, reward: 80 },
-  { id: 'fever_1', title: '触发 1 次狂热', target: 1, reward: 70 },
-  { id: 'treasure_1', title: '捕获 1 条宝藏鱼', target: 1, reward: 90 },
-  { id: 'high_level_hits_20', title: '3x 以上命中 20 次', target: 20, reward: 80 },
-  { id: 'tide_1', title: '参与 1 次鱼潮', target: 1, reward: 60 },
-];
-
-const WEEKLY_TASK_DEFINITIONS: DailyTaskDefinition[] = [
-  { id: 'weekly_catch_180', title: '本周捕获 180 条鱼', target: 180, reward: 420 },
-  { id: 'weekly_rare_12', title: '本周捕获 12 条稀有鱼', target: 12, reward: 360 },
-  { id: 'weekly_tide_5', title: '本周参与 5 次鱼潮', target: 5, reward: 320 },
-  { id: 'weekly_active_chest', title: '周活跃宝箱', target: 3, reward: 520 },
-];
-
-const FISH_COLLECTION_MILESTONES: FishCollectionMilestoneDefinition[] = [
-  { id: 'collect_5', title: '收集 5 种鱼', target: 5, reward: 160 },
-  { id: 'collect_10', title: '收集 10 种鱼', target: 10, reward: 320 },
-  { id: 'collect_20', title: '收集 20 种鱼', target: 20, reward: 720 },
-  { id: 'collect_30', title: '收集 30 种鱼', target: 30, reward: 1200 },
-];
 
 const SEASON_REWARD_DEFINITIONS = [
   { id: 'season_bronze', title: '青铜协作奖', requiredPoints: 120, reward: 160, titleId: 'bronze_crew' },
@@ -217,9 +180,6 @@ export class GameController extends Component {
   private sessionStartedAt = 0;
   private sessionStats: SessionStats = this.createEmptySessionStats();
   private firstBattleGoalSessionActive = false;
-  private tutorialStep: TutorialStep = 'idle';
-  private tutorialStepTime = 0;
-  private tutorialAimMoved = false;
   private inputManager: InputManager | null = null;
   private tutorialManager: TutorialManager | null = null;
   private bossManager: BossManager | null = null;
@@ -416,7 +376,7 @@ export class GameController extends Component {
       this.spawnFish(config, spawn.startX, spawn.startY, spawn.endX, spawn.endY, spawn.facing, spawn.delay, spawn.tideId);
     }
 
-    this.updateTutorial(dt);
+    this.tutorialManager!.update(dt);
     this.updateBullets(dt);
     this.updateFish(dt, difficulty);
     this.updateNets(dt);
@@ -1252,27 +1212,11 @@ export class GameController extends Component {
   }
 
   private getDailyTaskViews(): DailyTaskView[] {
-    const save = this.getCurrentSave();
-    return this.getTaskViews(DAILY_TASK_DEFINITIONS, save.dailyTasks.tasks);
+    return this.dailyTaskManager!.getDailyTaskViews(this.getCurrentSave());
   }
 
   private getWeeklyTaskViews(): DailyTaskView[] {
-    const save = this.getCurrentSave();
-    return this.getTaskViews(WEEKLY_TASK_DEFINITIONS, save.weeklyTasks.tasks);
-  }
-
-  private getTaskViews(definitions: DailyTaskDefinition[], tasks: DailyTaskSaveData['tasks']): DailyTaskView[] {
-    return definitions.map((definition) => {
-      const task = tasks[definition.id] ?? { progress: 0, claimed: false };
-      return {
-        id: definition.id,
-        title: definition.title,
-        progress: Math.min(definition.target, task.progress),
-        target: definition.target,
-        reward: definition.reward,
-        claimed: task.claimed,
-      };
-    });
+    return this.dailyTaskManager!.getWeeklyTaskViews(this.getCurrentSave());
   }
 
   private getFishCollectionView(): FishCollectionView {
@@ -1290,14 +1234,8 @@ export class GameController extends Component {
 
   private getFishCollectionMilestoneViews(): FishCollectionMilestoneView[] {
     const save = this.getCurrentSave();
-    const caughtKinds = Object.values(save.fishCollection).filter((entry) => entry.catchCount > 0).length;
-    return FISH_COLLECTION_MILESTONES.map((definition) => ({
-      id: definition.id,
-      title: definition.title,
-      progress: Math.min(definition.target, caughtKinds),
-      target: definition.target,
-      reward: definition.reward,
-      claimed: save.fishCollectionMilestones[definition.id] === true,
+    return this.dailyTaskManager!.getMilestoneViews(save, save.fishCollection).map(m => ({
+      id: m.id, title: m.title, progress: m.progress, target: m.target, reward: m.reward, claimed: m.claimed
     }));
   }
 
@@ -1612,36 +1550,27 @@ export class GameController extends Component {
 
   private claimDailyTask(taskId: string): void {
     const save = this.getCurrentSave();
-    const definition = DAILY_TASK_DEFINITIONS.find((item) => item.id === taskId);
-    const current = save.dailyTasks.tasks[taskId];
-    if (!definition || !current || current.claimed || current.progress < definition.target) {
-      return;
-    }
+    const result = this.dailyTaskManager!.claimDailyTask(taskId, save, this.getActiveActivityBoostValue('taskRewardMultiplier'));
+    if (!result.success) return;
     const nextTasks = this.cloneDailyTasks(save.dailyTasks);
-    nextTasks.tasks[taskId] = { ...current, claimed: true };
-    const reward = Math.max(1, Math.round(definition.reward * this.getActiveActivityBoostValue('taskRewardMultiplier')));
-    this.scoreSystem.setEconomy(this.scoreSystem.score, this.scoreSystem.coins + reward);
+    nextTasks.tasks[taskId] = { ...save.dailyTasks.tasks[taskId], claimed: true };
+    this.scoreSystem.setEconomy(this.scoreSystem.score, this.scoreSystem.coins + result.reward);
     this.patchCurrentSave({ coins: this.scoreSystem.coins, score: this.scoreSystem.score, dailyTasks: nextTasks });
-    AnalyticsService.track('daily_task_claimed', { taskId, reward, baseReward: definition.reward });
+    AnalyticsService.track('daily_task_claimed', { taskId, reward: result.reward });
     this.showMainMenu('tasks');
   }
 
   private claimWeeklyTask(taskId: string): string {
     const save = this.getCurrentSave();
-    const definition = WEEKLY_TASK_DEFINITIONS.find((item) => item.id === taskId);
-    const current = save.weeklyTasks.tasks[taskId];
-    if (!definition || !current || current.claimed || current.progress < definition.target) {
-      return '周目标尚未完成。';
-    }
+    const result = this.dailyTaskManager!.claimWeeklyTask(taskId, save, this.getActiveActivityBoostValue('taskRewardMultiplier'));
+    if (result.reward === 0) return result.message;
     const nextTasks = this.cloneDailyTasks(save.weeklyTasks);
-    nextTasks.tasks[taskId] = { ...current, claimed: true };
-    const materialReward = taskId === 'weekly_active_chest' ? 6 : 2;
-    const reward = Math.max(1, Math.round(definition.reward * this.getActiveActivityBoostValue('taskRewardMultiplier')));
-    const cannonMaterials = { ...save.cannonMaterials, cannon_core: (save.cannonMaterials.cannon_core ?? 0) + materialReward };
-    this.scoreSystem.setEconomy(this.scoreSystem.score, this.scoreSystem.coins + reward);
+    nextTasks.tasks[taskId] = { ...save.weeklyTasks.tasks[taskId], claimed: true };
+    const cannonMaterials = { ...save.cannonMaterials, cannon_core: (save.cannonMaterials.cannon_core ?? 0) + result.materialReward };
+    this.scoreSystem.setEconomy(this.scoreSystem.score, this.scoreSystem.coins + result.reward);
     this.patchCurrentSave({ coins: this.scoreSystem.coins, score: this.scoreSystem.score, weeklyTasks: nextTasks, cannonMaterials });
-    AnalyticsService.track('weekly_task_claimed', { taskId, reward, baseReward: definition.reward, materialReward });
-    return `${definition.title} 奖励 +${reward} 金币，炮台核心 +${materialReward}。`;
+    AnalyticsService.track('weekly_task_claimed', { taskId, reward: result.reward, materialReward: result.materialReward });
+    return result.message;
   }
 
   private claimSeasonReward(rewardId: string): string {
@@ -4936,81 +4865,23 @@ export class GameController extends Component {
   }
 
   private startTutorialIfNeeded(): void {
-    if (this.gameMode !== 'single' || this.getCurrentSave().tutorialCompleted) {
-      this.tutorialStep = 'idle';
-      return;
-    }
-    this.tutorialStep = 'aim';
-    this.tutorialStepTime = 0;
-    this.tutorialAimMoved = false;
-    this.hud.setHint('新手引导 1/4：拖动或移动鼠标瞄准小鱼。');
-  }
-
-  private updateTutorial(dt: number): void {
-    if (this.tutorialStep === 'idle' || this.tutorialStep === 'complete') {
-      return;
-    }
-    this.tutorialStepTime += dt;
-    if (this.tutorialStep === 'aim' && (this.tutorialAimMoved || this.tutorialStepTime >= 8)) {
-      this.advanceTutorial('fire');
-      return;
-    }
-    if (this.tutorialStep === 'level' && this.tutorialStepTime >= 10) {
-      this.advanceTutorial('catch');
-    }
-  }
-
-  private advanceTutorial(step: TutorialStep): void {
-    this.tutorialStep = step;
-    this.tutorialStepTime = 0;
-    if (step === 'fire') {
-      this.hud.setHint('新手引导 2/4：按住发射，金币会按炮台消耗扣除。');
-    } else if (step === 'level') {
-      this.hud.setHint('新手引导 3/4：点击箭头或滚轮切换到 2x 炮台。');
-    } else if (step === 'catch') {
-      this.hud.setHint('新手引导 4/4：继续命中鱼，捕获后获得金币并蓄能狂热。');
-    }
+    this.tutorialManager!.start(this.gameMode, this.getCurrentSave().tutorialCompleted);
   }
 
   private onTutorialAimMoved(): void {
-    if (this.tutorialStep !== 'aim') {
-      return;
-    }
-    this.tutorialAimMoved = true;
+    this.tutorialManager!.onAimMoved();
   }
 
   private onTutorialFire(): void {
-    if (this.tutorialStep === 'fire') {
-      this.advanceTutorial('level');
-    }
+    this.tutorialManager!.onFire();
   }
 
   private onTutorialLevelChanged(level: number): void {
-    if (this.tutorialStep === 'level' && level >= 2) {
-      this.advanceTutorial('catch');
-    }
+    this.tutorialManager!.onLevelChanged(level);
   }
 
   private onTutorialCapture(): void {
-    if (this.tutorialStep !== 'catch') {
-      return;
-    }
-    this.tutorialStep = 'complete';
-    const save = this.getCurrentSave();
-    if (!save.tutorialRewardClaimed) {
-      this.scoreSystem.setEconomy(this.scoreSystem.score, this.scoreSystem.coins + 80);
-      this.showFloatingText('新手奖励 +80', new Color(255, 232, 128, 255), new Vec3(0, 112, 0));
-    }
-    this.patchCurrentSave({
-      score: this.scoreSystem.score,
-      coins: this.scoreSystem.coins,
-      tutorialCompleted: true,
-      tutorialRewardClaimed: true,
-      firstBattleCompleted: true,
-    });
-    AnalyticsService.track('tutorial_completed', { reward: save.tutorialRewardClaimed ? 0 : 80 });
-    this.hud.setHint('新手引导完成，奖励已发放，开始自由捕鱼吧！');
-    this.updateHud();
+    this.tutorialManager!.onCapture();
   }
 
   private resolveNetCatch(
@@ -5892,7 +5763,7 @@ export class GameController extends Component {
       AudioManager.playSfx(this.currentLevel > previousLevel ? 'audio/sfx/multiplier_up' : 'audio/sfx/multiplier_down', 0.72, 'normal', 0.12);
       this.cannon.pulse();
       this.onTutorialLevelChanged(this.currentLevel);
-      if (this.tutorialStep !== 'catch') {
+      if (!(this.tutorialManager?.isActive() && this.tutorialManager.getStep() === 'catch')) {
         this.hud.setHint(`已切换到 ${this.currentLevel}x 炮台：扣费 ${this.scoreSystem.getFireCost(config)}。`);
       }
       if (this.gameMode === 'multi') {
