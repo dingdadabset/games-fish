@@ -121,14 +121,16 @@ function checkConfigToMenuToBattleFlow() {
   const collisionSystemSource = fs.readFileSync(path.join(root, 'assets/scripts/game/CollisionSystem.ts'), 'utf8');
   const guestSaveServiceSource = fs.readFileSync(path.join(root, 'assets/scripts/data/GuestSaveService.ts'), 'utf8');
   const feedbackServiceSource = fs.readFileSync(path.join(root, 'assets/scripts/data/FeedbackService.ts'), 'utf8');
+  const customTextInputSource = fs.readFileSync(path.join(root, 'assets/scripts/ui/CustomTextInput.ts'), 'utf8');
   const hudControllerSource = fs.readFileSync(path.join(root, 'assets/scripts/ui/HUDController.ts'), 'utf8');
   const resultPanelSource = fs.readFileSync(path.join(root, 'assets/scripts/ui/ResultPanelController.ts'), 'utf8');
   const feedbackRoutesSource = fs.readFileSync(path.join(root, 'server/src/FeedbackRoutes.js'), 'utf8');
 
   assert(themes.length > 0 && fish.length > 0 && cannon.length > 0, 'menu config missing maps, fish or cannon');
   assert(gameControllerSource.includes('__captureFishSmokeBridge') && gameControllerSource.includes('enterMap') && gameControllerSource.includes('exitBattle'), 'Cocos smoke bridge missing');
+  assert(customTextInputSource.includes('export class CustomTextInput') && customTextInputSource.includes('getValue(): string') && customTextInputSource.includes('setValue(value: string): void'), 'custom input component contract missing');
   assert(gameControllerSource.includes("this.hud.setFeedbackHandler(() => this.openFeedbackOverlay('battle_hud'))"), 'battle feedback entry missing');
-  assert(gameControllerSource.includes("openFeedback: (source = 'battle_hud') =>") && gameControllerSource.includes('submitFeedback: (message: string, category: FeedbackCategory = \'other\', source: FeedbackSource = \'battle_hud\') =>'), 'feedback smoke bridge methods missing');
+  assert(gameControllerSource.includes("getAccountGateState: () => this.getAccountGateBridgeState()") && gameControllerSource.includes('setAccountGateDraft: (username: string, password: string) => this.setAccountGateDraft(username, password)') && gameControllerSource.includes("openFeedback: (source = 'battle_hud') =>") && gameControllerSource.includes('setFeedbackDraft: (message: string, category: FeedbackCategory = this.feedbackCategory, source: FeedbackSource = \'battle_hud\') =>') && gameControllerSource.includes('submitFeedback: (message: string, category: FeedbackCategory = \'other\', source: FeedbackSource = \'battle_hud\') =>'), 'feedback/account smoke bridge methods missing');
   assert(feedbackServiceSource.includes("fetch(`${this.baseUrl}/api/feedback`") && feedbackServiceSource.includes("...(token ? { Authorization: `Bearer ${token}` } : {})"), 'feedback service request contract missing');
   assert(hudControllerSource.includes("this.createFeedbackButton();") && hudControllerSource.includes("this.createTopRightButton('FeedbackButton', '意见反馈'"), 'HUD feedback button missing');
   assert(resultPanelSource.includes("{ text: '意见反馈', onClick: () => this.actions.openFeedback() }"), 'result panel feedback button missing');

@@ -1,5 +1,6 @@
-import { _decorator, Button, Color, Component, EditBox, Graphics, HorizontalTextAlignment, Label, Node, Sprite, SpriteFrame, UITransform, Vec3 } from 'cc';
+import { _decorator, Button, Color, Component, Graphics, HorizontalTextAlignment, Label, Node, Sprite, SpriteFrame, UITransform, Vec3 } from 'cc';
 import { AudioManager } from '../core/AudioManager';
+import { CustomTextInput } from './CustomTextInput';
 import { ConfigService } from '../data/ConfigService';
 import type { AchievementConfig, ActivityConfig, CannonArchetypeConfig, CannonLevelConfig, CannonSkillConfig, CannonSkinConfig, ChallengeConfig, EconomyConfig, FeatureFlagsConfig, FishConfig, FishSetConfig, LoadoutSaveData, SceneThemeConfig } from '../data/types';
 import type { AchievementSaveData, BossReportSaveData, MapMasterySaveData, RareSizeRecord, ShowcaseCabinetSaveData, SpecialComboSaveData } from '../data/GuestSaveService';
@@ -229,10 +230,14 @@ export class MainMenuController extends Component {
   private contentNode!: Node;
   private contentTitleLabel!: Label;
   private statusLabel!: Label;
+  private usernameInput: CustomTextInput | null = null;
+  private passwordInput: CustomTextInput | null = null;
 
   setup(options: MainMenuOptions): void {
     this.options = options;
     this.selectedThemeId = options.selectedThemeId;
+    this.usernameInput = null;
+    this.passwordInput = null;
     this.selectedCannonLevel = options.selectedCannonLevel;
     this.activeModule = !options.debugUiEnabled && (options.initialModule === 'ops' || options.initialModule === 'economy' || options.initialModule === 'contentPreview') ? 'map' : options.initialModule;
     this.bgmVolume = options.initialBgmVolume;
@@ -571,13 +576,13 @@ export class MainMenuController extends Component {
       this.options.onQuickGuestStart();
     }, this.contentNode);
 
-    const usernameInput = this.createInput('用户名', '', -28, -58, 300, 34, false);
-    const passwordInput = this.createInput('密码', '', -28, -102, 300, 34, true);
+    this.usernameInput = this.createInput('用户名', '请输入用户名', -28, -58, 300, 34, false);
+    this.passwordInput = this.createInput('密码', '请输入密码', -28, -102, 300, 34, true);
     this.createActionButton('登录', -126, -146, 104, 34, new Color(34, 156, 206, 225), () => {
-      void this.runAccountAction(() => this.options.onLogin(usernameInput.string, passwordInput.string));
+      void this.runAccountAction(() => this.options.onLogin(this.usernameInput?.getValue() ?? '', this.passwordInput?.getValue() ?? ''));
     }, this.contentNode);
     this.createActionButton('注册', 0, -146, 104, 34, new Color(255, 172, 76, 225), () => {
-      void this.runAccountAction(() => this.options.onRegister(usernameInput.string, passwordInput.string));
+      void this.runAccountAction(() => this.options.onRegister(this.usernameInput?.getValue() ?? '', this.passwordInput?.getValue() ?? ''));
     }, this.contentNode);
     this.createActionButton('进大厅', 126, -146, 104, 34, new Color(34, 126, 174, 225), () => {
       this.options.onUseGuest();
@@ -1408,30 +1413,44 @@ export class MainMenuController extends Component {
     return node;
   }
 
-  private createInput(labelText: string, placeholder: string, x: number, y: number, width: number, height: number, password: boolean): EditBox {
+  getAccountGateState(): { visible: boolean; usernameLength: number; passwordLength: number } {
+    return {
+      visible: this.options.showAccountGate === true,
+      usernameLength: this.usernameInput?.getValue().length ?? 0,
+      passwordLength: this.passwordInput?.getValue().length ?? 0,
+    };
+  }
+
+  setAccountGateDraft(username: string, password: string): { visible: boolean; usernameLength: number; passwordLength: number } {
+    this.usernameInput?.setValue(username);
+    this.passwordInput?.setValue(password);
+    return this.getAccountGateState();
+  }
+
+  private createInput(labelText: string, placeholder: string, x: number, y: number, width: number, height: number, password: boolean): CustomTextInput {
     const label = this.createLabel(labelText, x - width / 2 - 42, y, 17, new Color(184, 236, 255, 255), 72, height, this.contentNode);
     label.horizontalAlign = HorizontalTextAlignment.RIGHT;
-
-    const node = new Node(`${labelText}Input`);
-    node.layer = this.contentNode.layer;
-    node.setParent(this.contentNode);
-    node.setPosition(new Vec3(x + 28, y, 0));
-    node.addComponent(UITransform).setContentSize(width, height);
-    const graphics = node.addComponent(Graphics);
-    graphics.fillColor = new Color(4, 34, 62, 235);
-    graphics.roundRect(-width / 2, -height / 2, width, height, 12);
-    graphics.fill();
-    graphics.strokeColor = new Color(108, 220, 255, 170);
-    graphics.lineWidth = 2;
-    graphics.roundRect(-width / 2, -height / 2, width, height, 12);
-    graphics.stroke();
-    const editBox = node.addComponent(EditBox);
-    editBox.placeholder = placeholder;
-    editBox.maxLength = password ? 72 : 20;
-    if (password) {
-      editBox.inputFlag = EditBox.InputFlag.PASSWORD;
-    }
-    return editBox;
+    return CustomTextInput.create({
+      parent: this.contentNode,
+      name: `${labelText}Input`,
+      x: x + 28,
+      y,
+      width,
+      height,
+      mode: 'single-line',
+      placeholder,
+      maxLength: password ? 72 : 20,
+      password,
+      fontSize: 16,
+      lineHeight: 20,
+      paddingX: 14,
+      paddingY: 7,
+      backgroundColor: new Color(4, 34, 62, 235),
+      borderColor: new Color(108, 220, 255, 170),
+      focusBorderColor: new Color(174, 236, 255, 228),
+      placeholderColor: new Color(145, 196, 220, 255),
+      radius: 12,
+    });
   }
 
   private async runAccountAction(action: () => Promise<string | void>): Promise<void> {

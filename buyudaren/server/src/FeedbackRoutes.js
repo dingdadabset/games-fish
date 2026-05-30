@@ -19,6 +19,68 @@ class FeedbackStore {
   async append(entry) {
     await fs.promises.appendFile(this.filePath, `${JSON.stringify(entry)}\n`, 'utf8');
   }
+
+  async readEntries() {
+    let raw = '';
+    try {
+      raw = await fs.promises.readFile(this.filePath, 'utf8');
+    } catch (error) {
+      if (error.code !== 'ENOENT') {
+        throw error;
+      }
+    }
+    return raw.split(/\r?\n/).filter(Boolean).map((line) => {
+      try {
+        return JSON.parse(line);
+      } catch (error) {
+        return null;
+      }
+    }).filter(Boolean);
+  }
+
+  async list(options = {}) {
+    const entries = await this.readEntries();
+    const keyword = typeof options.keyword === 'string' ? options.keyword.trim().toLowerCase() : '';
+    const category = typeof options.category === 'string' ? options.category.trim() : '';
+    const source = typeof options.source === 'string' ? options.source.trim() : '';
+    const limit = Math.max(1, Math.min(200, toNonNegativeInteger(options.limit, 50)));
+    return entries
+      .filter((entry) => {
+        if (category && entry.category !== category) {
+          return false;
+        }
+        if (source && entry.source !== source) {
+          return false;
+        }
+        if (!keyword) {
+          return true;
+        }
+        const haystack = [entry.feedbackId, entry.message, entry.username, entry.userId, entry.guestId, entry.context?.themeId]
+          .map((item) => String(item || '').toLowerCase())
+          .join(' ');
+        return haystack.includes(keyword);
+      })
+      .sort((left, right) => (right.receivedAt || 0) - (left.receivedAt || 0))
+      .slice(0, limit);
+  }
+
+  async summary() {
+    const entries = await this.readEntries();
+    const byCategory = {};
+    const bySource = {};
+    for (const entry of entries) {
+      const category = typeof entry.category === 'string' && entry.category ? entry.category : 'other';
+      const source = typeof entry.source === 'string' && entry.source ? entry.source : 'unknown';
+      byCategory[category] = (byCategory[category] || 0) + 1;
+      bySource[source] = (bySource[source] || 0) + 1;
+    }
+    return {
+      total: entries.length,
+      latestReceivedAt: entries.reduce((latest, entry) => Math.max(latest, toNonNegativeInteger(entry.receivedAt, 0)), 0),
+      byCategory,
+      bySource,
+    };
+  }
 }
 
 async function handleFeedbackRequest(req, res, store, accountStore) {
@@ -129,8 +191,8 @@ function sanitizeText(value, maxLength) {
   return typeof value === 'string' ? value.replace(/[\r\n\t]+/g, ' ').slice(0, maxLength) : '';
 }
 
-function toNonNegativeInteger(value) {
-  return typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
+function toNonNegativeInteger(value, fallback = 0) {
+  return typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : fallback;
 }
 
 function setCorsHeaders(res) {

@@ -183,23 +183,23 @@
       "save": {
         "version": 1,
         "mode": "account",
-        "selectedThemeId": "reef_day",
+        "selectedThemeId": "wreck_night",
         "selectedInitialCannonLevel": 1,
         "ownedCannonLevel": 3,
         "score": 22440,
-        "coins": 11280,
+        "coins": 11276,
         "tutorialCompleted": true,
         "tutorialRewardClaimed": true,
         "firstBattleCompleted": true,
         "dailyTasks": {
-          "date": "2026-05-27",
+          "date": "2026-05-29",
           "tasks": {
             "catch_30": {
-              "progress": 23,
+              "progress": 0,
               "claimed": false
             },
             "fever_1": {
-              "progress": 1,
+              "progress": 0,
               "claimed": false
             },
             "treasure_1": {
@@ -207,11 +207,11 @@
               "claimed": false
             },
             "high_level_hits_20": {
-              "progress": 20,
+              "progress": 0,
               "claimed": false
             },
             "tide_1": {
-              "progress": 1,
+              "progress": 0,
               "claimed": false
             }
           }
@@ -526,10 +526,157 @@
           "sfxVolume": 0.86,
           "muted": false
         },
-        "updatedAt": 1779896571723
+        "updatedAt": 1779984540926
       },
       "createdAt": 1779894370635,
       "lastLoginAt": 1779894370635
+    },
+    "alading2": {
+      "id": "user_95710db3b7e78398",
+      "username": "alading2",
+      "password": {
+        "algorithm": "pbkdf2-sha256",
+        "iterations": 210000,
+        "salt": "WR7eeW63vNgmOLteURqwbg==",
+        "hash": "70asoOMqn7mkJ1CSh2e4pSulobKVQionCJhxg2C78gI="
+      },
+      "save": {
+        "version": 1,
+        "mode": "account",
+        "selectedThemeId": "reef_day",
+        "selectedInitialCannonLevel": 1,
+        "ownedCannonLevel": 3,
+        "score": 0,
+        "coins": 997,
+        "tutorialCompleted": false,
+        "tutorialRewardClaimed": false,
+        "firstBattleCompleted": false,
+        "dailyTasks": {
+          "date": "2026-05-28",
+          "tasks": {
+            "catch_30": {
+              "progress": 0,
+              "claimed": false
+            },
+            "fever_1": {
+              "progress": 0,
+              "claimed": false
+            },
+            "treasure_1": {
+              "progress": 0,
+              "claimed": false
+            },
+            "high_level_hits_20": {
+              "progress": 0,
+              "claimed": false
+            },
+            "tide_1": {
+              "progress": 0,
+              "claimed": false
+            }
+          }
+        },
+        "weeklyTasks": {
+          "date": "2026-W22",
+          "tasks": {
+            "weekly_catch_180": {
+              "progress": 0,
+              "claimed": false
+            },
+            "weekly_rare_12": {
+              "progress": 0,
+              "claimed": false
+            },
+            "weekly_tide_5": {
+              "progress": 0,
+              "claimed": false
+            },
+            "weekly_active_chest": {
+              "progress": 0,
+              "claimed": false
+            }
+          }
+        },
+        "fishCollection": {},
+        "fishCollectionMilestones": {},
+        "cannonStars": {},
+        "ownedCannonSkins": [
+          "reef_guardian"
+        ],
+        "equippedCannonSkinId": "reef_guardian",
+        "unlockedSkills": [],
+        "equippedSkillId": "",
+        "fishSetRewardsClaimed": {},
+        "cannonMaterials": {},
+        "materialDrops": {},
+        "fishDisplayWall": [],
+        "rareSizeRecords": {},
+        "roomPoints": 0,
+        "seasonRewardClaims": {},
+        "avatarId": "rookie_fisher",
+        "titleId": "newcomer",
+        "unlockedTitleIds": [
+          "newcomer"
+        ],
+        "ownedAvatarFrameIds": [
+          "default_frame"
+        ],
+        "equippedAvatarFrameId": "default_frame",
+        "ownedFishCardIds": [],
+        "activityClaims": {},
+        "activityProgress": {},
+        "activityAbVariants": {
+          "rookie_growth_entry_v1": "result_card"
+        },
+        "challengeProgress": {},
+        "challengeRewardClaims": {},
+        "precisionStats": {
+          "bestScore": 0,
+          "totalScore": 0
+        },
+        "noBankruptcyStreak": 0,
+        "mapMastery": {},
+        "bossReports": {},
+        "specialComboRecords": {},
+        "seenTips": {},
+        "cannonArchetypes": {
+          "balanced_core": true
+        },
+        "activeCannonArchetypeId": "balanced_core",
+        "loadouts": {
+          "slot_1": {
+            "cannonLevel": 1,
+            "skinId": "reef_guardian",
+            "skillId": "",
+            "archetypeId": "balanced_core"
+          },
+          "slot_2": {
+            "cannonLevel": 3,
+            "skinId": "reef_guardian",
+            "skillId": "",
+            "archetypeId": "balanced_core"
+          }
+        },
+        "activeLoadoutId": "slot_1",
+        "showcaseCabinet": {
+          "featuredFishIds": [],
+          "featuredAchievementIds": []
+        },
+        "achievements": {},
+        "growthPlanState": {
+          "startedAt": 1779981630213,
+          "checkins": {}
+        },
+        "qualityMode": "high",
+        "audio": {
+          "bgmVolume": 0.68,
+          "sfxVolume": 0.86,
+          "muted": false
+        },
+        "updatedAt": 1779983895367
+      },
+      "createdAt": 1779982056055,
+      "lastLoginAt": 1779982056055
     }
   },
   "sessions": {
@@ -547,6 +694,11 @@
       "usernameKey": "alading",
       "createdAt": 1779894370635,
       "expiresAt": 1780499170635
+    },
+    "edd704d613765e2b7e830472f7d55daa68abbf537d32dd8e48fbeef4aec80dfe": {
+      "usernameKey": "alading2",
+      "createdAt": 1779982056055,
+      "expiresAt": 1780586856055
     }
   }
 }

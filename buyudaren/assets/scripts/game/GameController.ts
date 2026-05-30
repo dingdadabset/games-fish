@@ -4,7 +4,6 @@ import {
   Button,
   Color,
   Component,
-  EditBox,
   Label,
   Graphics,
   HorizontalTextAlignment,
@@ -34,6 +33,7 @@ import { ScoreSystem } from './ScoreSystem';
 import { SpawnSystem } from './SpawnSystem';
 import { FloatingTextController } from '../ui/FloatingTextController';
 import { HUDController } from '../ui/HUDController';
+import { CustomTextInput } from '../ui/CustomTextInput';
 import { ActivityView, CannonUnlockInfoView, CannonUnlockRequirementView, ChallengeView, DailyTaskView, FishCollectionMilestoneView, FishCollectionView, MainMenuController, SeasonRewardView, type TrackedGoalView } from '../ui/MainMenuController';
 import { ResultPanelController, type ResultPanelMultiplayerAward, type ResultPanelStats } from '../ui/ResultPanelController';
 import type { PublicPlayerState, RoomGoalState, RoomRareSizeLeaderboardEntry, RoomSettlementState, RoomTaskState } from '../net/Protocol';
@@ -227,7 +227,7 @@ export class GameController extends Component {
   private orientationOverlayHeight = 0;
   private fishArchiveOverlay: Node | null = null;
   private feedbackOverlay: Node | null = null;
-  private feedbackInput: EditBox | null = null;
+  private feedbackInput: CustomTextInput | null = null;
   private feedbackStatusLabel: Label | null = null;
   private feedbackSource: FeedbackSource = 'battle_hud';
   private feedbackCategory: FeedbackCategory = 'other';
@@ -537,11 +537,14 @@ export class GameController extends Component {
       __captureFishSmokeBridge?: {
         getState: () => Record<string, unknown>;
         getFeedbackState: () => Record<string, unknown>;
+        getAccountGateState: () => Record<string, unknown>;
         enterMap: (themeId?: string) => Record<string, unknown>;
         fire: (count?: number) => Record<string, unknown>;
         openMenu: (module?: MenuModule) => Record<string, unknown>;
         openProductLobby: (module?: MenuModule) => Record<string, unknown>;
+        setAccountGateDraft: (username: string, password: string) => Record<string, unknown>;
         openFeedback: (source?: FeedbackSource) => Record<string, unknown>;
+        setFeedbackDraft: (message: string, category?: FeedbackCategory, source?: FeedbackSource) => Record<string, unknown>;
         submitFeedback: (message: string, category?: FeedbackCategory, source?: FeedbackSource) => Record<string, unknown>;
         exitBattle: () => Record<string, unknown>;
       };
@@ -605,8 +608,14 @@ export class GameController extends Component {
         this.showMainMenu(module);
         return state();
       },
+      getAccountGateState: () => this.getAccountGateBridgeState(),
+      setAccountGateDraft: (username: string, password: string) => this.setAccountGateDraft(username, password),
       openFeedback: (source = 'battle_hud') => {
         this.openFeedbackOverlay(source);
+        return this.getFeedbackBridgeState();
+      },
+      setFeedbackDraft: (message: string, category: FeedbackCategory = this.feedbackCategory, source: FeedbackSource = 'battle_hud') => {
+        this.openFeedbackOverlay(source, message, category, false);
         return this.getFeedbackBridgeState();
       },
       submitFeedback: (message: string, category: FeedbackCategory = 'other', source: FeedbackSource = 'battle_hud') => {
@@ -2657,7 +2666,7 @@ export class GameController extends Component {
     if (!host) {
       return;
     }
-    const preservedMessage = draftMessage || this.feedbackInput?.string || '';
+    const preservedMessage = draftMessage || this.feedbackInput?.getValue() || '';
     this.closeFeedbackOverlay();
     this.feedbackSource = source;
     this.feedbackCategory = category;
@@ -2722,31 +2731,32 @@ export class GameController extends Component {
           if (this.feedbackSubmitting) {
             return;
           }
-          this.openFeedbackOverlay(source, this.feedbackInput?.string ?? preservedMessage, item.key, false);
+          this.openFeedbackOverlay(source, this.feedbackInput?.getValue() ?? preservedMessage, item.key, false);
         },
       );
     });
 
-    const textBox = new Node('FeedbackInputBox');
-    textBox.layer = panel.layer;
-    textBox.setParent(panel);
-    textBox.setPosition(new Vec3(0, -6, 0));
-    textBox.addComponent(UITransform).setContentSize(panelWidth - 96, 188);
-    const textBoxGraphics = textBox.addComponent(Graphics);
-    textBoxGraphics.fillColor = new Color(4, 28, 52, 235);
-    textBoxGraphics.roundRect(-(panelWidth - 96) / 2, -94, panelWidth - 96, 188, 18);
-    textBoxGraphics.fill();
-    textBoxGraphics.strokeColor = new Color(108, 220, 255, 170);
-    textBoxGraphics.lineWidth = 2;
-    textBoxGraphics.roundRect(-(panelWidth - 96) / 2, -94, panelWidth - 96, 188, 18);
-    textBoxGraphics.stroke();
-
-    const editBox = textBox.addComponent(EditBox);
-    editBox.placeholder = '请在这里输入反馈内容';
-    editBox.maxLength = 500;
-    editBox.inputMode = EditBox.InputMode.ANY;
-    editBox.string = preservedMessage;
-    this.feedbackInput = editBox;
+    this.feedbackInput = CustomTextInput.create({
+      parent: panel,
+      name: 'FeedbackInputBox',
+      x: 0,
+      y: -6,
+      width: panelWidth - 96,
+      height: 188,
+      mode: 'multi-line',
+      placeholder: '请在这里输入反馈内容',
+      value: preservedMessage,
+      maxLength: 500,
+      fontSize: 15,
+      lineHeight: 22,
+      paddingX: 22,
+      paddingY: 16,
+      backgroundColor: new Color(4, 28, 52, 235),
+      borderColor: new Color(108, 220, 255, 170),
+      focusBorderColor: new Color(174, 236, 255, 228),
+      placeholderColor: new Color(176, 206, 224, 255),
+      radius: 18,
+    });
 
     const helper = this.createArchiveLabel(`分类：${this.getFeedbackCategoryName(this.feedbackCategory)} · 最少 5 字，最多 500 字`, 0, -122, 14, new Color(176, 238, 255, 255), panelWidth - 120, 24, panel);
     helper.horizontalAlign = HorizontalTextAlignment.CENTER;
@@ -2802,6 +2812,30 @@ export class GameController extends Component {
     return names[category];
   }
 
+  private getMenuController(): MainMenuController | null {
+    if (!this.menuLayer?.isValid) {
+      return null;
+    }
+    return this.menuLayer.getComponent(MainMenuController);
+  }
+
+  private getAccountGateBridgeState(): Record<string, unknown> {
+    return this.getMenuController()?.getAccountGateState() ?? {
+      visible: false,
+      usernameLength: 0,
+      passwordLength: 0,
+    };
+  }
+
+  private setAccountGateDraft(username: string, password: string): Record<string, unknown> {
+    if (this.initialized) {
+      this.returnToMenu();
+    }
+    this.accountGateDismissed = false;
+    this.showMainMenu();
+    return this.getMenuController()?.setAccountGateDraft(username, password) ?? this.getAccountGateBridgeState();
+  }
+
   private getFeedbackBridgeState(): Record<string, unknown> {
     return {
       open: this.feedbackOverlay?.active === true,
@@ -2809,7 +2843,7 @@ export class GameController extends Component {
       category: this.feedbackCategory,
       submitting: this.feedbackSubmitting,
       status: this.feedbackLastStatus,
-      messageLength: (this.feedbackInput?.string ?? '').length,
+      messageLength: (this.feedbackInput?.getValue() ?? '').length,
     };
   }
 
@@ -2817,7 +2851,7 @@ export class GameController extends Component {
     if (this.feedbackSubmitting) {
       return;
     }
-    const message = (this.feedbackInput?.string ?? '').replace(/[\r\n\t]+/g, ' ').trim();
+    const message = (this.feedbackInput?.getValue() ?? '').replace(/[\r\n\t]+/g, ' ').trim();
     if (message.length < 5) {
       this.setFeedbackStatus('请至少输入 5 个字，再提交反馈。', new Color(255, 138, 104, 255));
       return;
